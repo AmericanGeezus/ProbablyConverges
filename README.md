@@ -71,9 +71,19 @@ Add CalculiX when you want to work with assemblies, parts that touch or slide ag
 
 Import [FEM-BagHandle.step](test%20models/FEM-BagHandle.step) and follow **Guided setup**. Imagine you're carrying a grocery bag on each hook. What happens if you put all the heavy stuff on one side?
 
+### Line up the handle with the workspace
+
+In **Geometry & orientation**, set the handle upright so a downward load pulls on the hooks. Dragging to rotate the view only moves the camera.
+
+1. Click **+ CAD axis**. Under **Original CAD axis**, choose **CAD +Z**. Under **Align with study direction**, choose **Right +X**.
+2. Click **+ CAD axis** again. For this second rule, choose **CAD +Y** and **Up +Z**.
+3. Check **Center model at origin (0, 0, 0)** and click **Confirm & continue**.
+
+To match the screenshots, click **+X** on the axis indicator in the upper right. You should be looking straight at the broad side of the handle, with the grip across the top and both hooks opening upward at the bottom.
+
 ### Start with the weight evenly split
 
-1. Turn the handle upright with the hooks at the bottom. Choose **PETG-CF** under Bambu Lab, then pick the face that would sit on your print bed. This run used face 21.
+1. Choose **PETG-CF** under Bambu Lab. For **Print-bed face**, pick the broad flat side facing you (face 21). This tells the solver how you printed the handle without changing how it hangs.
 2. Right-click the flat face inside the top of the grip and choose **Fixed**. For this first pass we're assuming your fingers hold that whole face still.
 3. Under **Loads**, choose **Direct surface load**. Put **150 N** downward on the inside curve of one hook. Choose **New load** and do the same on the other hook. That's 300 N total, about the weight of 31 kg or 67 lb.
 
