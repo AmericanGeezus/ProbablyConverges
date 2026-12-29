@@ -1,204 +1,191 @@
 # ProbablyConverges
 
-**A local structural CAE workbench for makers and engineers—clear 3D evidence, honest assumptions, and a little less guesswork.**
+How much will this bracket bend with a shelf full of books on it? Would it help to print it on its side? What if I moved the screws farther apart?
 
-ProbablyConverges is a single-seat, local-first structural simulation application with a browser-native Three.js workspace and disk-backed Python workers. Import STEP parts or multi-body assemblies, define print orientations, materials, contacts, supports, and loads in one viewport, solve locally with **scikit-fem** or **CalculiX**, and inspect 3D evidence—with no cloud account, no external CDNs, and no silent black-box defaults.
+ProbablyConverges lets you try those changes before you make the part. Bring in a STEP file, tell it what the part is made of, how you're holding it and where the weight goes. You can see how far it bends, where stress builds up and which way the load pulls on the print layers. It runs on your computer and opens in your browser.
 
-> **Product ethos:** *Start with a useful, reasoned approximation; be honest about its basis; make it easy to learn from the result.*
+![Material stress on a printed bag handle, with bright spots at the inside curves of both hooks](docs/screenshots/bag-handle/stress.png)
 
----
+*Where would you add more plastic? On this [bag handle](#try-it-with-a-bag-handle), the tips move the most, but the stress builds up where the hooks meet the handle.*
 
-## Why ProbablyConverges?
+When my niece and nephew started getting into 3D modeling and printing, I wanted a way to show them what happens to the things they design when you put a load on them. I put together a way for them to click on faces and run my CalculiX scripts. It grew from there.
 
-Most structural FEA tools sit at one of two extremes: heavyweight enterprise suites built around full-time analysts, or oversimplified "one-click" tools that hide material assumptions, contact behavior, and numerical checks behind a red/green safety badge.
+The finite element method (FEM) relies on assumptions. We've made quite a few for you in the defaults, including how stiff the plastic is and how well the layers stick together. For a first pass, those should give you an idea of whether you can get away with printing the part in plastic or ought to make it out of aluminum. If it matters what happens when it breaks, test the real part.
 
-ProbablyConverges is built for prototyping and design iteration—especially for **3D-printed parts and mixed-material assemblies**—where you want to test geometry, print-bed orientation, mounting assumptions, and load cases quickly while keeping every physical input, source reference, and solver check transparent.
+## Getting started
 
----
+You'll need **Python 3.12 or newer** and **Node.js 22 or newer** with npm. The launcher installs the Python packages and Three.js in the project folder on the first run. The built-in **scikit-fem** solver is enough for the three examples below.
 
-## Quick start
+Download and extract the repository ZIP, or use Git to get a copy.
 
-### Requirements
-- **Python 3.12+**
-- **Node.js 22+ / npm** (installs Three.js locally; no bundler or build step required)
-- **Optional:** **CalculiX** (`ccx`) for assemblies, contact, press-fits, large deformation, plasticity, compliant grip supports, and offset shaft loading. The built-in **scikit-fem** solver works out of the box for single-part linear-static studies.
-
-### Windows (one-command launcher)
-
-```powershell
+```sh
 git clone https://github.com/AmericanGeezus/ProbablyConverges.git
 cd ProbablyConverges
+```
+
+### Windows
+
+Open PowerShell in the project folder and run the [Windows launcher](Start-ProbablyConverges.ps1).
+
+```powershell
 .\Start-ProbablyConverges.ps1
 ```
 
-The launcher creates `.venv`, installs pinned Python and Three.js dependencies on first run, starts the local server, and opens **http://127.0.0.1:8766**. Useful launcher flags: `-Port 8767`, `-NoBrowser`, `-NoPause`.
+The workspace opens at <http://127.0.0.1:8766>. Closing the tab leaves calculations running. Run the launcher again to reconnect. To stop the server, choose **Shut down** in the app or run [`.\Stop-ProbablyConverges.ps1`](Stop-ProbablyConverges.ps1).
 
-Closing the browser leaves the server and any queued calculations running. Re-running the launcher reconnects to the live server without interrupting jobs. To stop it explicitly:
-
-```powershell
-.\Stop-ProbablyConverges.ps1
-```
-
-To install a local Windows **CalculiX 2.23** binary into the ignored `tools/calculix/` directory:
-
-```powershell
-.\Install-CalculiX.ps1
-```
+Use `-Port 8767` to change the port, `-NoBrowser` to skip opening a tab or `-NoPause` to skip the prompt when the launcher exits.
 
 ### Linux
 
-With Python 3.12+, Node.js 22+ and npm installed, run these commands from the checkout.
+On Debian or Ubuntu, install the virtual environment and graphics libraries first. Then run the [Linux launcher](Start-ProbablyConverges.sh) from the project folder.
 
 ```bash
-# Debian/Ubuntu prerequisites for virtual environments and Gmsh
 sudo apt install python3-venv libglu1-mesa
 bash Start-ProbablyConverges.sh
 ```
 
-The launcher installs dependencies locally on first use. Add `--with-calculix` to install
-the distribution's optional `calculix-ccx` package via apt if needed. Only apt needs
-elevated privileges. The solver version depends on the distribution. On other systems,
-install `ccx` on PATH or set `PC_CCX` to an executable before starting.
+Use `--install-only` to install dependencies without starting the app, `--no-browser` to skip opening a tab or `--port 8767` to change the port. Stop the server with Ctrl+C or **Shut down**.
 
-Use `--install-only` to prepare dependencies with the server stopped, `--no-browser`
-for a headless session, or `--port 8767` to change the loopback port. Stop the
-foreground server with Ctrl+C or **Shut down** in the app.
-
-### Manual / macOS & Linux setup
+<details>
+<summary>Manual setup on macOS or Linux</summary>
 
 ```bash
 python3 -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 npm ci
 python -m pc.serve --port 8766 --open-browser
 ```
 
-To use an existing CalculiX executable, set `PC_CCX=/path/to/ccx` before launching (or place it under `tools/calculix/`).
+</details>
 
-### Try guided setup
+### Optional CalculiX installation
 
-Import a STEP file from [test models](test%20models/) and follow **Guided setup**.
-Start with the [L-bracket](test%20models/FEM-AngleBracket.step) to see how a load on one leg
-affects the other. Then try the [lamp wall mount](test%20models/FEM-LampWallMount.step)
-or the [bag handle](test%20models/FEM-BagHandle.step) to explore different mounting and loading choices.
+Add CalculiX when you want to work with assemblies, parts that touch or slide against each other, large deflections or materials that yield.
 
----
+- On Windows, run [`.\Install-CalculiX.ps1`](Install-CalculiX.ps1) to install CalculiX 2.23 in `tools/calculix/`, then restart the app.
+- On Debian or Ubuntu, stop the server and run `bash Start-ProbablyConverges.sh --with-calculix` to install the distribution's `calculix-ccx` package.
+- If you already have CalculiX, put `ccx` on your PATH or set `PC_CCX` to the executable's full path before starting the app.
 
-## How it works
+## Try it with a bag handle
 
-1. **Import a STEP part or assembly** from the lightweight launch chooser (which lists recent studies, runs, and active jobs without eagerly loading result meshes).
-2. **Build an editable setup draft** directly in the 3D viewport: align the physical part to study coordinates (`+Z` up), subdivide flat faces when you only want to fix a partial footprint, assign materials and print-bed faces, pick supports and loads, configure assembly bonds or contact, and tune global or local meshing.
-3. **Freeze and queue an immutable run.** Clicking **Calculate** saves the versioned draft and freezes an independent physical snapshot. You can keep editing drafts or queue additional runs while the local worker solves one calculation at a time.
-4. **Watch real solver progress.** Monitor meshing, incremental loading, equilibrium iterations, convergence status, and measured timing from live worker logs—and inspect the saved solve summary afterward in the Run receipt.
-5. **Inspect 3D results and diagnostics.** Explore exterior fields, cross-section planes, hotspot regions, reaction/load resultant arrows, and dedicated diagnostic modals (**Mesh quality**, **Peak points**, **Connection evidence**).
-6. **Compare runs side by side.** Open **Compare** inside a study to inspect Baseline vs. Variant with linked cameras, shared field scales, peak deltas, and a setup/mesh difference ledger.
+Import [FEM-BagHandle.step](test%20models/FEM-BagHandle.step) and follow **Guided setup**. Imagine you're carrying a grocery bag on each hook. What happens if you put all the heavy stuff on one side?
 
----
+### Start with the weight evenly split
 
-## Shipped capabilities
+1. Turn the handle upright with the hooks at the bottom. Choose **PETG-CF** under Bambu Lab, then pick the face that would sit on your print bed. This run used face 21.
+2. Right-click the flat face inside the top of the grip and choose **Fixed**. For this first pass we're assuming your fingers hold that whole face still.
+3. Under **Loads**, choose **Direct surface load**. Put **150 N** downward on the inside curve of one hook. Choose **New load** and do the same on the other hook. That's 300 N total, about the weight of 31 kg or 67 lb.
 
-### Geometry, orientation & meshing
-- **Single-solid and multi-solid STEP import** via OpenCASCADE / Gmsh with persistent CAD-face ownership.
-- **Reference-guided physical alignment** to study axes (`+Z` up, gravity `−Z`) from planar faces, straight edges, cylindrical/conical axes, or two-point vectors—transforming OCC geometry once before meshing without altering the source STEP file.
-- **Face subdivision (Face Workshop):** Split flat CAD faces with an interactive row-and-column grid to localize supports or loads, saving immutable STEP revisions you can switch between or roll back.
-- **Mesh control & inspection:** Global target size, per-body/part-group mesh overrides, local CAD-face refinement with transition distance, a dedicated **Mesh quality** inspector (worst 5 / 20 / all flagged tetrahedra with quality bands), and an interactive **Mesh Gallery** at `/mesh-gallery/`.
+![Two downward arrows on the hooks, with a separate 150 N load on each selected face](docs/screenshots/bag-handle/loads.png)
 
-### 3D-printed & layer-aware modeling
-- **Print-bed orientation:** Pick and verify each part's print-bed face in 3D, separate from camera or installed load orientation.
-- **Directional elasticity & print configuration:** Record walls, top/bottom skins, infill, and near-wall softening as homogenized properties (with optional hollowed CAD export support), plus directional **layer opening (MPa)**, **layer shear (MPa)**, **layer demand (%)**, and **yield onset (%)** indicators.
-- **Transparent material provenance:** Built-in starter materials carry per-value source/assumption notes; edit elastic properties, density, and elastoplastic hardening curves per part group or individual body.
+<details>
+<summary>See how to pick the filament and hold the handle</summary>
 
-### Assemblies, contacts & mounting
-- **Bonded and contact assemblies (CalculiX):** Automatic geometric candidate detection with explicit confirmation, planar and coaxial cylindrical **push-only penalty contact**, friction presets with provenance, and **specified clearance/interference fits** (settling negative gaps in an unloaded preload step before applying working loads).
-- **Compliant grip supports (CalculiX):** Distributed surface-spring regions (**Human Grip (Tender)** / **Human Grip (Hard)** or custom normal/tangential stiffness) paired with a live geometry-based rigid-body restraint check.
-- **Engineering supports:** Fixed faces, coupled screw/pin bores, bidirectional roller-plane supports, point restraints, and **frictionless stationary rigid wall supports** (CalculiX, single parts and assemblies) with configurable position, orientation, initial clearance, permitted side, finite-sliding contact under small or large deformation, and per-wall contact/reaction evidence (see [`docs/RIGID-WALL-SUPPORT.md`](docs/RIGID-WALL-SUPPORT.md)).
-  **Screw wall clamp** (CalculiX, single solid) uses one backing wall with shared friction.
-  Select a bore and flat or countersunk seat for each screw and enter its preload.
-  The heads seat together under their individual forces. The working step holds each head
-  at its seated position and calculates wall separation, friction, and per-screw reactions.
-- **Flexible loading:** Combine multiple independent loads—total force, object mass, directional traction/pressure, pure applied torque, and optional self-weight—with canonical SI storage (`N`, `kg`, `MPa`, `N·mm`) and retained display units (`lbf`, `lb`, `N·m`, etc.), plus **articulated offset shaft/bore loading** through CalculiX.
+The picker shows stiffness along the layers and through them. PETG HF is highlighted here. Pick **PETG-CF** one row down to match the run.
 
-### Solvers, results & comparison
-- **Dual solver architecture:** Built-in **scikit-fem** quadratic linear-static solver by default; optional local **CalculiX** adapter for assemblies, contact, large deformation, elastoplasticity, compliant supports, and **automatic load-step growth** (enabled by default for incremental runs, with a **Mesh & solver** control to re-assert a max increment cap).
-- **Bounded 3D inspection:** Exterior triangle budgeting (`400,000` default, adjustable up to `1,000,000` or **Unlimited**), body/neighbor filtering, 1–3 plane clipping sections, and radial hotspot subsections.
-- **Side-by-side run comparison:** Linked Baseline/Variant viewports, shared color scale, metric delta matrix, and a **Setup differences** drawer flagging input, load-stepping, and solved-mesh changes. Place general-purpose point probes with independent field selections, then manually pair corresponding locations for a compact Baseline/Variant/Δ readout. Name probes and pairs inline, or show optional anchored value labels using the pinned readings. Pairings persist per run pair; individual probes remain available in Results, where face-sweep combs are also supported.
-- **Stage craft & built-in glossary:** Customizable appearance templates, color palettes ([`docs/PALETTES.md`](docs/PALETTES.md)), study-axis navigation dock, draggable/compact result legend, fullscreen turntable mode, and an in-app engineering glossary ([`web/glossary-data.js`](web/glossary-data.js)).
+![Bambu Lab filament presets with PETG-CF just below PETG HF](docs/screenshots/bag-handle/material.png)
 
----
+Right-click where your fingers would go and choose **Fixed**.
 
-## Engineering boundaries
+![Support menu with Fixed highlighted on the inside of the grip](docs/screenshots/bag-handle/support-menu.png)
 
-ProbablyConverges aims to give you clear, inspectable evidence—not a false sense of certainty:
+Check that the green strip is where you meant to hold the handle.
 
-- **Approximation, not certification:** Layer-aware materials and print configurations use directional elastic / homogenized approximations—not toolpath-level slicing simulation, progressive delamination, fatigue, or impact analysis.
-- **Evidence, not verdicts:** Results report displacement, stress, strain, contact forces, equilibrium balance, and material reference comparisons without declaring a part "safe" or "unsafe" from a single peak stress.
-- **Immutable provenance:** Editing a draft, changing display exaggeration, or tweaking stage appearance never mutates a submitted or completed run. Incompatible or unavailable solver adapters are shown with inline reasons rather than silently swapped.
-- **Unvalidated experimental options are labeled clearly:** For example, optional shaft tail-bearing settings are exposed for exploration but have not been physically validated.
+![One fixed face highlighted in green along the underside of the grip](docs/screenshots/bag-handle/support.png)
 
----
+</details>
 
-## Records and result access
+### Run the calculation
 
-Application data is stored locally under `data/` (ignored by Git) so server records—not browser storage—remain authoritative:
+Under **Mesh & solver**, choose **scikit-fem** and set the mesh size to **5 mm** to match this example. Confirm the setup and click **Calculate**.
 
-| Path | Contents |
-| --- | --- |
-| `data/workspace/studies/` | Study metadata, artifact grouping, and cross-study run references |
-| `data/workspace/geometries/` | Immutable imported and subdivided STEP revision records |
-| `data/workspace/drafts/` | Editable physical setup drafts with optimistic version conflict checking |
-| `data/workspace/runs/` | Immutable run links and frozen physical input snapshots |
-| `data/models/`, `data/runs/` | Geometry files, worker logs, `solver-progress.json`, `result-summary.json`, and saved results |
+<details>
+<summary>See the mesh settings and follow the solve</summary>
 
-Launch views and pickers read lightweight metadata summaries (`result-summary.json`) rather than loading full result field arrays. Exterior requests respect the configured triangle budget before transferring geometry to the browser, and appearance preferences remain cleanly separate from physical state.
+![Last step of Guided setup with a 5 mm mesh and the built-in solver selected](docs/screenshots/bag-handle/mesh.png)
 
----
+Click **Active job** at the top to see how far it's gotten. Here the mesh is done and the solver is working out how far each point moves.
 
-## Planned work
+![Setup ledger and running calculation with 14,158 tetrahedra in the mesh](docs/screenshots/bag-handle/solve.png)
 
-The workspace ships workflows as they become ready. Planned areas for future iterations include:
+</details>
 
-- physical validation of tail-bearing cases and broader coverage of coupled mounting, large deflection, and plasticity;
-- internal-volume inspection and saved regional investigations;
-- viewport pins/captures, stacked-image export, and light-theme support;
-- formatted PDF reports;
-- mobile workflows, multi-user accounts, collaboration, and cloud execution.
+### Where does it bend?
 
----
+In **Results**, select **Movement**. The yellow tips moved the farthest, about **0.39 mm** in this run. Switch to **Material stress** and the bright spots move to the tight curves near the middle, as shown at the top of the page.
 
-## Project layout
+![Movement ranges from zero at the grip to 0.39 mm at the tips of the hooks](docs/screenshots/bag-handle/movement.png)
 
-```text
-pc/
-├── server.py               FastAPI service and solver execution adapters
-├── serve.py                Local foreground server with browser launch & graceful shutdown
-├── workspace.py            Study, draft, and run records with optimistic versioning
-├── worker.py               Disk-backed meshing and solve worker queue
-├── solver.py               Built-in scikit-fem quadratic linear-static solver
-├── calculix.py             CalculiX deck generation, contact, plasticity, and step control
-└── result_access/          Bounded result summaries, exterior budgets, and section slicing
-web/
-├── index.html              Unified viewport-first workspace shell
-├── workspace/              Explicit state, API client, Setup/Results/Compare orchestration
-├── viewer/                 Shared Three.js viewer and geometry payload helpers
-├── mesh-gallery/           Interactive mesh-quality lesson gallery
-└── glossary-data.js        Shared engineering & diagnostic glossary
-docs/                       Layer-aware FEM notes, rigid wall support, palettes, and material docs
-test models/                Three STEP examples for guided setup
-data/                       Local application records (ignored by Git)
-```
+<details>
+<summary>Find the peak values and check the assumptions</summary>
 
-### Further reading
-- [`docs/LAYER-AWARE-FEM.md`](docs/LAYER-AWARE-FEM.md) — Print configuration and directional elasticity notes
-- [`docs/RIGID-WALL-SUPPORT.md`](docs/RIGID-WALL-SUPPORT.md) — Frictionless stationary rigid wall support semantics
-- [`docs/PALETTES.md`](docs/PALETTES.md) — Built-in and custom result color palettes
-- [`docs/materials/MATERIAL-REFERENCE-V2.md`](docs/materials/MATERIAL-REFERENCE-V2.md) — Bundled material catalog structure and provenance
-- [`web/mesh-gallery/README.md`](web/mesh-gallery/README.md) — Interactive Mesh Gallery diagnostic reference (`/mesh-gallery/`)
+Open **Peak points** to see where each reading is highest. Pick a field to see its markers on the mesh.
 
----
+![Colored markers on the mesh show where movement, stress and layer readings peak](docs/screenshots/bag-handle/peaks.png)
 
-## Licensing & third-party components
+Open **Notes & warnings** to see what the solver assumed about the supports, loads and material. Even with no warnings, it's worth asking how closely that fixed face matches your grip.
 
-Application-authored code is licensed under the **MIT License** ([`LICENSE`](LICENSE)).
+![Notes grouped by model assumptions, supports, loads, layers and mesh](docs/screenshots/bag-handle/notes.png)
 
-Third-party libraries and optional native solvers are **not vendored** in this repository—they are installed locally from upstream sources and retain their own licenses (notably **Gmsh** under GPL v2-or-later and optional **CalculiX** under GPL v2). See [`THIRD_PARTY.md`](THIRD_PARTY.md) for the complete dependency table, attribution notes, and upstream links.
+</details>
+
+Now choose **Copy to Draft**. Try **250 N** on one hook and **50 N** on the other. The total is still 300 N. Calculate again and open **Compare**. Which side moves farther? Where would you add plastic now?
+
+### Try the other examples
+
+1. Import [FEM-AngleBracket.step](test%20models/FEM-AngleBracket.step) from the `test models` folder and follow **Guided setup**.
+2. Orient the bracket the way you'd mount it. Choose a filament and pick the face that would sit on the print bed. You can print the bracket on its side and still mount it upright.
+3. For a first pass, fix the flat face against the wall. Put a downward load on the other leg where the shelf would sit.
+4. Click **Calculate**. In **Results**, look at how far the end moves. Exaggerate the movement to see where it bends, then check the actual displacement in millimeters.
+5. Change just the print-bed face and calculate again. Open **Compare** and look at the load pulling the layers apart in each print orientation.
+
+Try the [lamp wall mount](test%20models/FEM-LampWallMount.step) next. How much does it matter how far the weight sits from the wall?
+
+## What you can do with it
+
+### Set up the part the way you'll use it
+
+- Import a single part or an assembly from a STEP file. Use faces, edges, axes or two points to line it up. Gravity acts down the study's Z axis.
+- Choose a material for each part. Check the sources behind the numbers or enter your own stiffness, density and strength values.
+- Set the print direction, walls, top and bottom skins and infill. The model estimates how those settings affect the part as a whole. It doesn't trace each line of filament. [How print layers are modeled](docs/LAYER-AWARE-FEM.md)
+- Split a flat face in **Face Workshop** to load just the area under a washer or clamp. You can go back to the original geometry.
+- Add notes to a face, edge or bore. They stay with that geometry across runs.
+
+### Hold it, load it or move it
+
+- Fix a face, support a screw or pin hole, restrain a point or let a face slide along a plane. Apply a force, the weight of an object, pressure or torque. Include the part's own weight if it matters.
+- With CalculiX, try a soft grip, a shaft with the load out beyond the bearing, or a [rigid wall](docs/RIGID-WALL-SUPPORT.md) that the part can push against and lift away from. For a single part screwed to a wall, set the preload on each screw and see where the part pulls away.
+- Know how far a tab has to bend to snap into place? Use [prescribed displacement](docs/PRESCRIBED-DISPLACEMENT.md) in CalculiX to move or twist selected faces and find the force or torque it takes.
+- Check a pin against a rigid virtual bore in CalculiX without drawing the mating part. Inspect the fit in cross section and estimate the force or torque needed to start it moving once seated. The estimate doesn't cover the peak force as the pin first enters the hole.
+
+### Put parts together
+
+Import a multi-part STEP file and review the matching faces the app finds. With CalculiX you can bond them, let them push against each other and separate, or add friction. Set a clearance or press fit and see how the load passes from one part to the next. Each printed part can have its own material and print direction.
+
+### Check the mesh and the results
+
+- Set the mesh size for the whole model, individual parts or selected faces. Try a finer mesh around a hole or fillet and check whether the result changes. The [mesh assessment guide](http://127.0.0.1:8766/mesh-gallery/start.html) shows what to look for.
+- Queue several runs while you keep working. Each run keeps the setup you used. The run receipt records how the solve went.
+- Switch between displacement, stress, strain, layer opening and layer shear. Cut through the model with section planes, inspect a peak or check the forces at supports and connections.
+- Drop a probe to read a value at a point or take a series of readings across a face. In **Compare**, link the views, use the same color scale and pair probes to compare the same spot across two runs. **Setup differences** shows what changed.
+- Adjust the colors, labels and legend. Save an appearance template, copy the view to the clipboard or download it as a PNG.
+
+## Where things are saved
+
+Your studies, imported models, setup drafts and results live in `data/` inside the project folder. If you're moving to another computer, shut down the app and copy that folder too. Git ignores it.
+
+## References
+
+The [project page](http://127.0.0.1:8766/project.html), [glossary](http://127.0.0.1:8766/glossary.html) and mesh guide open in the running app. If you chose a different port, replace `8766` in those links.
+
+- [Material properties and their sources](docs/materials/MATERIAL-REFERENCE-V2.md)
+- [Print layers and material direction](docs/LAYER-AWARE-FEM.md)
+- [Rigid wall supports](docs/RIGID-WALL-SUPPORT.md)
+- [Prescribed motion and interference fits](docs/PRESCRIBED-DISPLACEMENT.md)
+- [Mesh gallery notes](web/mesh-gallery/README.md)
+- [Color palettes](docs/PALETTES.md) and [example appearance templates](docs/examples/appearance-templates.json)
+
+## License
+
+ProbablyConverges code is available under the [MIT License](LICENSE). The libraries and optional solvers installed separately have their own licenses. See [third-party components](THIRD_PARTY.md) for sources and license details.
