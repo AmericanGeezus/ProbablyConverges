@@ -1,20 +1,20 @@
 # ProbablyConverges
 
-ProbablyConverges uses finite element analysis (FEA) to estimate how your part will perform if you 3D print it. The goal is to get close enough to decide whether to change the design, try a different filament or print it as is.
+ProbablyConverges uses finite element analysis (FEA) to estimate how your part will perform if you 3D print it. The goal is to give you numbers to reason around so you can drive changes to your design, decide whether to switch from PLA to ABS, or realize a part ought to be made out of aluminum.
 
-Import a STEP file, choose your filament and print orientation, then show where the part is held and where the load goes. The simulation estimates how far the part bends, where stress builds up and how hard the load pulls the layers apart. It runs on your computer and opens in your browser.
+I started it as a simplified visual interface for my own CalculiX scripts when my niece and nephew got into 3D modeling and printing. From the start, the point was to make something that normally requires a lot of upfront study immediately approachable. How defensible your results are still depends on how well you understand the nuances and assumptions behind your setup. We trust you to understand that limitation, and aim to give you enough information along the way to reason through your design as you learn more about FEA.
 
 ![Material stress on a printed bag handle, with bright spots at the inside curves of both hooks](docs/screenshots/bag-handle/stress.png)
 
 *Material stress in a [PETG-CF bag handle](#try-it-with-a-bag-handle) with a downward force of 150 N on each hook.*
 
-When my niece and nephew started getting into 3D modeling and printing, I wanted a way to show them what happens to the things they design when you put a load on them. I put together a way for them to click on faces and run my CalculiX scripts. It grew from there.
+Import a STEP file, choose your filament and print orientation, then show where the part is held and where the load goes. The simulation estimates how far the part bends, where stress builds up, and how hard the load pulls the layers apart. It runs locally on your computer and opens in your browser.
 
-The finite element method (FEM) relies on assumptions. We've made quite a few for you in the defaults, including how stiff the plastic is and how well the layers stick together. For a first pass, those should give you an idea of whether you can get away with printing the part in plastic or ought to make it out of aluminum. If it matters what happens when it breaks, test the real part.
+To get you moving quickly, the defaults make quite a few assumptions for you, including how stiff the plastic is and how well the layers stick together. You can inspect the sources behind those numbers, review what the solver assumed in **Notes & warnings**, and override them as you go. If it matters what happens when a part breaks, test the real part.
 
 ## Getting started
 
-You'll need **Python 3.12 or newer** and a modern browser with WebGL 2. The launcher installs the Python packages in the project folder on the first run. The built-in **scikit-fem** solver is enough for the three examples below.
+You'll need **Python 3.12 or newer** and a modern browser with WebGL 2. The launcher installs the Python packages in the project folder on the first run. The built-in **scikit-fem** solver is enough for the examples below.
 
 Three.js comes with the app. You don't need Node.js or npm to run it.
 
@@ -70,7 +70,7 @@ Add CalculiX when you want to work with assemblies, parts that touch or slide ag
 
 ## Try it with a bag handle
 
-Import [FEM-BagHandle.step](test%20models/FEM-BagHandle.step) and follow **Guided setup**. Imagine you're carrying a grocery bag on each hook. What happens if you put all the heavy stuff on one side?
+Import [FEM-BagHandle.step](test%20models/FEM-BagHandle.step) and follow **Guided setup**. We'll start with an even load on both hooks, then shift most of the weight to one side to see how the stress changes.
 
 ### Line up the handle with the workspace
 
@@ -122,7 +122,7 @@ Click **Active job** at the top to see how far it's gotten. Here the mesh is don
 
 </details>
 
-### Where does it bend?
+### Inspect the results
 
 In **Results**, select **Movement**. The yellow tips moved the farthest, about **0.39 mm** in this run. Switch to **Material stress** and the bright spots move to the tight curves near the middle, as shown at the top of the page.
 
@@ -141,7 +141,7 @@ Open **Notes & warnings** to see what the solver assumed about the supports, loa
 
 </details>
 
-Where would you add more plastic? Choose **Copy to Draft** and try **250 N** on one hook and **50 N** on the other. The total is still 300 N. Calculate again and open **Compare**. Would you reinforce the same spot?
+Next, choose **Copy to Draft** and try an uneven load: **250 N** on one hook and **50 N** on the other (still 300 N total). Calculate again and open **Compare** to see how the peak stress shifts.
 
 ### Try the other examples
 
@@ -151,36 +151,45 @@ Where would you add more plastic? Choose **Copy to Draft** and try **250 N** on 
 4. Click **Calculate**. In **Results**, look at how far the end moves. Exaggerate the movement to see where it bends, then check the actual displacement in millimeters.
 5. Change just the print-bed face and calculate again. Open **Compare** and look at the load pulling the layers apart in each print orientation.
 
-Try the [lamp wall mount](test%20models/FEM-LampWallMount.step) next. How much does it matter how far the weight sits from the wall?
+We've included more models in [`test models`](test%20models/) to help get you started.
 
 ## What you can do with it
 
-### Set up the part the way you'll use it
+### Geometry, materials, and print settings
 
-- Import a single part or an assembly from a STEP file. Use faces, edges, axes or two points to line it up. Gravity acts down the study's Z axis.
-- Choose a material for each part. Check the sources behind the numbers or enter your own stiffness, density and strength values.
-- Set the print direction, walls, top and bottom skins and infill. The model estimates how those settings affect the part as a whole. It doesn't trace each line of filament. [How print layers are modeled](docs/LAYER-AWARE-FEM.md)
-- Split a flat face in **Face Workshop** to load just the area under a washer or clamp. You can go back to the original geometry.
-- Add notes to a face, edge or bore. They stay with that geometry across runs.
+- **Geometry and orientation:** Import single parts or assemblies from STEP files and align them using faces, edges, axes, or two points. Gravity acts down the study's Z axis.
+- **Materials:** Assign a material per part, inspect the sources behind the preset values, or enter your own stiffness, density, and strength.
+- **Print layers and infill:** Set print orientation, walls, top and bottom skins, and infill. The solver estimates how those settings affect the part as a whole rather than tracing individual extrusions. ([How print layers are modeled](docs/LAYER-AWARE-FEM.md))
+- **Face Workshop and notes:** Split flat faces in **Face Workshop** to load just the area under a washer or clamp (without losing the original geometry), and attach notes to faces, edges, or bores that persist across runs.
 
-### Hold it, load it or move it
+### Supports, loads, and motion
 
-- Fix a face, support a screw or pin hole, restrain a point or let a face slide along a plane. Apply a force, the weight of an object, pressure or torque. Include the part's own weight if it matters.
-- With CalculiX, try a soft grip, a shaft with the load out beyond the bearing, or a [rigid wall](docs/RIGID-WALL-SUPPORT.md) that the part can push against and lift away from. For a single part screwed to a wall, set the preload on each screw and see where the part pulls away.
-- Know how far a tab has to bend to snap into place? Use [prescribed displacement](docs/PRESCRIBED-DISPLACEMENT.md) in CalculiX to move or twist selected faces and find the force or torque it takes.
-- Check a pin against a rigid virtual bore in CalculiX without drawing the mating part. Inspect the fit in cross section and estimate the force or torque needed to start it moving once seated. The estimate doesn't cover the peak force as the pin first enters the hole.
+- **Standard supports and loads:** Fix faces, support screw or pin holes, restrain points, or let a face slide along a plane. Apply forces, object weights, pressure, torque, and gravity.
+- **Advanced supports (CalculiX):** Model compliant grips, bearing supports, and [rigid walls](docs/RIGID-WALL-SUPPORT.md) that a part can push against and lift off from, including bolted wall mounts with screw preload.
+- **Prescribed motion and virtual fits (CalculiX):** Use [prescribed displacement](docs/PRESCRIBED-DISPLACEMENT.md) to bend or twist faces a set distance (like a snap-fit tab) and read the required force or torque. You can also check a pin against a rigid virtual bore without modeling the mating part to inspect the fit and estimate breakaway force or torque once seated.
 
-### Put parts together
+### Multi-part assemblies
 
-Import a multi-part STEP file and review the matching faces the app finds. With CalculiX you can bond them, let them push against each other and separate, or add friction. Set a clearance or press fit and see how the load passes from one part to the next. Each printed part can have its own material and print direction.
+- **Automatic face matching:** Import a multi-part STEP file, review the mating faces the app finds, and assign each printed part its own material and print orientation.
+- **Contact and fits (CalculiX):** Bond parts together, allow them to push against each other and separate, add friction, or specify a clearance or press fit to see how loads transfer across parts.
 
-### Check the mesh and the results
+![Multi-part assembly setup of a 32-body cube frame mixing isotropic 6061-T6 aluminum bars with layer-aware PETG HF and PETG-CF corner brackets](docs/screenshots/assembly/setup.png)
 
-- Set the mesh size for the whole model, individual parts or selected faces. Try a finer mesh around a hole or fillet and check whether the result changes. The [mesh assessment guide](http://127.0.0.1:8766/mesh-gallery/start.html) shows what to look for.
-- Queue several runs while you keep working. Each run keeps the setup you used. The run receipt records how the solve went.
-- Switch between displacement, stress, strain, layer opening and layer shear. Cut through the model with section planes, inspect a peak or check the forces at supports and connections.
-- Drop a probe to read a value at a point or take a series of readings across a face. In **Compare**, link the views, use the same color scale and pair probes to compare the same spot across two runs. **Setup differences** shows what changed.
-- Adjust the colors, labels and legend. Save an appearance template, copy the view to the clipboard or download it as a PNG.
+*A 32-body assembly mixing isotropic 6061-T6 aluminum bars with layer-aware PETG HF and PETG-CF printed corner brackets, each with its own print direction.*
+
+### Meshing, runs, and results
+
+- **Mesh control:** Set mesh size globally, per part, or on selected faces, and refine around holes or fillets to check whether results change. The [mesh assessment guide](http://127.0.0.1:8766/mesh-gallery/start.html) shows what to look for.
+- **Queued runs and receipts:** Queue multiple runs while you keep working. Each run stores its full setup, **Notes & warnings**, and a run receipt recording what was assumed and how the solve went.
+- **Fields and inspection:** Switch between displacement, stress, strain, layer opening, and layer shear. Slice through the model with section planes, inspect peak points, and check reaction forces at supports and connections.
+- **Probes and comparison:** Drop point probes or take a line of readings across a face. In **Compare**, link views, share a color scale, pair probes across two runs, and review **Setup differences**.
+- **Visuals and export:** Customize color palettes, labels, and legends, save appearance templates, and copy or download views as PNGs.
+
+![Full-assembly yield onset results on the 32-body cube frame with 2x deformation, geometry note, and bodies grouped by material](docs/screenshots/assembly/results.jpg)
+
+![Isolated PETG-CF corner bracket showing peak material stress, layer opening, layer shear, layer demand, yield onset, and persistent geometry note](docs/screenshots/assembly/isolated-body.jpg)
+
+*Full-assembly yield onset results with bodies grouped by material (top), and an isolated corner bracket showing per-body peak stress, layer indicators, and a note attached to the hot spot (bottom).*
 
 ## Where things are saved
 
