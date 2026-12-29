@@ -70,14 +70,6 @@ fi
 "$python" -c 'import gmsh, skfem, fastapi, reportlab, uvicorn' ||
     fail "Check the import error above. For missing libGLU.so.1 install libglu1-mesa on Debian/Ubuntu."
 
-if [[ ! -f node_modules/three/build/three.module.js ]] ||
-   ! cmp -s package-lock.json node_modules/.pc-installed-lock.json; then
-    command -v npm >/dev/null && node -e 'process.exit(Number(process.versions.node.split(".")[0]) < 22 ? 1 : 0)' ||
-        fail "Install Node.js 22+ and npm."
-    npm ci
-    cp package-lock.json node_modules/.pc-installed-lock.json
-fi
-
 solver=$("$python" -c 'from pc.calculix import executable; print(executable() or "")')
 if [[ -n ${PC_CCX:-} && ! -x $solver ]]; then fail "Check PC_CCX ($PC_CCX)."; fi
 if $with_ccx && [[ -z $solver ]]; then

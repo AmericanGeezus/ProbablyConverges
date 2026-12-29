@@ -14,7 +14,9 @@ The finite element method (FEM) relies on assumptions. We've made quite a few fo
 
 ## Getting started
 
-You'll need **Python 3.12 or newer** and **Node.js 22 or newer** with npm. The launcher installs the Python packages and Three.js in the project folder on the first run. The built-in **scikit-fem** solver is enough for the three examples below.
+You'll need **Python 3.12 or newer** and a modern browser with WebGL 2. The launcher installs the Python packages in the project folder on the first run. The built-in **scikit-fem** solver is enough for the three examples below.
+
+Three.js comes with the app. You don't need Node.js or npm to run it.
 
 Download and extract the repository ZIP, or use Git to get a copy.
 
@@ -53,7 +55,6 @@ Use `--install-only` to install dependencies without starting the app, `--no-bro
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-npm ci
 python -m pc.serve --port 8766 --open-browser
 ```
 

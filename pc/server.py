@@ -1181,9 +1181,6 @@ install_workspace(
 )
 
 
-app.mount("/vendor/three", StaticFiles(directory=ROOT / "node_modules" / "three"), name="three")
-
-
 @app.get("/")
 def home():
     return FileResponse(ROOT / "web" / "index.html", media_type="text/html")

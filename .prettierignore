@@ -3,3 +3,4 @@ data/
 tools/
 .venv/
 web/material-sources/
+web/vendor/

@@ -45,10 +45,6 @@ try {
         & $pythonPath -m pip install -r requirements.txt
         if ($LASTEXITCODE -ne 0) { throw 'Python dependency installation failed.' }
     }
-    if (-not (Test-Path -LiteralPath (Join-Path $PSScriptRoot 'node_modules\three'))) {
-        npm.cmd ci
-        if ($LASTEXITCODE -ne 0) { throw 'Viewer dependency installation failed. Install Node.js/npm first.' }
-    }
     Write-Host "ProbablyConverges: $appUrl"
     Write-Host 'Use Shut down in the app when finished. Closing the browser keeps the server and calculations running.'
     $serverArgs = @('-m', 'pc.serve', '--port', "$Port")
