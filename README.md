@@ -1,12 +1,12 @@
 # ProbablyConverges
 
-How much will this bracket bend with a shelf full of books on it? Would it help to print it on its side? What if I moved the screws farther apart?
+ProbablyConverges uses finite element analysis (FEA) to estimate how your part will perform if you 3D print it. The goal is to get close enough to decide whether to change the design, try a different filament or print it as is.
 
-ProbablyConverges lets you try those changes before you make the part. Bring in a STEP file, tell it what the part is made of, how you're holding it and where the weight goes. You can see how far it bends, where stress builds up and which way the load pulls on the print layers. It runs on your computer and opens in your browser.
+Import a STEP file, choose your filament and print orientation, then show where the part is held and where the load goes. The simulation estimates how far the part bends, where stress builds up and how hard the load pulls the layers apart. It runs on your computer and opens in your browser.
 
 ![Material stress on a printed bag handle, with bright spots at the inside curves of both hooks](docs/screenshots/bag-handle/stress.png)
 
-*Where would you add more plastic? On this [bag handle](#try-it-with-a-bag-handle), the tips move the most, but the stress builds up where the hooks meet the handle.*
+*Material stress in a [PETG-CF bag handle](#try-it-with-a-bag-handle) with a downward force of 150 N on each hook.*
 
 When my niece and nephew started getting into 3D modeling and printing, I wanted a way to show them what happens to the things they design when you put a load on them. I put together a way for them to click on faces and run my CalculiX scripts. It grew from there.
 
@@ -130,7 +130,7 @@ Open **Notes & warnings** to see what the solver assumed about the supports, loa
 
 </details>
 
-Now choose **Copy to Draft**. Try **250 N** on one hook and **50 N** on the other. The total is still 300 N. Calculate again and open **Compare**. Which side moves farther? Where would you add plastic now?
+Where would you add more plastic? Choose **Copy to Draft** and try **250 N** on one hook and **50 N** on the other. The total is still 300 N. Calculate again and open **Compare**. Would you reinforce the same spot?
 
 ### Try the other examples
 
