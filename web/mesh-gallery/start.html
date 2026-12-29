@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mesh suitability · ProbablyConverges</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./mesh-gallery.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/vendor/three/build/three.module.js",
+          "three/addons/": "/vendor/three/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="./start.js"></script>
+  </head>
+  <body>
+    <main class="start-page">
+      <header class="start-hero">
+        <p class="start-eyebrow">Mesh suitability guide</p>
+        <h1>A good mesh is more than a good quality score.</h1>
+        <p>
+          minSICN tells you whether individual tetrahedra are well shaped. It does not tell you
+          whether the mesh resolves the geometry, connects the intended load path, or represents
+          loads and supports faithfully. Use four separate checks before trusting a solve.
+        </p>
+        <p class="gallery-nav">
+          <a href="index.html">Open the side-by-side comparison gallery</a>
+          <span>·</span>
+          <a href="lesson.html?id=reference">Begin with the reference lesson</a>
+        </p>
+      </header>
+
+      <section class="mental-model" aria-labelledby="mental-model-title">
+        <h2 id="mental-model-title">The four questions</h2>
+        <div class="mental-model-grid">
+          <article>
+            <span class="mental-model-number">01</span>
+            <h3>Shape</h3>
+            <p>Is each tetrahedron mathematically well conditioned?</p>
+            <p class="mental-model-tool">Tool: minimum and median minSICN, low-quality markers.</p>
+          </article>
+          <article>
+            <span class="mental-model-number">02</span>
+            <h3>Resolution</h3>
+            <p>Are there enough elements to capture the geometry and the result gradient?</p>
+            <p class="mental-model-tool">Tool: element size, local refinement, result comparison.</p>
+          </article>
+          <article>
+            <span class="mental-model-number">03</span>
+            <h3>Connectivity</h3>
+            <p>Does the mesh represent the intended bonded, tied, or contact load path?</p>
+            <p class="mental-model-tool">Tool: shared nodes, interface density, joint definition.</p>
+          </article>
+          <article>
+            <span class="mental-model-number">04</span>
+            <h3>Boundary idealization</h3>
+            <p>Do the loads and supports match the real engaged area without artificial singularities?</p>
+            <p class="mental-model-tool">Tool: loaded/supported patches, contact footprint, convergence behavior.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="decision-guide" aria-labelledby="decision-title">
+        <h2 id="decision-title">When to continue, investigate, or stop</h2>
+        <div class="decision-guide-grid">
+          <article data-level="proceed">
+            <h3>Proceed</h3>
+            <p>No mesh-quality blocker is visible. Continue, but verify the resolution and physical assumptions that control the answer.</p>
+          </article>
+          <article data-level="review">
+            <h3>Review</h3>
+            <p>The element's location or the physics decides. Refine the critical region if its result matters; otherwise document the limitation.</p>
+          </article>
+          <article data-level="stop">
+            <h3>Stop and remesh</h3>
+            <p>Cancel before solving. Invalid elements, global distortion, or a missing intended connection make the result untrustworthy.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="curriculum" aria-labelledby="curriculum-title">
+        <h2 id="curriculum-title">Lessons and comparisons</h2>
+        <p>Each lesson includes a synthetic mesh, the result failure mode to watch for, and a practical acceptance check.</p>
+        <p class="gallery-status" role="status"></p>
+        <div id="lesson-groups"></div>
+      </section>
+    </main>
+  </body>
+</html>

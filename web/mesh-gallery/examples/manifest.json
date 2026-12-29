@@ -1,0 +1,891 @@
+[
+  {
+    "id": "reference",
+    "title": "Regular reference mesh",
+    "group": "Start here",
+    "summary": "A clean shape-quality baseline that still says nothing about whether the mesh is fine enough.",
+    "idealizedTet": {
+      "file": "idealized-tet.json",
+      "position": [
+        1,
+        1,
+        1
+      ]
+    },
+    "problem": "A uniform grid of equal cubes is split into congruent tetrahedra. The two selected mesh elements share a triangular face: rotate the view to see how they occupy neighboring volumes. Their shape score is about 0.775. The optional idealized tet is a constructed regular tetrahedron with six equal edges and quality 1; it is a shape reference, not an element of this mesh.",
+    "resultImpact": [
+      "Well-shaped elements let the solver build and solve the equations reliably, so shape-related numerical noise is low.",
+      "Good shape quality does not prove the mesh is fine enough. A uniform coarse mesh can be stable and still miss a hole, thin wall, contact patch, or stress gradient.",
+      "The result may be numerically smooth but physically inaccurate until the quantity you care about stabilizes under refinement."
+    ],
+    "lookFor": [
+      "Minimum and median quality are close, with no low-quality markers.",
+      "Element spacing is uniform and appropriate for the geometry.",
+      "The result quantity changes little after targeted refinement."
+    ],
+    "practicalCheck": "Refine the region that controls the answer and compare displacement, stress, strain, or contact pressure. Shape quality tells you whether the elements are healthy; a refinement comparison tells you whether there are enough healthy elements.",
+    "takeaway": "A mesh must be both well shaped and sufficiently detailed. minSICN answers only the first question.",
+    "decision": {
+      "level": "proceed",
+      "label": "Proceed on shape quality",
+      "reason": "No element-shape reason to cancel. Still verify resolution before trusting the result."
+    },
+    "inspectionPoints": [
+      {
+        "label": "Mesh tet A",
+        "role": "Actual reference-mesh element",
+        "near": [
+          0.5,
+          0.25,
+          0.25
+        ]
+      },
+      {
+        "label": "Mesh tet B",
+        "role": "Neighbor sharing a mesh face",
+        "neighbor_of": 0
+      }
+    ]
+  },
+  {
+    "id": "slivers",
+    "title": "Local sliver tetrahedra",
+    "group": "Element shape",
+    "summary": "A few nearly flat elements can poison local stress and strain while leaving the global mesh looking healthy.",
+    "problem": "Two tetrahedra are nearly flat. Their edge lengths remain ordinary, but their corners lie almost in one plane, so they enclose tiny volume. The minimum quality collapses to 0.027 while the median stays at the healthy reference value because only two elements are distorted. Click the red and amber markers to see how little height the element has.",
+    "resultImpact": [
+      "Strain is displacement difference divided by a height. When that height is tiny, small displacement errors become large local strain errors.",
+      "Local stress, permanent strain, and contact pressure near the sliver can be overestimated or underestimated and may change sharply with a small remesh.",
+      "Global movement and reactions may remain credible when only a few elements are affected; a healthy median does not clear the worst element."
+    ],
+    "lookFor": [
+      "Minimum quality is far below the median.",
+      "Markers cluster at a curved surface, sharp corner, size transition, or interface.",
+      "The questionable peak moves or changes sharply after a small local refinement."
+    ],
+    "practicalCheck": "Refine or remesh the sliver region and compare the local peak. If the peak is highly mesh-sensitive, report it as unresolved rather than as a physical value.",
+    "takeaway": "The worst element matters most when it sits where the answer matters. Location turns a small defect into a critical oneâ€”or makes it harmless.",
+    "decision": {
+      "level": "review",
+      "label": "Inspect location before solving",
+      "reason": "Cancel and remesh if a sliver lies at a load, support, contact interface, bore, or expected peak. If it is remote, the run may continue, but do not trust the local peak."
+    },
+    "inspectionPoints": [
+      {
+        "label": "Sliver",
+        "role": "Lowest-scoring element",
+        "worst": true
+      },
+      {
+        "label": "Neighbor",
+        "role": "Element beside the sliver",
+        "neighbor_of": 0
+      }
+    ]
+  },
+  {
+    "id": "stretched",
+    "title": "Strongly stretched tetrahedra",
+    "group": "Element shape",
+    "summary": "When every element is distorted, the whole solutionâ€”not just one peakâ€”is suspect.",
+    "problem": "The grid is stretched ninefold along its length. Every tetrahedron has a long direction and short cross-section. All 12 elements fall below 0.20, and the median is also low, so this is a global shape problem rather than an isolated defect. Click any marker and compare its long span with its thickness.",
+    "resultImpact": [
+      "Long, narrow elements interpolate poorly across the short direction and can distort stiffness, displacement gradients, and stress recovery.",
+      "Because every element is affected, global movement, stress, strain, and contact results may all be biased; solver convergence can also suffer.",
+      "Refining only a result hotspot will not repair the underlying global distortion."
+    ],
+    "lookFor": [
+      "Both minimum and median quality are poor.",
+      "Most or all elements are marked.",
+      "Element dimensions differ by a large factor along different axes."
+    ],
+    "practicalCheck": "Rebuild the mesh with balanced dimensions. Do not try to solve through global distortion by adding iterations or loosening convergence tolerances.",
+    "takeaway": "A low median means the mesh has a systemic shape problem. A low minimum with a good median is a local investigation.",
+    "decision": {
+      "level": "stop",
+      "label": "Stop and remesh",
+      "reason": "Every element is below 0.20 and the median is 0.189. Do not spend solve time on this mesh; rebuild it with balanced dimensions."
+    },
+    "inspectionPoints": [
+      {
+        "label": "Stretched tet A",
+        "role": "Long element in the stretched grid",
+        "near": [
+          2,
+          0.25,
+          0.25
+        ]
+      },
+      {
+        "label": "Stretched tet B",
+        "role": "Adjacent element in the same grid",
+        "neighbor_of": 0
+      }
+    ]
+  },
+  {
+    "id": "inverted",
+    "title": "Inverted tetrahedron",
+    "group": "Element shape",
+    "summary": "One invalid element corrupts the equations even when the exterior and median look fine.",
+    "invalid": true,
+    "problem": "Two corners are swapped in one tetrahedron's connectivity. Its signed volume and signed quality become negative while the exterior wireframe and median quality still look normal. Click the red marker to highlight the invalid element.",
+    "resultImpact": [
+      "An inverted element corrupts element stiffness and volume calculations, so the assembled equations no longer represent a valid physical mesh.",
+      "The exterior surface and median can hide the defect; the single negative minimum is the critical evidence.",
+      "No result from a mesh containing an inverted or zero-volume element should be trusted."
+    ],
+    "lookFor": [
+      "Any zero or negative element quality.",
+      "An invalid element hidden among otherwise healthy neighbors.",
+      "A mesher or solver rejection before the solve starts."
+    ],
+    "practicalCheck": "Repair connectivity or remesh the affected region. Do not attempt to interpret results from an invalid mesh.",
+    "takeaway": "Non-positive quality is a hard stop. A positive median cannot rescue an invalid element.",
+    "decision": {
+      "level": "stop",
+      "label": "Stop â€” invalid mesh",
+      "reason": "Cancel before solving. Repair the connectivity or remesh; the application will reject non-positive element quality."
+    },
+    "inspectionPoints": [
+      {
+        "label": "Inverted tet",
+        "role": "Negative signed quality",
+        "worst": true
+      },
+      {
+        "label": "Valid neighbor",
+        "role": "Neighbor with ordinary connectivity",
+        "neighbor_of": 0
+      }
+    ]
+  },
+  {
+    "id": "transition",
+    "title": "Abrupt fine-to-coarse transition",
+    "group": "Mesh resolution",
+    "summary": "Perfect tetrahedra can still fail to capture a gradient when element size changes too abruptly.",
+    "problem": "A fine region meets a coarse region at a conforming interface. The tetrahedra remain well shaped, so there are no markers below 0.20, but element size increases abruptly across the seam. Follow the wireframe from the dense side to the coarse side and imagine a stress gradient crossing it.",
+    "resultImpact": [
+      "Shape quality is good, so numerical conditioning is not the main concern.",
+      "The coarse side can miss a rapidly changing stress or strain field, creating an artificial jump or an underpredicted peak near the transition.",
+      "Contact pressure and plastic strain are especially sensitive if an interface or yielding front crosses the size transition."
+    ],
+    "lookFor": [
+      "No low-quality markers despite a visible size jump.",
+      "A result peak located near the fine/coarse seam.",
+      "Large changes in the peak after refining only the coarse side."
+    ],
+    "practicalCheck": "Refine the transition and compare both peak value and peak location. A stable global displacement does not prove the local stress is stable.",
+    "takeaway": "A smooth result requires both good elements and smooth changes in element size where the physics changes quickly.",
+    "decision": {
+      "level": "proceed",
+      "label": "Proceed with a refinement check",
+      "reason": "There is no shape-quality blocker. If the result varies rapidly near the transition, refine that region before accepting local values."
+    },
+    "inspectionPoints": [
+      {
+        "label": "Fine side",
+        "role": "Fine-side interface triangle",
+        "near": [
+          0.9,
+          0.25,
+          0.25
+        ],
+        "plane": [
+          0,
+          1
+        ]
+      },
+      {
+        "label": "Coarse side",
+        "role": "Element sharing the fine-side face",
+        "neighbor_of": 0
+      }
+    ]
+  },
+  {
+    "id": "thin-wall",
+    "title": "Coarse thin wall",
+    "group": "Mesh resolution",
+    "summary": "Excellent element shape can hide inadequate through-thickness resolution.",
+    "problem": "The wall has many elements along its length and height but only one layer through its thickness. Every tetrahedron has the same excellent shape score as the reference mesh, so the quality tool reports no problem. Rotate the wall to see the single through-thickness layer: element shape and element size answer different questions.",
+    "resultImpact": [
+      "Good minSICN says nothing about how many elements resolve the wall thickness.",
+      "For smooth global bending, one layer of curved, higher-order solver elements may provide a rough deflection. Surface stress, contact pressure, yielding, and through-thickness strain gradients are much less reliable.",
+      "The quality summary can look perfect while the physics resolution is inadequate."
+    ],
+    "lookFor": [
+      "Only one element layer through a dimension that controls bending, shear, or through-wall contact.",
+      "A result that changes when through-thickness refinement is added.",
+      "Surface values that look smooth but do not stabilize under refinement."
+    ],
+    "practicalCheck": "Add elements through the thickness and compare surface stress, strain, contact pressure, and deflection. The required count depends on the physics; convergence, not a universal rule, decides.",
+    "takeaway": "Resolution is directional. A mesh can be dense in two directions and still be too coarse in the third direction that matters.",
+    "decision": {
+      "level": "review",
+      "label": "Review the physics being solved",
+      "reason": "Cancel and add through-thickness elements if bending stress, contact pressure, or plastic strain matters. A rough global-deflection screen may still continue."
+    },
+    "inspectionPoints": [
+      {
+        "label": "Front wall face",
+        "role": "Element on one side of the wall",
+        "near": [
+          2.5,
+          0,
+          2.5
+        ],
+        "plane": [
+          1,
+          0
+        ]
+      },
+      {
+        "label": "Back wall face",
+        "role": "Element on the opposite side",
+        "near": [
+          2.5,
+          1,
+          2.5
+        ],
+        "plane": [
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hole-coarse",
+    "title": "Under-resolved hole",
+    "group": "Mesh resolution",
+    "summary": "A coarse polygonal bore can have healthy tetrahedra and still misrepresent contact area and bearing stress.",
+    "companion": "hole-fine",
+    "annotations": [
+      {
+        "position": [
+          1,
+          0,
+          0.5
+        ],
+        "label": "12-sided hole boundary"
+      }
+    ],
+    "problem": "The bore is represented by 12 straight segments around its circumference. The tetrahedra are reasonably shaped and none fall below 0.20, but the circular hole has become a polygon. Compare this with the 24-sided version: the geometry resolution changed even though the quality warning did not appear.",
+    "resultImpact": [
+      "The chorded boundary changes the effective hole radius and contact area, especially where the true circle curves between mesh nodes.",
+      "Bearing pressure and the stress concentration around the hole can be underresolved or shifted.",
+      "Global movement may look reasonable while the local joint behavior is wrong."
+    ],
+    "lookFor": [
+      "Visible straight facets around a curved hole or fillet.",
+      "Too few segments around the circumference for the contact or stress field.",
+      "Large changes in contact pressure after local hole refinement."
+    ],
+    "practicalCheck": "Refine around the hole and compare contact area, bearing pressure, and nearby stress. Also check whether the faceted geometry changes the fit or clearance.",
+    "takeaway": "Geometry resolution is separate from element shape. A good tetrahedron on a bad approximation of a circle is still a bad model of the hole.",
+    "decision": {
+      "level": "review",
+      "label": "Review hole-dependent results",
+      "reason": "Stop and refine the bore if contact, fit, bearing pressure, or hole-edge stress matters. A global screening run may continue with the limitation recorded."
+    },
+    "inspectionPoints": [
+      {
+        "label": "Bore segment 1",
+        "role": "Element on the polygonal hole boundary",
+        "near": [
+          0.9659258262890683,
+          0.25881904510252074,
+          0.5
+        ],
+        "bore": true
+      },
+      {
+        "label": "Bore segment 2",
+        "role": "Element on the polygonal hole boundary",
+        "near": [
+          0.7071067811865476,
+          0.7071067811865476,
+          0.5
+        ],
+        "bore": true
+      }
+    ]
+  },
+  {
+    "id": "hole-fine",
+    "title": "Refined hole",
+    "group": "Mesh resolution",
+    "summary": "Refinement improves geometry fidelity even when the minimum shape score gets slightly worse.",
+    "companion": "hole-coarse",
+    "annotations": [
+      {
+        "position": [
+          1,
+          0,
+          0.5
+        ],
+        "label": "24-sided hole boundary"
+      }
+    ],
+    "problem": "The same plate uses 24 straight segments around the bore and three radial layers. The circle is represented more faithfully, but the narrower wedges lower the minimum minSICN from 0.438 to 0.304. Both meshes are above the warning cutoff; the finer mesh is geometrically better despite its lower shape score.",
+    "resultImpact": [
+      "The chord error is smaller, so contact area and the effective bore shape are closer to the intended circle.",
+      "More elements around the hole better resolve bearing pressure and the circumferential stress gradient.",
+      "A lower minimum quality does not automatically mean a worse structural mesh when the change comes from justified geometric refinement."
+    ],
+    "lookFor": [
+      "Twice as many segments around the bore, with no new low-quality elements.",
+      "Smaller changes in contact area and bearing pressure on the next refinement.",
+      "A lower minimum score accepted because the geometry is more faithful."
+    ],
+    "practicalCheck": "Compare contact area and bearing pressure with the coarse bore. Refine once more only if those values still change materially.",
+    "takeaway": "Do not optimize minSICN in isolation. The goal is a suitable mesh, not the prettiest score.",
+    "decision": {
+      "level": "proceed",
+      "label": "Proceed with a convergence check",
+      "reason": "The refined bore has no shape-quality blocker and better geometric fidelity. Confirm that hole-dependent results stabilize."
+    },
+    "inspectionPoints": [
+      {
+        "label": "Bore segment 1",
+        "role": "Element on the polygonal hole boundary",
+        "near": [
+          0.9914448613738104,
+          0.13052619222005157,
+          0.5
+        ],
+        "bore": true
+      },
+      {
+        "label": "Bore segment 2",
+        "role": "Element on the polygonal hole boundary",
+        "near": [
+          0.9238795325112867,
+          0.3826834323650898,
+          0.5
+        ],
+        "bore": true
+      }
+    ]
+  },
+  {
+    "id": "contact-matched",
+    "title": "Matched contact resolution",
+    "group": "Connectivity & contact",
+    "summary": "Similar mesh density on both sides gives contact pressure a clearer, more stable starting point.",
+    "companion": "contact-mismatch",
+    "annotations": [
+      {
+        "position": [
+          1.02,
+          1,
+          1
+        ],
+        "label": "Matched contact faces"
+      }
+    ],
+    "problem": "Both blocks use the same surface mesh density at the interface. The small visible gap is exaggerated so the two contact faces can be seen. The quality scores are healthy, and neither side is asked to represent a contact patch with dramatically fewer triangles than the other.",
+    "resultImpact": [
+      "Contact patch growth and pressure distribution are easier to resolve consistently on both surfaces.",
+      "Penalty contact does not require identical node-to-node matching, but balanced surface resolution reduces avoidable asymmetry.",
+      "Matched density still does not prove convergence; absolute surface size and contact stiffness still matter."
+    ],
+    "lookFor": [
+      "Similar triangle sizes on both sides of the interface.",
+      "No one-sided coarse limitation as the contact patch grows.",
+      "Pressure and area change little when both faces are refined together."
+    ],
+    "practicalCheck": "Compare with the mismatched case, then refine both faces once. The key check is that pressure and area stabilize without changing the contact setup.",
+    "takeaway": "Matched contact meshes reduce a mesh-induced bias; they do not remove the need for contact convergence.",
+    "decision": {
+      "level": "proceed",
+      "label": "Proceed with contact refinement",
+      "reason": "No shape or resolution mismatch is apparent. Verify contact convergence if pressure or slip is important."
+    },
+    "inspectionPoints": [
+      {
+        "label": "Left contact face",
+        "role": "Left interface element",
+        "near": [
+          1,
+          0.25,
+          0.25
+        ],
+        "plane": [
+          0,
+          1
+        ]
+      },
+      {
+        "label": "Right contact face",
+        "role": "Opposing interface element",
+        "near": [
+          1.04,
+          0.25,
+          0.25
+        ],
+        "plane": [
+          0,
+          1.04
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contact-mismatch",
+    "title": "Mismatched contact resolution",
+    "group": "Connectivity & contact",
+    "summary": "One coarse contact face can control pressure and slip even when every tetrahedron is well shaped.",
+    "companion": "contact-matched",
+    "annotations": [
+      {
+        "position": [
+          1.02,
+          1,
+          1
+        ],
+        "label": "Coarse/fine contact mismatch"
+      }
+    ],
+    "problem": "The left block has a coarse contact face while the right block has a finer one. Both meshes have good minSICN and no low-quality markers. The problem is visible only when comparing triangle density across the interface, which is exactly the kind of issue a single quality minimum cannot report.",
+    "resultImpact": [
+      "The coarse surface limits how accurately the contact patch edge and pressure distribution can be represented.",
+      "Normal pressure, friction slip, and local stress can become mesh-dependent or asymmetric.",
+      "Global reactions may balance while the local contact result is unreliable."
+    ],
+    "lookFor": [
+      "A large difference in surface triangle size across a contact interface.",
+      "Pressure peaks that move when only one side is refined.",
+      "Contact area or slip that changes significantly with surface refinement."
+    ],
+    "practicalCheck": "Refine the coarse face until the two sides are comparable, then compare contact pressure, area, and resultants. Refining only the fine side usually does not fix the limitation.",
+    "takeaway": "Contact quality is a property of the interface, not just of each body independently.",
+    "decision": {
+      "level": "review",
+      "label": "Review contact-critical results",
+      "reason": "Stop and refine the coarse face if contact pressure, slip, or local stress drives the design. A global load-path screen may continue."
+    },
+    "inspectionPoints": [
+      {
+        "label": "Coarse contact face",
+        "role": "Coarse left interface triangle",
+        "near": [
+          1,
+          0.25,
+          0.25
+        ],
+        "plane": [
+          0,
+          1
+        ]
+      },
+      {
+        "label": "Fine contact face",
+        "role": "Fine right interface triangle",
+        "near": [
+          1.04,
+          0.25,
+          0.25
+        ],
+        "plane": [
+          0,
+          1.04
+        ]
+      }
+    ]
+  },
+  {
+    "id": "merged-interface",
+    "title": "Shared-node interface",
+    "group": "Connectivity & contact",
+    "summary": "A bonded-looking joint has stiffness continuity only when the intended connection exists in the mesh/model.",
+    "companion": "unmerged-interface",
+    "annotations": [
+      {
+        "position": [
+          1,
+          1,
+          1
+        ],
+        "label": "Shared interface nodes"
+      }
+    ],
+    "problem": "The two regions share nodes at their common plane. In a continuous solid, those shared nodes let stiffness and displacement transfer across the interface. The wireframe looks continuous because the mesh is conforming. In an assembly, the same physical continuity must be represented by the intended bonded/tied connection.",
+    "resultImpact": [
+      "Displacement and force can cross the interface because both sides share the same movable nodes.",
+      "There is no artificial joint flexibility from duplicate, unconnected nodes.",
+      "A continuous mesh still needs the intended material response if the real parts are separate bodies."
+    ],
+    "lookFor": [
+      "Shared nodes or an explicit bonded/tied connection at the interface.",
+      "Smooth displacement across the joint.",
+      "Force transfer consistent with the intended load path."
+    ],
+    "practicalCheck": "Inspect mesh connectivity and the modeled joint type. For separate solids, confirm that a bonded/tied/contact definition actually transfers the intended load.",
+    "takeaway": "Visual contact is not structural connection. The mesh and the physical joint definition must agree.",
+    "decision": {
+      "level": "proceed",
+      "label": "Proceed if the joint intent matches",
+      "reason": "The mesh has continuity. Confirm that the physical model uses the same bonded or continuous assumption."
+    },
+    "inspectionPoints": [
+      {
+        "label": "Left interface tet",
+        "role": "Element ending at the interface",
+        "near": [
+          0.9,
+          0.25,
+          0.25
+        ],
+        "plane": [
+          0,
+          1
+        ]
+      },
+      {
+        "label": "Right interface tet",
+        "role": "Element with the same interface nodes",
+        "near": [
+          1.1,
+          0.25,
+          0.25
+        ],
+        "plane": [
+          0,
+          1
+        ],
+        "matching_face_of": 0
+      }
+    ]
+  },
+  {
+    "id": "unmerged-interface",
+    "title": "Unmerged bonded interface",
+    "group": "Connectivity & contact",
+    "summary": "Two blocks can touch geometrically and still share no stiffness if their interface nodes are duplicated.",
+    "companion": "merged-interface",
+    "annotations": [
+      {
+        "position": [
+          1,
+          1,
+          1
+        ],
+        "label": "Duplicate interface nodes"
+      }
+    ],
+    "problem": "The two blocks occupy adjacent space and their surface wireframe appears continuous, but each side has its own copy of the interface nodes. Without a bonded/tied connection, those duplicate nodes move independently and do not transfer stiffness. The mesh can have excellent quality and still represent the wrong load path.",
+    "resultImpact": [
+      "A joint intended to be bonded can behave as disconnected or far too flexible.",
+      "Displacement may jump across the seam and force may not transfer as intended.",
+      "Global equilibrium can still look plausible while the internal load path is wrong."
+    ],
+    "lookFor": [
+      "Duplicate nodes at a plane that is supposed to be bonded.",
+      "A visible or numerical displacement jump across the interface.",
+      "Unexpectedly low stiffness or missing force transfer."
+    ],
+    "practicalCheck": "Inspect connectivity and the joint definition. Merge nodes for a continuous solid, or add the intended bonded/tied connection for separate bodies. If the real joint is contact-only, duplicate nodes are normal and contact must be defined.",
+    "takeaway": "Mesh quality cannot detect a missing physical connection. Connectivity is a separate acceptance check.",
+    "decision": {
+      "level": "stop",
+      "label": "Stop for an intended bonded joint",
+      "reason": "Cancel until the interface shares nodes or has the intended bonded/tied connection. If contact-only behavior is intended, model that explicitly instead."
+    },
+    "inspectionPoints": [
+      {
+        "label": "Left interface tet",
+        "role": "Left body mesh",
+        "near": [
+          0.9,
+          0.25,
+          0.25
+        ],
+        "plane": [
+          0,
+          1
+        ]
+      },
+      {
+        "label": "Right interface tet",
+        "role": "Coincident face with separate node identities",
+        "near": [
+          1.1,
+          0.25,
+          0.25
+        ],
+        "plane": [
+          0,
+          1
+        ],
+        "matching_face_of": 0
+      }
+    ]
+  },
+  {
+    "id": "bc-coarse",
+    "title": "Coarse load/support patch",
+    "group": "Boundary idealization",
+    "summary": "A few nodes on a loaded or fixed face can create artificial stiffness and local stress peaks.",
+    "companion": "bc-refined",
+    "annotations": [
+      {
+        "position": [
+          0,
+          1,
+          1
+        ],
+        "label": "Load face: few nodes"
+      },
+      {
+        "position": [
+          5,
+          1,
+          1
+        ],
+        "label": "Fixed face: few nodes"
+      }
+    ],
+    "problem": "The bar has healthy tetrahedra, but each end face contains only a 2-by-2 patch of face cells (3Ã—3 nodes). A total load spread over that small set of nodes and a fixed constraint applied to the same sparse patch can force a very local deformation pattern. Compare with the refined boundary faces.",
+    "resultImpact": [
+      "Surface load and support effects are represented over too few nodes, which can artificially stiffen or soften the boundary response.",
+      "Local stress near the loaded or fixed face can be dominated by the discretization rather than the physical load path.",
+      "Global displacement may be usable while the boundary peak is not."
+    ],
+    "lookFor": [
+      "Very few nodes on a loaded, supported, or coupled face.",
+      "Peaks located exactly at a fixed edge or load application boundary.",
+      "Large local changes after refining only the boundary faces."
+    ],
+    "practicalCheck": "Refine the loaded and supported faces and compare reaction resultants, local stress, and displacement. Check the total force as well as the peak.",
+    "takeaway": "Boundary conditions need resolution too. A good volume mesh does not fix an under-resolved load or support patch.",
+    "decision": {
+      "level": "review",
+      "label": "Review boundary-driven peaks",
+      "reason": "Stop and refine the boundary faces if local stress or constraint deformation matters. A rough global screen may continue with the limitation recorded."
+    },
+    "inspectionPoints": [
+      {
+        "label": "Loaded end",
+        "role": "Element on the load face",
+        "near": [
+          0,
+          1,
+          1
+        ],
+        "plane": [
+          0,
+          0
+        ]
+      },
+      {
+        "label": "Supported end",
+        "role": "Element on the fixed face",
+        "near": [
+          5,
+          1,
+          1
+        ],
+        "plane": [
+          0,
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bc-refined",
+    "title": "Refined load/support patch",
+    "group": "Boundary idealization",
+    "summary": "More nodes across loaded and fixed faces give the boundary conditions a more faithful representation.",
+    "companion": "bc-coarse",
+    "annotations": [
+      {
+        "position": [
+          0,
+          2,
+          2
+        ],
+        "label": "Load face: refined"
+      },
+      {
+        "position": [
+          5,
+          2,
+          2
+        ],
+        "label": "Fixed face: refined"
+      }
+    ],
+    "problem": "The same bar uses a 4-by-4 patch of face cells (5Ã—5 nodes) on each end face. Element shape quality is unchanged and excellent. The improvement is not a better minSICN; it is a better representation of how the load and support engage the surface.",
+    "resultImpact": [
+      "Surface load and support effects are distributed over more surface nodes.",
+      "Boundary deformation and local stress become less dominated by a sparse patch.",
+      "The result is closer to the intended surface loading, although real fastener/washer contact may still need a more detailed model."
+    ],
+    "lookFor": [
+      "A 4-by-4 face-cell patch instead of the coarse 2-by-2 patch.",
+      "Boundary peaks move away from individual constrained nodes.",
+      "Local stress and reactions change less on the next boundary refinement."
+    ],
+    "practicalCheck": "Compare directly with the coarse patch. Refine the end faces once more only if local stress or constraint deformation still changes.",
+    "takeaway": "Refining a boundary condition is often more valuable than refining the entire body.",
+    "decision": {
+      "level": "proceed",
+      "label": "Proceed with boundary refinement check",
+      "reason": "The boundary resolution is much better. Confirm that the load/support footprint and local result are physically appropriate."
+    },
+    "inspectionPoints": [
+      {
+        "label": "Loaded end",
+        "role": "Element on the load face",
+        "near": [
+          0,
+          1,
+          1
+        ],
+        "plane": [
+          0,
+          0
+        ]
+      },
+      {
+        "label": "Supported end",
+        "role": "Element on the fixed face",
+        "near": [
+          5,
+          1,
+          1
+        ],
+        "plane": [
+          0,
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "id": "point-load",
+    "title": "Point-load singularity",
+    "group": "Boundary idealization",
+    "summary": "An ideal point load can produce a stress peak that never converges, no matter how good the mesh is.",
+    "companion": "distributed-load",
+    "annotations": [
+      {
+        "position": [
+          1.5,
+          1,
+          2
+        ],
+        "label": "Ideal point load"
+      }
+    ],
+    "problem": "The tetrahedra are excellent, but the load is idealized as acting at one point. In continuum elasticity, an ideal point force can create a singular stress field: the peak keeps rising as the mesh is refined. That does not mean the real part has infinite stress; it means the load idealization is too sharp. Sharp internal 90Â° corners, unfilleted notches, and abrupt constraint edges can create the same non-converging spike even without a literal point load.",
+    "resultImpact": [
+      "The stress directly under the point load is not a trustworthy material value.",
+      "Refinement can make the peak larger without making it more accurate.",
+      "Reaction force and stress farther from the singular point may remain useful."
+    ],
+    "lookFor": [
+      "A peak that grows continuously with local refinement instead of stabilizing.",
+      "A marker or result maximum exactly at the point-load location.",
+      "Other quantities, such as resultant force or remote stress, changing much less."
+    ],
+    "practicalCheck": "Replace the point load with the real engaged area, such as a washer, fastener head, cable shoe, or distributed surface load. Compare resultants and stresses away from the former singularity.",
+    "takeaway": "Some result changes under refinement are caused by the physical idealization, not by a bad mesh.",
+    "decision": {
+      "level": "review",
+      "label": "Review the load idealization",
+      "reason": "Do not trust the singular peak. Cancel if that peak drives the design; otherwise continue while reporting it as non-convergent and model the real load area."
+    },
+    "inspectionPoints": [
+      {
+        "label": "At the point load",
+        "role": "Boundary element beside the idealized load point",
+        "near": [
+          1.5,
+          1,
+          2
+        ],
+        "plane": [
+          2,
+          2
+        ]
+      },
+      {
+        "label": "Interior element",
+        "role": "Element below the loaded surface",
+        "near": [
+          1.5,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "distributed-load",
+    "title": "Distributed load over a finite area",
+    "group": "Boundary idealization",
+    "summary": "Spreading load over the real contact area removes the ideal point singularity and gives the mesh a finite problem to resolve.",
+    "companion": "point-load",
+    "annotations": [
+      {
+        "position": [
+          1.5,
+          1,
+          2
+        ],
+        "label": "Finite loaded patch"
+      }
+    ],
+    "problem": "The same mesh carries the same total force over a finite patch instead of one point. The stress field no longer has the ideal point-load singularity, although the patch edges can still concentrate stress. The mesh can now resolve a physically meaningful pressure distribution.",
+    "resultImpact": [
+      "The peak can converge because the load is spread over finite area.",
+      "Local stress depends on the assumed pressure distribution and the real contact footprint.",
+      "The total resultant should remain the same as the point-load case, but the peak and local deformation change."
+    ],
+    "lookFor": [
+      "A finite loaded area instead of a single point.",
+      "A peak that stabilizes after loaded-patch refinement.",
+      "The same total force as the point-load case."
+    ],
+    "practicalCheck": "Compare with the point-load case using the same total force. Refine the finite patch until peak stress and nearby deformation stabilize.",
+    "takeaway": "A more realistic boundary idealization often matters more than a finer mesh around an unrealistic one.",
+    "decision": {
+      "level": "proceed",
+      "label": "Proceed with footprint refinement",
+      "reason": "The load idealization is physically more credible. Verify the assumed contact area and refine it if the local result matters."
+    },
+    "inspectionPoints": [
+      {
+        "label": "Load patch A",
+        "role": "Boundary element within the finite loaded area",
+        "near": [
+          1.25,
+          0.75,
+          2
+        ],
+        "plane": [
+          2,
+          2
+        ]
+      },
+      {
+        "label": "Load patch B",
+        "role": "Another element within that area",
+        "near": [
+          1.75,
+          1.25,
+          2
+        ],
+        "plane": [
+          2,
+          2
+        ]
+      }
+    ]
+  }
+]

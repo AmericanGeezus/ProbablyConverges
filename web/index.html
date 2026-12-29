@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ProbablyConverges — Workspace</title>
+    <link rel="stylesheet" href="/workspace.css" />
+    <link rel="stylesheet" href="/material-picker.css" />
+    <link rel="stylesheet" href="/intuition.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/vendor/three/build/three.module.js",
+          "three/addons/": "/vendor/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="top-bar">
+        <a class="brand" id="homeLink" href="/" aria-label="ProbablyConverges home" title="ProbablyConverges home">
+          <img class="brandmark" src="/favicon.svg" width="26" height="26" alt="" />
+          <span>ProbablyConverges</span>
+        </a>
+        <div class="mode-switch" role="group" aria-label="Workspace mode">
+          <button class="mode-btn" type="button" data-mode="setup" id="modeSetup" hidden>Setup</button>
+          <button class="mode-mesh" id="inspectOpenedMesh" type="button" aria-label="Inspect mesh" title="Inspect mesh" aria-haspopup="dialog" aria-controls="meshInspection" hidden></button>
+          <button class="mode-btn" type="button" data-mode="results" id="modeResults" hidden>Results</button>
+          <button class="mode-btn" type="button" data-mode="compare" id="modeCompare" hidden>Compare</button>
+        </div>
+        <select class="saved-run-select" id="studyRunSelect" aria-label="Open a saved setup" title="Open a saved setup" hidden></select>
+        <div class="top-bar-right">
+          <button class="tool-btn" id="exportImageButton" type="button" aria-haspopup="dialog" title="Export image (PNG)" hidden>
+            <span class="pc-icon" style="--icon: url('/icons/arrow-down-to-line.svg');" aria-hidden="true"></span>
+            <span>Export</span>
+          </button>
+          <button class="tool-btn" id="artifactsButton" type="button" aria-haspopup="dialog" aria-controls="artifactsDialog">
+            <span class="pc-icon" style="--icon: url('/icons/archive.svg');" aria-hidden="true"></span>
+            <span>Artifacts</span>
+          </button>
+          <button class="tool-btn icon-btn" id="fullscreenButton" type="button" aria-label="Fullscreen" title="Fullscreen" hidden>
+            <span class="pc-icon" style="--icon: url('/icons/maximize-2.svg');" aria-hidden="true"></span>
+          </button>
+          <button class="job-pill" id="jobPill" type="button" popovertarget="jobStatus" aria-expanded="false" hidden></button>
+          <section class="job-status" id="jobStatus" popover aria-labelledby="jobStatusTitle"></section>
+          <span class="v-divider"></span>
+          <button class="tool-btn icon-btn" id="referenceButton" type="button" data-cheatsheet="last" aria-label="Reference cards" title="Reference cards (press ?)">
+            <span class="pc-icon" style="--icon: url('/icons/notebook-tabs.svg');" aria-hidden="true"></span>
+          </button>
+          <a class="glossary-trigger icon-btn" href="/glossary.html" target="_blank" rel="noopener" aria-label="Open full glossary" title="Open full glossary">
+            <span class="pc-icon" style="--icon: url('/icons/book-open.svg');" aria-hidden="true"></span>
+          </a>
+          <button class="power-button" id="shutdownButton" type="button" title="Shut down ProbablyConverges" aria-label="Shut down ProbablyConverges">
+            <span class="pc-icon" style="--icon: url('/icons/power.svg');" aria-hidden="true"></span>
+          </button>
+        </div>
+      </header>
+
+      <dialog id="meshInspection" class="diag-modal mesh-inspection" aria-labelledby="meshInspectionTitle">
+        <header>
+          <div>
+            <h2 id="meshInspectionTitle">Mesh quality</h2>
+            <p data-mesh-run></p>
+          </div>
+          <div class="diag-actions">
+            <a class="tool-btn" href="/mesh-gallery/start.html" target="_blank" rel="noopener" title="Open the mesh assessment guide in a new tab" data-mesh-guide><span class="pc-icon" style="--icon: url('/icons/book-open.svg');" aria-hidden="true"></span>Mesh assessment guide</a>
+            <label class="diag-focus-toggle" title="Clip wireframe outside a sphere around the selected element">
+              <input type="checkbox" data-mesh-focus-enabled checked />
+              <span>Focus sphere</span>
+            </label>
+            <label class="diag-focus-radius" data-mesh-focus-wrap hidden>
+              <span>Radius</span>
+              <input type="range" data-mesh-focus-radius min="2" max="100" step="1" value="25" />
+              <output data-mesh-focus-value>25 mm</output>
+            </label>
+            <button class="tool-btn" type="button" data-fit-mesh>Fit mesh</button>
+            <form method="dialog">
+              <button class="tool-btn icon-btn" aria-label="Close mesh inspection" title="Close" autofocus><span class="pc-icon" style="--icon: url('/icons/x.svg');" aria-hidden="true"></span></button>
+            </form>
+          </div>
+        </header>
+        <dl class="mesh-inspection-metrics"></dl>
+        <div class="diag-body">
+          <div class="mesh-inspection-viewport diag-viewport" aria-label="Run mesh viewport">
+            <output class="mesh-inspection-selection diag-selection" hidden></output>
+          </div>
+          <aside class="diag-sidebar" aria-label="Flagged mesh elements">
+            <div class="diag-sidebar-toolbar" data-mesh-controls></div>
+            <div class="diag-sidebar-list" data-mesh-list></div>
+          </aside>
+        </div>
+        <footer>
+          <p class="mesh-inspection-legend" hidden>Click a marker or row to inspect its element. <span>Below 0.05</span><span>0.05 to below 0.10</span><span>0.10 to below 0.20</span></p>
+          <p role="status"></p>
+        </footer>
+      </dialog>
+
+      <dialog id="resultPeaks" class="diag-modal result-peaks" aria-labelledby="resultPeaksTitle">
+        <header>
+          <div>
+            <h2 id="resultPeaksTitle">Peak points</h2>
+            <p data-peaks-run></p>
+          </div>
+          <div class="diag-actions result-peaks-actions">
+            <details class="result-peaks-fields">
+              <summary>Fields</summary>
+              <div data-peaks-field-list></div>
+            </details>
+            <label class="result-peaks-limit">Top N
+              <select class="form-control" data-peaks-limit>
+                <option value="1">1</option>
+                <option value="3" selected>3</option>
+                <option value="5">5</option>
+                <option value="10">10</option>
+              </select>
+            </label>
+            <label class="diag-focus-toggle" title="Clip model outside a sphere around the selected peak">
+              <input type="checkbox" data-peaks-focus-enabled />
+              <span>Focus sphere</span>
+            </label>
+            <label class="diag-focus-radius" data-peaks-focus-wrap hidden>
+              <span>Radius</span>
+              <input type="range" data-peaks-focus-radius min="2" max="100" step="1" value="25" />
+              <output data-peaks-focus-value>25 mm</output>
+            </label>
+            <button class="tool-btn" type="button" data-fit-peaks>Fit view</button>
+            <form method="dialog">
+              <button class="tool-btn icon-btn" aria-label="Close peak points" title="Close" autofocus><span class="pc-icon" style="--icon: url('/icons/x.svg');" aria-hidden="true"></span></button>
+            </form>
+          </div>
+        </header>
+        <div class="diag-body result-peaks-body">
+          <div class="result-peaks-viewport diag-viewport" aria-label="Result peak points viewport">
+            <output class="result-peaks-selection diag-selection" hidden></output>
+          </div>
+          <aside class="diag-sidebar result-peaks-sidebar" aria-label="Bodies by peak">
+            <div class="diag-sidebar-toolbar" data-peaks-controls></div>
+            <div class="diag-sidebar-list" data-peaks-bodies></div>
+          </aside>
+        </div>
+        <footer>
+          <div class="result-peaks-legend" data-peaks-legend></div>
+          <p role="status"></p>
+        </footer>
+      </dialog>
+
+      <dialog id="connectionDiagnostics" class="diag-modal conn-diagnostics" aria-labelledby="connectionDiagnosticsTitle">
+        <header>
+          <div>
+            <h2 id="connectionDiagnosticsTitle">Connection diagnostics</h2>
+            <p data-conn-diag-run></p>
+          </div>
+          <div class="diag-actions">
+            <button class="tool-btn" type="button" data-fit-conn-diag>Fit view</button>
+            <form method="dialog">
+              <button class="tool-btn icon-btn" aria-label="Close connection diagnostics" title="Close" autofocus><span class="pc-icon" style="--icon: url('/icons/x.svg');" aria-hidden="true"></span></button>
+            </form>
+          </div>
+        </header>
+        <div class="conn-diag-cue-strip" data-conn-diag-cues></div>
+        <div class="diag-body">
+          <div class="conn-diag-viewport diag-viewport" aria-label="Connection diagnostics viewport">
+            <div class="diag-selection conn-diag-selection" data-conn-diag-selection hidden></div>
+          </div>
+          <aside class="diag-sidebar" aria-label="Filtered connections">
+            <div class="diag-sidebar-toolbar" data-conn-diag-controls></div>
+            <div class="diag-sidebar-list" data-conn-diag-tree></div>
+          </aside>
+        </div>
+        <footer>
+          <div class="conn-diag-legend" data-conn-diag-legend></div>
+          <p role="status"></p>
+        </footer>
+      </dialog>
+
+      <dialog class="shutdown-dialog" id="shutdownDialog" aria-labelledby="shutdownTitle" aria-describedby="shutdownMessage">
+        <h2 id="shutdownTitle">Shutting down…</h2>
+        <p id="shutdownMessage">Saving the current setup and stopping the local server.</p>
+        <a id="shutdownReconnect" href="/" hidden>Reconnect</a>
+      </dialog>
+
+      <div class="sub-bar" id="subBar" hidden>
+        <button class="tool-btn study-button" id="studyButton" type="button" aria-haspopup="dialog" aria-controls="artifactsDialog" hidden>Study</button>
+      </div>
+      <dialog id="artifactsDialog" class="artifacts-dialog" aria-labelledby="artifactsTitle">
+        <header class="drawer-head">
+          <h2 id="artifactsTitle">Artifacts</h2>
+          <form method="dialog"><button class="tool-btn icon-btn" aria-label="Close artifacts" title="Close" autofocus><span class="pc-icon" style="--icon: url('/icons/x.svg');" aria-hidden="true"></span></button></form>
+        </header>
+        <div class="artifacts-body" id="artifactsBody"></div>
+        <p class="artifacts-status" id="artifactsStatus" role="status" hidden></p>
+      </dialog>
+
+      <div class="screen-launch" id="screenRoot"></div>
+
+      <div class="workspace" id="workspaceRoot" hidden>
+        <nav class="side-rail left-rail" id="leftRail" aria-label="Setup navigation">
+          <button class="rail-btn" type="button" data-setup-task="geometry" data-setup-view="setupGeometry" aria-controls="setupGeometry" aria-label="Geometry" title="Geometry">
+            <span class="pc-icon" style="--icon: url('/icons/box.svg');" aria-hidden="true"></span>
+          </button>
+          <button class="rail-btn" type="button" data-setup-task="material" data-setup-view="setupMaterial" aria-controls="setupMaterial" aria-label="Materials" title="Materials">
+            <span class="pc-icon" style="--icon: url('/icons/swatch-book.svg');" aria-hidden="true"></span>
+          </button>
+          <button class="rail-btn" type="button" data-setup-task="print" data-setup-view="setupGeometry" aria-controls="setupGeometry" aria-label="Print-bed faces" title="Print-bed faces" hidden>
+            <span class="pc-icon" style="--icon: url('/icons/layers.svg');" aria-hidden="true"></span>
+          </button>
+          <button class="rail-btn" type="button" data-setup-task="connections" data-setup-view="setupGeometry" aria-controls="setupGeometry" aria-label="Connections" title="Connections" hidden>
+            <span class="pc-icon" style="--icon: url('/icons/link-2.svg');" aria-hidden="true"></span>
+          </button>
+          <button class="rail-btn" type="button" data-setup-task="supports" data-setup-view="setupLoads" aria-controls="setupLoads" aria-label="Supports" title="Supports">
+            <span class="pc-icon" style="--icon: url('/icons/lock.svg');" aria-hidden="true"></span>
+          </button>
+          <button class="rail-btn" type="button" data-setup-task="loads" data-setup-view="setupLoads" aria-controls="setupLoads" aria-label="Loads" title="Loads">
+            <span class="pc-icon" style="--icon: url('/icons/arrow-down-to-line.svg');" aria-hidden="true"></span>
+          </button>
+          <button class="rail-btn" type="button" data-setup-task="solver" data-setup-view="setupSolver" aria-controls="setupSolver" aria-label="Mesh & solver" title="Mesh & solver">
+            <span class="pc-icon" style="--icon: url('/icons/grid-3x3.svg');" aria-hidden="true"></span>
+          </button>
+          <button class="rail-btn" type="button" data-setup-view="setupAnnotations" aria-controls="setupAnnotations" aria-label="Annotations" title="Annotations">
+            <span class="pc-icon" style="--icon: url('/icons/sticky-note.svg');" aria-hidden="true"></span>
+          </button>
+          <button class="rail-btn setup-ledger-button" type="button" data-setup-view="setupLedger" aria-controls="setupLedger" aria-label="Setup ledger" title="Setup ledger">
+            <span class="pc-icon" style="--icon: url('/icons/clipboard-list.svg');" aria-hidden="true"></span>
+          </button>
+          <button class="rail-btn" id="previousSetupButton" type="button" aria-controls="previousSetup" aria-expanded="false" aria-label="Previous setup" title="Previous setup" hidden>
+            <span class="pc-icon" style="--icon: url('/icons/clipboard-clock.svg');" aria-hidden="true"></span>
+          </button>
+        </nav>
+        <aside class="side-drawer left-drawer open" id="leftDrawer">
+          <div class="drawer-head"><div class="drawer-title" id="setupViewTitle">Setup ledger</div></div>
+          <div class="drawer-scroll setup-ledger" id="setupLedger"></div>
+          <div class="drawer-scroll setup-annotations-drawer" id="setupAnnotations" hidden></div>
+          <div class="drawer-scroll" id="setupPanel" hidden></div>
+        </aside>
+
+        <main class="stage">
+          <div class="viewport" id="viewport"></div>
+          <aside id="previousSetup" class="previous-setup-window" aria-label="Previous setup" hidden></aside>
+          <section class="compare-stage" id="compareStage" aria-label="Side-by-side run comparison" hidden>
+            <div class="compare-panes">
+              <div class="compare-pane compare-pane-baseline">
+                <header class="compare-pane-head">
+                  <span class="compare-role-badge baseline">Baseline</span>
+                  <select id="compareBaselineSelect" class="compare-run-select" aria-label="Baseline run"></select>
+                  <button type="button" id="comparePinBaseline" class="tool-btn compare-pin-btn" title="Save this run as the study baseline">
+                    <span class="pc-icon" style="--icon: url('/icons/star.svg');" aria-hidden="true"></span>
+                    <span>Set as baseline</span>
+                  </button>
+                </header>
+                <div class="compare-viewport" id="compareBaselineViewport" aria-label="Baseline 3D viewport"></div>
+                <div class="compare-pane-status" id="compareBaselineStatus" hidden></div>
+              </div>
+              <div class="compare-pane compare-pane-variant">
+                <header class="compare-pane-head">
+                  <button type="button" id="compareSwapBtn" class="tool-btn icon-btn compare-swap-btn" aria-label="Swap Baseline and Variant" title="Swap Baseline and Variant">
+                    <span class="pc-icon" style="--icon: url('/icons/arrow-left-right.svg');" aria-hidden="true"></span>
+                  </button>
+                  <span class="compare-role-badge variant">Variant</span>
+                  <select id="compareVariantSelect" class="compare-run-select" aria-label="Variant run"></select>
+                  <label class="compare-link-toggle" title="Sync camera orbit, pan, and zoom between both panes">
+                    <input type="checkbox" id="compareLinkCamera" checked />
+                    <span class="pc-icon" style="--icon: url('/icons/link-2.svg');" aria-hidden="true"></span>
+                    <span>Linked</span>
+                  </label>
+                </header>
+                <div class="compare-viewport" id="compareVariantViewport" aria-label="Variant 3D viewport"></div>
+                <div class="compare-pane-status" id="compareVariantStatus" hidden></div>
+              </div>
+            </div>
+          </section>
+          <div class="pick-banner" id="pickBanner" hidden>
+            <span data-single-solid><strong>Ctrl + right-click:</strong> subdivide flat face</span>
+            <span class="pick-counts"></span>
+            <button
+              class="help-q"
+              type="button"
+              data-glossary="fixed-face"
+              aria-label="Explain fixed faces in the glossary"
+              title="Explain fixed faces in the glossary"
+            >
+              <span class="pc-icon" style="--icon: url('/icons/circle-question-mark.svg');" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="legend" id="legendPanel" hidden></div>
+          <aside class="connections-window" id="connectionsWindow" aria-label="Connections" hidden></aside>
+          <aside class="connections-window setup-layer-window" id="setupLayerWindow" aria-label="Setup layers" hidden></aside>
+          <aside class="setup-editor-window" id="setupEditorWindow" aria-label="Setup configuration" hidden></aside>
+          <section id="setupTaskBar" class="setup-task-bar setup-task-window" aria-label="Current setup task" hidden></section>
+          <div class="stage-corner" id="stageCorner">
+            <div class="overlay-legend" id="overlayLegend" role="group" aria-label="Result overlays" hidden></div>
+          </div>
+          <div class="stage-message" id="stageMessage" hidden></div>
+        </main>
+
+        <aside class="side-drawer right-drawer open" id="rightDrawer">
+          <div class="drawer-head">
+            <div>
+              <div class="drawer-title" id="resultDrawerTitle">Summary</div>
+              <div class="drawer-subtitle" id="resultDrawerSubtitle">Whole-model findings and governing indicators.</div>
+            </div>
+          </div>
+          <div class="drawer-scroll" id="resultSummaryDrawer"></div>
+          <div class="drawer-scroll result-layer-drawer" id="resultBodiesDrawer" hidden></div>
+          <div class="drawer-scroll result-layer-drawer" id="resultConnectionsDrawer" hidden></div>
+          <div class="drawer-scroll" id="resultFieldViewDrawer" hidden></div>
+          <div class="drawer-scroll result-probes-drawer" id="resultProbesDrawer" hidden></div>
+          <div class="drawer-scroll result-annotations-drawer" id="resultAnnotationsDrawer" hidden></div>
+          <div class="drawer-scroll appearance-drawer" id="resultAppearanceDrawer" hidden></div>
+          <div class="drawer-scroll" id="resultChecksDrawer" hidden></div>
+          <div class="drawer-scroll" id="resultNotesDrawer" hidden></div>
+          <div class="drawer-scroll result-setup-ledger" id="resultSetupDrawer" hidden></div>
+          <div class="drawer-scroll" id="resultReceiptDrawer" hidden></div>
+          <div class="drawer-scroll" id="resultScopeDrawer" hidden></div>
+        </aside>
+        <nav class="side-rail right-rail" id="rightRail" aria-label="Results drawers">
+          <button class="rail-btn" type="button" data-drawer-toggle="rightDrawer" aria-controls="rightDrawer" aria-label="Toggle Results drawer" title="Toggle Results drawer">
+            <span class="pc-icon" style="--icon: url('/icons/panel-right.svg');" aria-hidden="true"></span>
+          </button>
+          <span class="rail-sep"></span>
+          <button class="rail-btn" type="button" aria-label="Summary" title="Summary" data-result-drawer="resultSummaryDrawer">
+            <span class="pc-icon" style="--icon: url('/icons/clipboard-check.svg');" aria-hidden="true"></span>
+          </button>
+          <button class="rail-btn" type="button" aria-label="Bodies" title="Bodies" data-result-drawer="resultBodiesDrawer" hidden>
+            <span class="pc-icon" style="--icon: url('/icons/boxes.svg');" aria-hidden="true"></span>
+          </button>
+          <button class="rail-btn" type="button" aria-label="Connections" title="Connections" data-result-drawer="resultConnectionsDrawer" hidden>
+            <span class="pc-icon" style="--icon: url('/icons/link-2.svg');" aria-hidden="true"></span>
+          </button>
+          <button class="rail-btn" type="button" aria-label="Field view" title="Field view" data-result-drawer="resultFieldViewDrawer">
+            <span class="pc-icon" style="--icon: url('/icons/sliders-horizontal.svg');" aria-hidden="true"></span>
+          </button>
+          <button class="rail-btn" type="button" aria-label="Point probes" title="Point probes" data-result-drawer="resultProbesDrawer">
+            <span class="pc-icon" style="--icon: url('/icons/probe.svg');" aria-hidden="true"></span>
+          </button>
+          <button class="rail-btn" type="button" aria-label="Annotations" title="Annotations" data-result-drawer="resultAnnotationsDrawer">
+            <span class="pc-icon" style="--icon: url('/icons/sticky-note.svg');" aria-hidden="true"></span>
+          </button>
+          <button class="rail-btn" type="button" aria-label="Numerical checks" title="Numerical checks" data-result-drawer="resultChecksDrawer">
+            <span class="pc-icon" style="--icon: url('/icons/scale.svg');" aria-hidden="true"></span>
+          </button>
+          <button class="rail-btn" type="button" aria-label="Notes & warnings" title="Notes & warnings" data-result-drawer="resultNotesDrawer">
+            <span class="pc-icon" style="--icon: url('/icons/triangle-exclamation-point.svg');" aria-hidden="true"></span>
+          </button>
+          <button class="rail-btn" type="button" aria-label="Setup ledger" title="Setup ledger" data-result-drawer="resultSetupDrawer" hidden>
+            <span class="pc-icon" style="--icon: url('/icons/clipboard-list.svg');" aria-hidden="true"></span>
+          </button>
+          <button class="rail-btn" type="button" aria-label="Run receipt" title="Run receipt" data-result-drawer="resultReceiptDrawer">
+            <span class="pc-icon" style="--icon: url('/icons/receipt-text.svg');" aria-hidden="true"></span>
+          </button>
+          <button class="rail-btn" type="button" aria-label="Exterior triangle budget" title="Exterior triangle budget" data-result-drawer="resultScopeDrawer" aria-expanded="false" hidden>
+            <span class="pc-icon" style="--icon: url('/icons/triangle.svg');" aria-hidden="true"></span>
+          </button>
+          <button class="rail-btn" id="inspectResultPeaks" type="button" aria-label="Inspect peak points" title="Inspect peak points" aria-haspopup="dialog" aria-controls="resultPeaks" hidden>
+            <span class="pc-icon" style="--icon: url('/icons/target.svg');" aria-hidden="true"></span>
+          </button>
+          <button class="rail-btn rail-btn-bottom" type="button" aria-label="Appearance" title="Appearance" data-result-drawer="resultAppearanceDrawer">
+            <span class="pc-icon" style="--icon: url('/icons/appearance-prism-split.svg');" aria-hidden="true"></span>
+          </button>
+        </nav>
+
+        <aside class="side-drawer right-drawer open compare-drawer" id="compareDrawer" hidden>
+          <div class="drawer-head">
+            <div>
+              <div class="drawer-title" id="compareDrawerTitle">Comparison summary</div>
+              <div class="drawer-subtitle" id="compareDrawerSubtitle">Baseline vs. Variant findings and shared references.</div>
+            </div>
+          </div>
+          <div class="drawer-scroll" id="compareSummaryDrawer"></div>
+          <div class="drawer-scroll" id="compareSetupDrawer" hidden></div>
+          <div class="drawer-scroll" id="compareScopeDrawer" hidden></div>
+          <div class="drawer-scroll compare-probes-drawer" id="compareProbesDrawer" hidden>
+            <div class="probe-drawer-toolbar" id="compareProbesToolbar"></div>
+            <div class="compare-probe-pairs-section" id="compareProbePairs" aria-label="Paired point probes"></div>
+            <div class="compare-probe-pane-section" id="compareBaselineProbePanel" aria-label="Baseline point probes"></div>
+            <div class="compare-probe-pane-section" id="compareVariantProbePanel" aria-label="Variant point probes"></div>
+            <div class="probe-drawer-empty" id="compareProbesEmpty" hidden></div>
+          </div>
+          <div class="drawer-scroll compare-annotations-drawer" id="compareAnnotationsDrawer" hidden></div>
+          <div class="drawer-scroll appearance-drawer" id="compareAppearanceDrawer" hidden></div>
+        </aside>
+        <nav class="side-rail right-rail" id="compareRail" aria-label="Comparison drawers" hidden>
+          <button class="rail-btn" type="button" data-compare-toggle aria-controls="compareDrawer" aria-label="Toggle Comparison drawer" title="Toggle Comparison drawer">
+            <span class="pc-icon" style="--icon: url('/icons/panel-right.svg');" aria-hidden="true"></span>
+          </button>
+          <span class="rail-sep"></span>
+          <button class="rail-btn" type="button" aria-label="Comparison summary" title="Comparison summary" data-compare-drawer="compareSummaryDrawer">
+            <span class="pc-icon" style="--icon: url('/icons/clipboard-check.svg');" aria-hidden="true"></span>
+          </button>
+          <button class="rail-btn" type="button" aria-label="Setup differences" title="Setup differences" data-compare-drawer="compareSetupDrawer">
+            <span class="pc-icon" style="--icon: url('/icons/sliders-horizontal.svg');" aria-hidden="true"></span>
+          </button>
+          <button class="rail-btn" type="button" aria-label="Exterior triangle budget" title="Exterior triangle budget" data-compare-drawer="compareScopeDrawer">
+            <span class="pc-icon" style="--icon: url('/icons/triangle.svg');" aria-hidden="true"></span>
+          </button>
+          <button class="rail-btn" type="button" aria-label="Point probes" title="Point probes" data-compare-drawer="compareProbesDrawer">
+            <span class="pc-icon" style="--icon: url('/icons/probe.svg');" aria-hidden="true"></span>
+          </button>
+          <button class="rail-btn" type="button" aria-label="Annotations" title="Annotations" data-compare-drawer="compareAnnotationsDrawer">
+            <span class="pc-icon" style="--icon: url('/icons/sticky-note.svg');" aria-hidden="true"></span>
+          </button>
+          <button class="rail-btn rail-btn-bottom" type="button" aria-label="Appearance" title="Appearance" data-compare-drawer="compareAppearanceDrawer">
+            <span class="pc-icon" style="--icon: url('/icons/appearance-prism-split.svg');" aria-hidden="true"></span>
+          </button>
+        </nav>
+      </div>
+
+      <footer class="appearance-bar" id="appearanceBar" hidden></footer>
+    </div>
+
+    <div class="glossary-popover" id="glossaryPopover" popover aria-label="Glossary definition"></div>
+    <div class="intuition-popover" id="cheatsheetPopover" popover aria-label="Intuition cheatsheet"></div>
+    <div class="toast" id="toast" role="status" popover="manual" hidden></div>
+
+    <script type="module" src="/workspace/app.js"></script>
+  </body>
+</html>

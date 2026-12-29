@@ -1,0 +1,273 @@
+{
+  "version": 1,
+  "solvers": {
+    "skfem-static": {
+      "name": "scikit-fem · quadratic linear statics",
+      "supports": [
+        "solid-isotropic",
+        "layer-aware",
+        "fixed-face",
+        "distributed-force",
+        "applied-torque",
+        "self-weight"
+      ]
+    },
+    "calculix-static": {
+      "name": "CalculiX · statics (elastic or plastic)",
+      "supports": [
+        "solid-isotropic",
+        "layer-aware",
+        "plasticity",
+        "fixed-face",
+        "coupled-bolt-hole",
+        "distributed-force",
+        "applied-torque",
+        "self-weight",
+        "large-deflection"
+      ]
+    }
+  },
+  "features": {
+    "assembly": {
+      "label": "Assembly studies",
+      "supported_solvers": ["calculix-static"]
+    },
+    "assembly_contact": {
+      "label": "Assembly contact connections",
+      "supported_solvers": ["calculix-static"]
+    },
+    "assembly_fasteners": {
+      "label": "Assembly fasteners (bolts and pins)",
+      "supported_solvers": ["calculix-static"]
+    },
+    "unfastened_assembly_contact": {
+      "label": "Unfastened assembly contact or interference connections",
+      "supported_solvers": ["calculix-static"]
+    },
+    "screw_mount": {
+      "label": "Screw mount",
+      "supported_solvers": ["calculix-static"]
+    },
+    "offset_load": {
+      "label": "Offset shaft/bore loading",
+      "supported_solvers": ["calculix-static"]
+    },
+    "elastic_supports": {
+      "label": "Compliant (elastic) supports",
+      "supported_solvers": ["calculix-static"]
+    },
+    "point_restraints": {
+      "label": "Point restraints",
+      "supported_solvers": ["calculix-static"]
+    },
+    "pinned_hole_faces": {
+      "label": "Pinned hole supports",
+      "supported_solvers": ["calculix-static"]
+    },
+    "sliding_plane_faces": {
+      "label": "Sliding plane constraints",
+      "supported_solvers": ["calculix-static"]
+    },
+    "rigid_stops": {
+      "label": "Rigid stops",
+      "supported_solvers": ["calculix-static"]
+    },
+    "prescribed_displacements": {
+      "label": "Prescribed displacements",
+      "supported_solvers": ["calculix-static"]
+    },
+    "interference_fits": {
+      "label": "Virtual bore interference fit",
+      "supported_solvers": ["calculix-static"]
+    },
+    "torque": {
+      "label": "Applied torque",
+      "supported_solvers": ["skfem-static", "calculix-static"]
+    },
+    "large_deflection": {
+      "label": "Large deflection",
+      "supported_solvers": ["calculix-static"]
+    },
+    "plasticity": {
+      "label": "Single-body plasticity",
+      "supported_solvers": ["calculix-static"]
+    },
+    "assembly_plasticity": {
+      "label": "Per-body assembly plasticity",
+      "supported_solvers": ["calculix-static"]
+    },
+    "layer_orientation": {
+      "label": "Single-body layer orientation",
+      "supported_solvers": ["skfem-static", "calculix-static"]
+    },
+    "print_configuration": {
+      "label": "Print configuration with walls & infill",
+      "supported_solvers": ["calculix-static"]
+    },
+    "assembly_print_plasticity": {
+      "label": "Assembly body with walls & infill and yielding",
+      "supported_solvers": []
+    }
+  },
+  "rules": [
+    {
+      "id": "assembly-requires-calculix",
+      "type": "requires_solver",
+      "feature": "assembly",
+      "solver": "calculix-static",
+      "message": "Assembly studies require CalculiX."
+    },
+    {
+      "id": "assembly-offset-incompatible",
+      "type": "incompatible",
+      "features": ["assembly", "offset_load"],
+      "message": "Assembly studies require direct loading; offset shaft/bore loading cannot be combined with an assembly."
+    },
+    {
+      "id": "assembly-layer-incompatible",
+      "type": "incompatible",
+      "features": ["assembly", "layer_orientation"],
+      "message": "Assembly studies do not support a single-body layer orientation; remove the layer-aware setup or use a single solid."
+    },
+    {
+      "id": "assembly-plasticity-incompatible",
+      "type": "incompatible",
+      "features": ["assembly", "plasticity"],
+      "message": "Assembly studies do not support single-body plasticity; set yielding per body instead."
+    },
+    {
+      "id": "screw-mount-requires-calculix",
+      "type": "requires_solver",
+      "feature": "screw_mount",
+      "solver": "calculix-static",
+      "message": "A screw mount requires CalculiX."
+    },
+    {
+      "id": "assembly-fasteners-require-calculix",
+      "type": "requires_solver",
+      "feature": "assembly_fasteners",
+      "solver": "calculix-static",
+      "message": "Assembly fasteners require CalculiX."
+    },
+    {
+      "id": "screw-mount-contact-incompatible",
+      "type": "incompatible",
+      "features": ["screw_mount", "unfastened_assembly_contact"],
+      "message": "A screw mount currently supports bonded assembly connections only (or contact joints secured by assembly fasteners); remove unfastened sliding contact or interference pairs."
+    },
+    {
+      "id": "rigid-stops-require-calculix",
+      "type": "requires_solver",
+      "feature": "rigid_stops",
+      "solver": "calculix-static",
+      "message": "Rigid stops require CalculiX."
+    },
+    {
+      "id": "elastic-supports-require-calculix-small-deformation",
+      "type": "requires_solver_small_deformation",
+      "feature": "elastic_supports",
+      "solver": "calculix-static",
+      "message": "Compliant supports require CalculiX with small deformation."
+    },
+    {
+      "id": "point-restraints-require-calculix-small-deformation",
+      "type": "requires_solver_small_deformation",
+      "feature": "point_restraints",
+      "solver": "calculix-static",
+      "message": "Point restraints require CalculiX with small deformation."
+    },
+    {
+      "id": "pinned-hole-faces-require-calculix",
+      "type": "requires_solver",
+      "feature": "pinned_hole_faces",
+      "solver": "calculix-static",
+      "message": "Pinned hole supports and sliding plane constraints require CalculiX."
+    },
+    {
+      "id": "sliding-plane-faces-require-calculix",
+      "type": "requires_solver",
+      "feature": "sliding_plane_faces",
+      "solver": "calculix-static",
+      "message": "Pinned hole supports and sliding plane constraints require CalculiX."
+    },
+    {
+      "id": "torque-large-deflection-incompatible",
+      "type": "incompatible",
+      "features": ["torque", "large_deflection"],
+      "message": "Applied torque requires small deformation. Turn off large deflection."
+    },
+    {
+      "id": "large-deflection-requires-calculix",
+      "type": "requires_solver",
+      "feature": "large_deflection",
+      "solver": "calculix-static",
+      "message": "Large deflection requires CalculiX."
+    },
+    {
+      "id": "plasticity-requires-calculix",
+      "type": "requires_solver",
+      "feature": "plasticity",
+      "solver": "calculix-static",
+      "message": "Plasticity requires CalculiX."
+    },
+    {
+      "id": "assembly-plasticity-requires-calculix",
+      "type": "requires_solver",
+      "feature": "assembly_plasticity",
+      "solver": "calculix-static",
+      "message": "Plasticity requires CalculiX."
+    },
+    {
+      "id": "print-configuration-requires-calculix",
+      "type": "requires_solver",
+      "feature": "print_configuration",
+      "solver": "calculix-static",
+      "message": "Print settings with walls & infill require CalculiX."
+    },
+    {
+      "id": "print-configuration-plasticity-incompatible",
+      "type": "incompatible",
+      "features": ["print_configuration", "plasticity"],
+      "message": "Print settings with walls & infill are elastic only; turn off yielding."
+    },
+    {
+      "id": "assembly-print-plasticity-incompatible",
+      "type": "incompatible",
+      "features": ["assembly_print_plasticity"],
+      "message": "Print settings with walls & infill are elastic only; turn off yielding for this body."
+    },
+    {
+      "id": "offset-load-requires-calculix",
+      "type": "requires_solver",
+      "feature": "offset_load",
+      "solver": "calculix-static",
+      "message": "Offset shaft/bore contact requires the CalculiX solver."
+    },
+    {
+      "id": "prescribed-displacements-require-calculix",
+      "type": "requires_solver",
+      "feature": "prescribed_displacements",
+      "solver": "calculix-static",
+      "message": "Prescribed displacements require the CalculiX solver."
+    },
+    {
+      "id": "interference-fits-require-calculix",
+      "type": "requires_solver",
+      "feature": "interference_fits",
+      "solver": "calculix-static",
+      "message": "Virtual cylindrical bore interference fits require the CalculiX solver."
+    },
+    {
+      "id": "interference-fits-assembly-incompatible",
+      "type": "incompatible",
+      "features": ["interference_fits", "assembly"],
+      "message": "Virtual cylindrical bore interference fits currently support single-part studies. Use assembly contact for multi-part fits."
+    },
+    {
+      "id": "interference-fits-offset-incompatible",
+      "type": "incompatible",
+      "features": ["interference_fits", "offset_load"],
+      "message": "Virtual cylindrical bore interference fits cannot be combined with offset shaft/bore loading."
+    }
+  ]
+}

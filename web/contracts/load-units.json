@@ -1,0 +1,59 @@
+{
+  "gravity_m_s2": 9.80665,
+  "load_units": {
+    "mass": {
+      "kind": "mass",
+      "canonical_per_display": 1,
+      "symbol": "kg",
+      "label": "Object weight · kg"
+    },
+    "mass_g": {
+      "kind": "mass",
+      "canonical_per_display": 0.001,
+      "symbol": "g",
+      "label": "Object weight · g"
+    },
+    "mass_lb": {
+      "kind": "mass",
+      "canonical_per_display": 0.45359237,
+      "symbol": "lb",
+      "label": "Object weight · lb"
+    },
+    "force": {
+      "kind": "force",
+      "canonical_per_display": 1,
+      "symbol": "N",
+      "label": "Force · N"
+    },
+    "force_lbf": {
+      "kind": "force",
+      "canonical_per_display": 4.4482216152605,
+      "symbol": "lbf",
+      "label": "Force · lbf"
+    },
+    "pressure": {
+      "kind": "pressure",
+      "canonical_per_display": 1,
+      "symbol": "MPa",
+      "label": "Pressure · MPa"
+    },
+    "pressure_psi": {
+      "kind": "pressure",
+      "canonical_per_display": 0.00689475729316836,
+      "symbol": "psi",
+      "label": "Pressure · psi"
+    },
+    "torque": {
+      "kind": "torque",
+      "canonical_per_display": 1,
+      "symbol": "N·mm",
+      "label": "Torque · N·mm"
+    },
+    "torque_nm": {
+      "kind": "torque",
+      "canonical_per_display": 1000,
+      "symbol": "N·m",
+      "label": "Torque · N·m"
+    }
+  }
+}

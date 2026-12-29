@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mesh quality comparison · ProbablyConverges</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./mesh-gallery.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/vendor/three/build/three.module.js",
+          "three/addons/": "/vendor/three/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="./mesh-inspection.js"></script>
+  </head>
+  <body>
+    <main>
+      <header class="gallery-header">
+        <h1>Mesh quality comparison</h1>
+        <p>Compare element shape and mesh resolution in synthetic tetrahedral meshes.</p>
+        <p>
+          Quality is measured with Gmsh minSICN. Higher scores indicate better-shaped tetrahedra.
+          The wireframe shows surface triangles. Markers identify the lesson's comparison
+          elements and any elements below 0.20 in the volume.
+        </p>
+        <p class="gallery-decision-key">
+          <strong>Proceed</strong> means no shape-quality blocker. <strong>Review</strong> means the
+          location or physics decides. <strong>Stop</strong> means cancel the solve and remesh first.
+        </p>
+        <p class="gallery-nav">
+          <a href="start.html">Start with the mesh mental model</a>
+          <span>·</span>
+          <a href="lesson.html?id=reference">Open the reference lesson</a>
+        </p>
+      </header>
+
+      <p class="gallery-status" role="status"></p>
+      <div class="mesh-pair"></div>
+    </main>
+
+    <template id="mesh-panel">
+      <section class="mesh-inspection">
+        <header>
+          <label>
+            <span data-example-label></span>
+            <select></select>
+          </label>
+          <button type="button" data-fit-mesh disabled>Fit mesh</button>
+        </header>
+        <dl class="mesh-inspection-metrics"></dl>
+        <div class="mesh-inspection-decision" data-decision-level hidden>
+          <strong data-decision-label></strong>
+          <p data-decision-reason></p>
+        </div>
+        <div class="mesh-inspection-viewport" role="group" aria-label="Mesh viewport">
+          <output class="mesh-inspection-selection" hidden></output>
+        </div>
+        <div class="mesh-inspection-feedback">
+          <p class="mesh-inspection-legend" hidden>
+            Click a marker to inspect its tetrahedron.
+            <span>Below 0.05</span><span>0.05 to below 0.20</span>
+          </p>
+          <p class="mesh-inspection-idealized-legend" hidden>
+            Click the cyan marker to show the idealized tet.
+          </p>
+          <p role="status"></p>
+        </div>
+        <div class="mesh-inspection-explanation" hidden>
+          <p class="mesh-inspection-invalid" hidden>Invalid mesh</p>
+          <h2>What it shows and how to read it</h2>
+          <p data-problem></p>
+          <h2>Impact on results</h2>
+          <ul data-result-impact></ul>
+          <a class="mesh-inspection-lesson-link" data-lesson-link hidden>Open full lesson</a>
+        </div>
+      </section>
+    </template>
+  </body>
+</html>

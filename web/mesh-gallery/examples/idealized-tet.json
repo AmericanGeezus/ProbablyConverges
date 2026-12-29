@@ -1,0 +1,66 @@
+{
+  "metrics": {
+    "elements": 1,
+    "min_quality": 1.0,
+    "median_quality": 1.0,
+    "low_quality_count": 0,
+    "quality_cutoff": 0.2
+  },
+  "surface_triangles": 4,
+  "geometry": {
+    "points": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0.5,
+        0.8660254037844386,
+        0
+      ],
+      [
+        0.5,
+        0.28867513459481287,
+        0.816496580927726
+      ]
+    ],
+    "triangles": [
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        3,
+        2
+      ],
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "face_ids": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "markers": [],
+  "tetrahedra": [],
+  "element_ids": [],
+  "inspection_points": []
+}

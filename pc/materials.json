@@ -1,0 +1,2460 @@
+[
+  {
+    "id": "bambu-petg-hf",
+    "name": "PETG HF · Bambu Lab",
+    "family": "PETG",
+    "is_default": true,
+    "young_mpa": 1810,
+    "poisson": 0.38,
+    "density_kg_m3": 1280.0,
+    "density_provenance": {
+      "kind": "borrowed",
+      "source": "https://us.store.bambulab.com/products/petg-hf",
+      "conditions": "Typical same-grade solid filament bulk density, ISO 1183.",
+      "rationale": "Use bulk density over the CAD volume. An effective density can represent measured mass for a sparse print."
+    },
+    "strength_mpa": null,
+    "strength_type": null,
+    "layer_model": {
+      "model": "transversely-isotropic-v1",
+      "properties": {
+        "e_in_plane_mpa": 1810.0,
+        "e_through_mpa": 1410.0,
+        "nu_in_plane": 0.38,
+        "nu_in_through": 0.35,
+        "g_in_through_mpa": 520.0,
+        "layer_tensile_mpa": 14.3,
+        "layer_shear_mpa": 10.0,
+        "yield_mpa": 25.0
+      },
+      "value_basis": {
+        "e_in_plane_mpa": "manufacturer printed-specimen value",
+        "e_through_mpa": "manufacturer Z tensile modulus minus reported spread",
+        "nu_in_plane": "assumption",
+        "nu_in_through": "estimate",
+        "g_in_through_mpa": "estimate reduced in proportion to Z tensile modulus",
+        "layer_tensile_mpa": "borrowed sensitivity anchor from Bembenek et al. Table 2 set 18, 14.298 MPa gross-section upright UTS; different grade and coupon shell/infill",
+        "layer_shear_mpa": "estimate reduced in proportion to layer opening reference",
+        "yield_mpa": "estimate"
+      },
+      "source": "https://doi.org/10.3390/polym14122446",
+      "assumptions": "14.3 MPa is an exploratory opening reference. Elastic constants, shear reference and active hardening curve use the current PETG HF card."
+    },
+    "plasticity_model": {
+      "type": "isotropic-hardening-v1",
+      "points": [
+        [
+          30.74,
+          0
+        ],
+        [
+          32.82,
+          0.0016
+        ]
+      ],
+      "source": "https://journals.pan.pl/Content/136216/PDF/BPASTS_2025_73_6_5059.pdf#page=7",
+      "assumptions": "Use the first two early-hardening points of a different PETG grade with a similar measured modulus. The slope is extrapolated after the second point.",
+      "provenance": {
+        "source": "https://journals.pan.pl/Content/136216/PDF/BPASTS_2025_73_6_5059.pdf#page=7",
+        "kind": "borrowed",
+        "conditions": "Banaszek et al. Table 6 MPD_T2, commercial FFF PETG at 45 degrees, 22 °C, 5 mm/min.",
+        "rationale": "Use the first two early-hardening points of a different PETG grade with a similar measured modulus. The slope is extrapolated after the second point."
+      }
+    },
+    "source": "https://doi.org/10.3390/polym14122446",
+    "notes": "Study-only low opening reference using the measured structural UTS of Spectrum PET-G upright coupons. Other PETG HF inputs use the current Bambu-based card.",
+    "solver_basis": {
+      "constitutive_model": "isotropic linear elastic",
+      "young_mpa": "Manufacturer X-Y tensile modulus mean",
+      "density_kg_m3": "Manufacturer density converted from g/cm³",
+      "poisson": "Application assumption; not supplied by manufacturer",
+      "strength_mpa": "Unset: tensile yield not supplied",
+      "reference_data_active_in_solver": false
+    },
+    "reference_data": {
+      "schema_version": 2,
+      "manufacturer": "Bambu Lab",
+      "product": "PETG HF",
+      "document": {
+        "filename": "Bambu_PETG_HF_Technical_Data_Sheet.pdf",
+        "version": "1.0",
+        "sha256": "51981f734b941947f3fe696cc370c1a4b7419f4eb4cffa77ea97c3d5d4b53ab4",
+        "url": "https://us.store.bambulab.com/products/petg-hf",
+        "version_note": null
+      },
+      "mechanical_properties": [
+        {
+          "property": "young_modulus",
+          "label": "Young’s modulus",
+          "orientation": "X-Y",
+          "value": 1810,
+          "reported_plus_minus": 190,
+          "unit": "MPa",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "young_modulus",
+          "label": "Young’s modulus",
+          "orientation": "Z",
+          "value": 1540,
+          "reported_plus_minus": 130,
+          "unit": "MPa",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "tensile_strength",
+          "label": "Tensile strength",
+          "orientation": "X-Y",
+          "value": 34,
+          "reported_plus_minus": 4,
+          "unit": "MPa",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "tensile_strength",
+          "label": "Tensile strength",
+          "orientation": "Z",
+          "value": 23,
+          "reported_plus_minus": 4,
+          "unit": "MPa",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "elongation_at_break",
+          "label": "Elongation at break",
+          "orientation": "X-Y",
+          "value": 8.6,
+          "reported_plus_minus": 1.2,
+          "unit": "%",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "elongation_at_break",
+          "label": "Elongation at break",
+          "orientation": "Z",
+          "value": 5.1,
+          "reported_plus_minus": 0.8,
+          "unit": "%",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "flexural_modulus",
+          "label": "Bending modulus",
+          "orientation": "X-Y",
+          "value": 2050,
+          "reported_plus_minus": 120,
+          "unit": "MPa",
+          "method": "ISO 178; GB/T 9341",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "flexural_modulus",
+          "label": "Bending modulus",
+          "orientation": "Z",
+          "value": 1810,
+          "reported_plus_minus": 140,
+          "unit": "MPa",
+          "method": "ISO 178; GB/T 9341",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "flexural_strength",
+          "label": "Bending strength",
+          "orientation": "X-Y",
+          "value": 64,
+          "reported_plus_minus": 3,
+          "unit": "MPa",
+          "method": "ISO 178; GB/T 9341",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "flexural_strength",
+          "label": "Bending strength",
+          "orientation": "Z",
+          "value": 48,
+          "reported_plus_minus": 4,
+          "unit": "MPa",
+          "method": "ISO 178; GB/T 9341",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "impact_strength",
+          "label": "Impact strength",
+          "orientation": "X-Y",
+          "value": 31.5,
+          "reported_plus_minus": 2.2,
+          "unit": "kJ/m²",
+          "method": "ISO 179; GB/T 1043",
+          "notched": false,
+          "source_page": 2
+        },
+        {
+          "property": "impact_strength",
+          "label": "Impact strength",
+          "orientation": "Z",
+          "value": 10.6,
+          "reported_plus_minus": 1.2,
+          "unit": "kJ/m²",
+          "method": "ISO 179; GB/T 1043",
+          "notched": false,
+          "source_page": 2
+        },
+        {
+          "property": "impact_strength",
+          "label": "Impact strength (notched)",
+          "orientation": "X-Y",
+          "value": 6.2,
+          "reported_plus_minus": 1.8,
+          "unit": "kJ/m²",
+          "method": "ISO 179; GB/T 1043",
+          "notched": true,
+          "source_page": 2
+        }
+      ],
+      "physical_properties": [
+        {
+          "property": "density",
+          "label": "Density",
+          "value": 1.28,
+          "unit": "g/cm³",
+          "method": "ISO 1183",
+          "source_page": 2
+        },
+        {
+          "property": "melt_flow_index",
+          "label": "Melt index",
+          "value": 28.2,
+          "reported_plus_minus": 2.7,
+          "unit": "g/10 min",
+          "conditions": {
+            "temperature_c": 210,
+            "load_kg": 2.16
+          },
+          "source_page": 2
+        },
+        {
+          "property": "melting_temperature",
+          "label": "Melting temperature",
+          "value": 214,
+          "unit": "°C",
+          "method": "DSC",
+          "conditions": {
+            "heating_rate_c_per_min": 10
+          },
+          "source_page": 2
+        },
+        {
+          "property": "glass_transition_temperature",
+          "label": "Glass transition temperature",
+          "value": 66,
+          "unit": "°C",
+          "method": "DSC",
+          "conditions": {
+            "heating_rate_c_per_min": 10
+          },
+          "source_page": 2
+        },
+        {
+          "property": "vicat_softening_temperature",
+          "label": "Vicat softening temperature",
+          "value": 70,
+          "unit": "°C",
+          "method": "ISO 306; GB/T 1633",
+          "conditions": {},
+          "source_page": 2
+        },
+        {
+          "property": "heat_deflection_temperature",
+          "label": "Heat deflection temperature",
+          "value": 62,
+          "unit": "°C",
+          "method": "ISO 75",
+          "conditions": {
+            "stress_mpa": 1.8
+          },
+          "source_page": 2
+        },
+        {
+          "property": "heat_deflection_temperature",
+          "label": "Heat deflection temperature",
+          "value": 69,
+          "unit": "°C",
+          "method": "ISO 75",
+          "conditions": {
+            "stress_mpa": 0.45
+          },
+          "source_page": 2
+        },
+        {
+          "property": "crystallization_temperature",
+          "label": "Crystallization temperature",
+          "value": null,
+          "reported_value": "N/A",
+          "unit": "°C",
+          "method": "DSC",
+          "conditions": {
+            "heating_rate_c_per_min": 10
+          },
+          "source_page": 2
+        },
+        {
+          "property": "saturated_water_absorption",
+          "label": "Saturated water absorption",
+          "value": 0.4,
+          "unit": "%",
+          "conditions": {
+            "temperature_c": 25,
+            "relative_humidity_percent": 55
+          },
+          "source_page": 2
+        }
+      ],
+      "reported_variation": "The meaning of the reported ± values is not specified; not treated as confidence limits or guaranteed bounds.",
+      "specimen_conditions": {
+        "nozzle_temperature_c": 255,
+        "bed_temperature_c": 70,
+        "printing_speed_mm_s": 200,
+        "infill_percent": 100,
+        "annealed_and_dried_before_test": true,
+        "conditioning_temperature_c": 75,
+        "conditioning_hours": 8,
+        "mechanical_test_temperature_c": null,
+        "source_pages": [
+          3,
+          4
+        ]
+      },
+      "orientation_basis": "Manufacturer X-Y and Z specimen orientations; see original diagrams on page 4. No build orientation has been assigned to the model.",
+      "missing_for_future_models": [
+        "Poisson ratios",
+        "Shear moduli",
+        "Full stress-strain curves and yield definition",
+        "Plastic hardening data",
+        "Creep and fatigue data",
+        "Thermal expansion and conductivity",
+        "Temperature-dependent mechanical properties"
+      ],
+      "source_text_pages": [
+        {
+          "page": 1,
+          "text": "Bambu Filament\nTechnical Data Sheet V1.0\nPETG HF\n• Basic Info\nBambu PETG HF is a fully optimized PETG filament designed specifically for high-speed\nprinting. With a default printing speed that is twice as fast as standard PETG filaments, PETG\nHF takes your printing efficiency to new heights. It effectively addresses common issues such\nas oozing and clumping associated with regular PETG, ensuring smoother and more reliable\nprints. The new matte finish not only enhances the aesthetic by smoothing out uneven gloss\nduring speed transitions but also provides a consistently uniform look. Offering greater\ndurability and toughness than PLA, PETG HF is the ideal choice for creating long-lasting items\nwith an improved finish and faster production times.\n• Specifications\nSubjects Data\nDiameter 1.75 mm\nNet Filament Weight 1 kg\nSpool Material ABS (Temperature resistance 70 °C)\nSpool Size Diameter: 200 mm; Height: 67 mm\n• Recommended Printing Settings\nSubjects Data\nDrying Settings before Printing Blast Drying Oven: 65 °C，8 h\nX1 Series Printer Heatbed: 75 - 85 °C, 12 h\nPrinting and Storage Humidity < 20% RH (Sealed, with desiccant)\nNozzle Size 0.2, 0.4, 0.6, 0.8 mm\nNozzle Temperature 230 - 260 °C\nBed Type Smooth PEI Plate, Textured PEI Plate\nBed Surface Preparation Glue\nBed Temperature 65 - 75 °C\nCooling Fan 0 - 60%\nPrinting Speed < 300 mm/s\nRetraction Length 0.8 - 1.4 mm"
+        },
+        {
+          "page": 2,
+          "text": "Retraction Speed 30 - 60 mm/s\nChamber Temperature 35 - 50 °C\nMax Overhang Angle ~ 70 °\nMax Bridging Length ~ 30 mm\nSupport Material Support for PETG\n• Properties\nBambu Lab has tested the differing aspects in the performance of PETG HF material,\nincluding physical, mechanical, and chemical properties. Typical values are listed as followed:\nPhysical Properties\nSubjects Testing Methods Data\nDensity ISO 1183 1.28 g/cm³\nMelt Index 210 °C, 2.16 kg 28.2 ± 2.7 g/10 min\nMelting Temperature DSC, 10 °C/min 214 °C\nGlass Transition Temperature DSC, 10 °C/min 66 °C\nCrystallization Temperature DSC, 10 °C/min N / A\nVicar Softening Temperature ISO 306, GB/T 1633 70 °C\nHeat Deflection Temperature ISO 75 1.8 MPa 62 °C\nHeat Deflection Temperature ISO 75 0.45 MPa 69 °C\nSaturated Water Absorption Rate 25 °C, 55% RH 0.40%\nMechanical Properties\nSubjects Testing Methods Data\nYoung's Modulus (X-Y) ISO 527, GB/T 1040 1810 ± 190 MPa\nYoung's Modulus (Z) ISO 527, GB/T 1040 1540 ± 130 MPa\nTensile Strength (X-Y) ISO 527, GB/T 1040 34 ± 4 MPa\nTensile Strength (Z) ISO 527, GB/T 1040 23 ± 4 MPa\nBreaking Elongation Rate (X-Y) ISO 527, GB/T 1040 8.6 ± 1.2 %\nBreaking Elongation Rate (Z) ISO 527, GB/T 1040 5.1 ± 0.8 %\nBending Modulus (X-Y) ISO 178, GB/T 9341 2050 ± 120 MPa\nBending Modulus (Z) ISO 178, GB/T 9341 1810 ± 140 MPa\nBending Strength (X-Y) ISO 178, GB/T 9341 64 ± 3 MPa\nBending Strength (Z) ISO 178, GB/T 9341 48 ± 4 MPa\nImpact Strength (X-Y) ISO 179, GB/T 1043 31.5 ± 2.2 kJ/m²;\n6.2 ± 1.8 kJ/m² (notched)\nImpact Strength (Z) ISO 179，GB/T 1043 10.6 ± 1.2 kJ/m²"
+        },
+        {
+          "page": 3,
+          "text": "Other Physical and Chemical Properties\nSubjects Data\nOdor Odorless\nComposition PETG\nSkin Hazards No hazard\nChemical Stability Stable under normal storage and handling conditions\nSolubility Insoluble in water\nResistance to Acid Not resistant\nResistance to Alkali Not resistant\nResistance to Organic Solvent Not resistant to some organic solvents\nResistance to Oil and Grease Resistant to most kinds of oil and grease\nFlammability Flammable\nCombustion Products Water, carbon oxides\nOdor of Combustion Products Odorless\n• Specimen Test\nSpecimen Printing Conditions\nSubjects Data\nNozzle Temperature 255 °C\nBed Temperature 70 °C\nPrinting Speed 200 mm/s\nInfill Density 100%\n* All the specimens were printed at the following settings: Nozzle Temperature = 255 °C,\nPrinting Speed = 200 mm/s, Bed Temperature = 70 °C, Infill Density = 100%. All the\nspecimens were annealed and dried at 75 °C for 8 h before testing. It's not\nrecommended to anneal prints of PETG HF, because only very limited promotion of\nproperties can obtain while prints with not very simple shape and structure may\ndeform obviously. If you do want to anneal them, the suggested temperature is 75 to\n80 °C, and the time is 4 to 8 hours. When drying the filament and annealing the prints,\nit‘s required to use an oven that has big enough inside volume and can provides even\ntemperature distribution, such as a blast drying oven (forced-air drying oven), and the\nfilament and prints need to be away from the heater, and a micro-wave oven or\nkitchen oven is not compatible, otherwise the filament and prints can get damaged."
+        },
+        {
+          "page": 4,
+          "text": "1.Tensile Testing\n2.Bending Testing\n3.Impact Testing\n• Disclaimer\nThe performance values are tested by standard samples at Bambu Lab, and the values are"
+        },
+        {
+          "page": 5,
+          "text": "for design reference and comparison only. Actual 3D printing model performance is related\nto many other factors, including printers, printing conditions, printing models, printing\nparameters, etc.\nIn the process of using Bambu Lab 3D printing filaments, users are responsible for the\nlegality, safety, and performance indicators of printing. Bambu Lab is not responsible for the\nuse of materials and scenarios and is not responsible for any damage that occurs in the\nprocess of using our filaments."
+        }
+      ],
+      "usage": "Reference metadata only; not automatically used to enable orthotropic, plastic, thermal, impact or failure models.",
+      "model_data": {
+        "orthotropic_elasticity": null,
+        "plasticity": null,
+        "damage_fracture": null,
+        "creep_relaxation": null,
+        "fatigue": null,
+        "thermal_expansion": null,
+        "thermal_conductivity": null,
+        "temperature_dependence": null
+      },
+      "evidence_sources": []
+    }
+  },
+  {
+    "id": "bambu-petg-cf",
+    "name": "PETG-CF · Bambu Lab",
+    "family": "PETG-CF",
+    "is_default": false,
+    "young_mpa": 2250.0,
+    "poisson": 0.38,
+    "density_kg_m3": 1275.0,
+    "density_provenance": {
+      "kind": "borrowed",
+      "source": "https://doi.org/10.3390/polym18050654",
+      "conditions": "Rihar Table 1, FlashForge PETGCF10 supplier density 1.27–1.28 g/cm³.",
+      "rationale": "Use the supplier range midpoint for a separate comparison."
+    },
+    "strength_mpa": null,
+    "strength_type": null,
+    "layer_model": {
+      "model": "transversely-isotropic-v1",
+      "properties": {
+        "e_in_plane_mpa": 2250.0,
+        "e_through_mpa": 1190.0,
+        "nu_in_plane": 0.38,
+        "nu_in_through": 0.35,
+        "g_in_through_mpa": 440.0,
+        "layer_tensile_mpa": 25.0,
+        "layer_shear_mpa": 13.0,
+        "yield_mpa": 28.0
+      },
+      "value_basis": {
+        "e_in_plane_mpa": "borrowed midpoint of 2100–2400 MPa supplier range for FlashForge PETGCF10, Rihar Table 2",
+        "e_through_mpa": "manufacturer Z tensile modulus minus reported spread",
+        "nu_in_plane": "assumption",
+        "nu_in_through": "estimate",
+        "g_in_through_mpa": "estimate reduced in proportion to Z tensile modulus",
+        "layer_tensile_mpa": "manufacturer Z tensile strength minus reported spread, used as opening proxy",
+        "layer_shear_mpa": "estimate reduced in proportion to layer opening reference",
+        "yield_mpa": "estimate"
+      },
+      "source": "https://doi.org/10.3390/polym18050654",
+      "assumptions": "In-plane modulus is a cross-grade sensitivity value. Through-layer constants and strength references use the current Bambu PETG-CF card."
+    },
+    "plasticity_model": {
+      "type": "isotropic-hardening-v1",
+      "points": [
+        [
+          28.0,
+          0
+        ],
+        [
+          28.0,
+          0.01
+        ]
+      ],
+      "source": "https://us.store.bambulab.com/products/petg-cf",
+      "assumptions": "No manufacturer yield or hardening curve is published for Bambu PETG-CF. Uses the 28 MPa exploratory onset estimate (below the 35 MPa X-Y tensile strength) with an assumed perfectly plastic plateau; the 1% plastic strain point defines the flat slope.",
+      "provenance": {
+        "source": "https://us.store.bambulab.com/products/petg-cf",
+        "kind": "assumed",
+        "conditions": "Bambu PETG-CF TDS v3.0, 100% infill, annealed 65 °C for 8 h; 35 MPa X-Y tensile strength.",
+        "rationale": "Assume perfectly plastic onset at 28 MPa (matching layer_model.yield_mpa) because no yield or hardening curve is published; 1% plastic strain defines the flat slope."
+      }
+    },
+    "source": "https://doi.org/10.3390/polym18050654",
+    "notes": "Study-only PETG-CF trial. In-plane stiffness and density use the PETG-CF Literature Review supplier-range midpoints for FlashForge PETGCF10. Through-layer constants and strength references use the current Bambu-based card.",
+    "solver_basis": {
+      "constitutive_model": "isotropic linear elastic",
+      "young_mpa": "2250 MPa supplier midpoint trial",
+      "density_kg_m3": "1275 kg/m³ supplier midpoint trial",
+      "poisson": "Application assumption; not supplied by manufacturer",
+      "strength_mpa": "Unset: tensile yield not supplied",
+      "reference_data_active_in_solver": false
+    },
+    "reference_data": {
+      "schema_version": 2,
+      "manufacturer": "Bambu Lab",
+      "product": "PETG-CF",
+      "document": {
+        "filename": "Bambu_PETG-CF_Technical_Data_Sheet_V2.pdf",
+        "version": "3.0",
+        "sha256": "18ca4ea88470343cd76173c44e5d9e71e6d7e538a6287816a62d80660329bba6",
+        "url": "https://us.store.bambulab.com/products/petg-cf",
+        "version_note": "Printed document heading is V3.0 despite V2 in the supplied filename."
+      },
+      "mechanical_properties": [
+        {
+          "property": "young_modulus",
+          "label": "Young’s modulus",
+          "orientation": "X-Y",
+          "value": 2460,
+          "reported_plus_minus": 230,
+          "unit": "MPa",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "young_modulus",
+          "label": "Young’s modulus",
+          "orientation": "Z",
+          "value": 1340,
+          "reported_plus_minus": 150,
+          "unit": "MPa",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "tensile_strength",
+          "label": "Tensile strength",
+          "orientation": "X-Y",
+          "value": 35,
+          "reported_plus_minus": 5,
+          "unit": "MPa",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "tensile_strength",
+          "label": "Tensile strength",
+          "orientation": "Z",
+          "value": 29,
+          "reported_plus_minus": 4,
+          "unit": "MPa",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "elongation_at_break",
+          "label": "Elongation at break",
+          "orientation": "X-Y",
+          "value": 10.4,
+          "reported_plus_minus": 0.6,
+          "unit": "%",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "elongation_at_break",
+          "label": "Elongation at break",
+          "orientation": "Z",
+          "value": 4.7,
+          "reported_plus_minus": 0.4,
+          "unit": "%",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "flexural_modulus",
+          "label": "Bending modulus",
+          "orientation": "X-Y",
+          "value": 2910,
+          "reported_plus_minus": 260,
+          "unit": "MPa",
+          "method": "ISO 178; GB/T 9341",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "flexural_modulus",
+          "label": "Bending modulus",
+          "orientation": "Z",
+          "value": 1560,
+          "reported_plus_minus": 180,
+          "unit": "MPa",
+          "method": "ISO 178; GB/T 9341",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "flexural_strength",
+          "label": "Bending strength",
+          "orientation": "X-Y",
+          "value": 70,
+          "reported_plus_minus": 5,
+          "unit": "MPa",
+          "method": "ISO 178; GB/T 9341",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "flexural_strength",
+          "label": "Bending strength",
+          "orientation": "Z",
+          "value": 48,
+          "reported_plus_minus": 4,
+          "unit": "MPa",
+          "method": "ISO 178; GB/T 9341",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "impact_strength",
+          "label": "Impact strength",
+          "orientation": "X-Y",
+          "value": 41.2,
+          "reported_plus_minus": 2.6,
+          "unit": "kJ/m²",
+          "method": "ISO 179; GB/T 1043",
+          "notched": false,
+          "source_page": 2
+        },
+        {
+          "property": "impact_strength",
+          "label": "Impact strength",
+          "orientation": "Z",
+          "value": 10.7,
+          "reported_plus_minus": 1.6,
+          "unit": "kJ/m²",
+          "method": "ISO 179; GB/T 1043",
+          "notched": false,
+          "source_page": 2
+        },
+        {
+          "property": "impact_strength",
+          "label": "Impact strength (notched)",
+          "orientation": "X-Y",
+          "value": 15.7,
+          "reported_plus_minus": 1.6,
+          "unit": "kJ/m²",
+          "method": "ISO 179; GB/T 1043",
+          "notched": true,
+          "source_page": 2
+        }
+      ],
+      "physical_properties": [
+        {
+          "property": "density",
+          "label": "Density",
+          "value": 1.25,
+          "unit": "g/cm³",
+          "method": "ISO 1183",
+          "source_page": 2
+        },
+        {
+          "property": "melt_flow_index",
+          "label": "Melt index",
+          "value": 19.3,
+          "reported_plus_minus": 2.4,
+          "unit": "g/10 min",
+          "conditions": {
+            "temperature_c": 250,
+            "load_kg": 2.16
+          },
+          "source_page": 2
+        },
+        {
+          "property": "melting_temperature",
+          "label": "Melting temperature",
+          "value": 225,
+          "unit": "°C",
+          "method": "DSC",
+          "conditions": {
+            "heating_rate_c_per_min": 10
+          },
+          "source_page": 2
+        },
+        {
+          "property": "glass_transition_temperature",
+          "label": "Glass transition temperature",
+          "value": 68,
+          "unit": "°C",
+          "method": "DSC",
+          "conditions": {
+            "heating_rate_c_per_min": 10
+          },
+          "source_page": 2
+        },
+        {
+          "property": "vicat_softening_temperature",
+          "label": "Vicat softening temperature",
+          "value": 85,
+          "unit": "°C",
+          "method": "ISO 306; GB/T 1633",
+          "conditions": {},
+          "source_page": 2
+        },
+        {
+          "property": "heat_deflection_temperature",
+          "label": "Heat deflection temperature",
+          "value": 68,
+          "unit": "°C",
+          "method": "ISO 75",
+          "conditions": {
+            "stress_mpa": 1.8
+          },
+          "source_page": 2
+        },
+        {
+          "property": "heat_deflection_temperature",
+          "label": "Heat deflection temperature",
+          "value": 74,
+          "unit": "°C",
+          "method": "ISO 75",
+          "conditions": {
+            "stress_mpa": 0.45
+          },
+          "source_page": 2
+        },
+        {
+          "property": "crystallization_temperature",
+          "label": "Crystallization temperature",
+          "value": null,
+          "reported_value": "N/A",
+          "unit": "°C",
+          "method": "DSC",
+          "conditions": {
+            "heating_rate_c_per_min": 10
+          },
+          "source_page": 2
+        },
+        {
+          "property": "saturated_water_absorption",
+          "label": "Saturated water absorption",
+          "value": 0.3,
+          "unit": "%",
+          "conditions": {
+            "temperature_c": 25,
+            "relative_humidity_percent": 55
+          },
+          "source_page": 2
+        }
+      ],
+      "reported_variation": "The meaning of the reported ± values is not specified; not treated as confidence limits or guaranteed bounds.",
+      "specimen_conditions": {
+        "nozzle_temperature_c": 255,
+        "bed_temperature_c": 70,
+        "printing_speed_mm_s": 150,
+        "infill_percent": 100,
+        "annealed_and_dried_before_test": true,
+        "conditioning_temperature_c": 65,
+        "conditioning_hours": 8,
+        "mechanical_test_temperature_c": null,
+        "source_pages": [
+          3,
+          4
+        ]
+      },
+      "orientation_basis": "Manufacturer X-Y and Z specimen orientations; see original diagrams on page 4. No build orientation has been assigned to the model.",
+      "missing_for_future_models": [
+        "Poisson ratios",
+        "Shear moduli",
+        "Full stress-strain curves and yield definition",
+        "Plastic hardening data",
+        "Creep and fatigue data",
+        "Thermal expansion and conductivity",
+        "Temperature-dependent mechanical properties"
+      ],
+      "source_text_pages": [
+        {
+          "page": 1,
+          "text": " \nBambu Filament \nTechnical Data Sheet V3.0 \n \nPETG-CF \n• Basic Info \nBambu PETG -CF is a carbon fiber reinforced PETG that offers improved performance and \nappearance compared to traditional PETG. The specially formulated blend minimizes the risk \nof warping and nozzle sticking, while still providing a smooth and consistent print quality. \nAddition of carbon fiber brings distinctive texture and improved strength to the material, \nmaking it ideal for high-stress models requiring premium finish. Whether you're an engineer \nlooking to create functional prototypes, an artist looking to create high -quality models, or \nsimply an enthusiast looking to experiment with the latest materials, Bambu PETG -CF is the \nideal choice. \n \n• Specifications \nSubjects Data \nDiameter 1.75 mm \nNet Filament Weight 1 kg \nSpool Material ABS (Temperature resistance 70 °C) \nSpool Size Diameter: 200 mm; Height: 67 mm \n \n• Recommended Printing Settings \nSubjects Data \nDrying Settings before Printing Blast Drying Oven: 65 ° C, 8 h \nX1 Series Printer Heatbed: 75 - 85 °C, 12 h \nPrinting and Keeping Container's Humidity < 20% RH ( Sealed, with desiccant ) \nNozzle Size 0.4, 0.6, 0.8 mm \nNozzle Temperature 240 - 270 ° C \nBuild Plate Type Engineering Plate, High Temperature Plate \nor Textured PEI Plate \nBuild Plate Surface Preparation Glue \nBed Temperature 65 - 75 ° C \nCooling Fan 0 - 60% \nPrinting Speed < 200 mm/s \nRetraction Length 0.8 - 1.4 mm \nRetraction Speed 30 - 60 mm/s "
+        },
+        {
+          "page": 2,
+          "text": "Chamber Temperature 35 - 50 ° C \nMax Overhang Angle ~ 70 ° \nMax Bridging Length ~ 30 mm \nSupport Turn on \n \n \n• Properties \nBambu Lab ha s tested the differing aspects in the performance of PETG-CF material, \nincluding physical, mechanical, and chemical properties. Typical values are listed as followed:  \n \nPhysical Properties \nSubjects Testing Methods Data \nDensity ISO 1183 1.25 g/cm³ \nMelt Index 250 °C, 2.16 kg 19.3 ± 2.4 g/10 min \nMelting Temperature DSC, 10 °C/min 225 °C \nGlass Transition Temperature DSC, 10 °C/min 68 °C \nCrystallization Temperature DSC, 10 °C/min N/A \nVicar Softening Temperature ISO 306, GB/T 1633 85 °C \nHeat Deflection Temperature ISO 75 1.8 MPa 68 °C \nHeat Deflection Temperature ISO 75 0.45 MPa 74 °C \nSaturated Water Absorption Rate 25 °C, 55% RH 0.30% \n \nMechanical Properties \nSubjects Testing Methods Data \nYoung's Modulus (X-Y) ISO 527, GB/T 1040 2460 ± 230 MPa \nYoung's Modulus (Z) ISO 527, GB/T 1040 1340 ± 150 MPa \nTensile Strength (X-Y) ISO 527, GB/T 1040 35 ± 5 MPa \nTensile Strength (Z) ISO 527, GB/T 1040 29 ± 4 MPa \nBreaking Elongation Rate (X-Y) ISO 527, GB/T 1040 10.4 ± 0.6 % \nBreaking Elongation Rate (Z) ISO 527, GB/T 1040 4.7 ± 0.4 % \nBending Modulus (X-Y) ISO 178, GB/T 9341 2910 ± 260 MPa \nBending Modulus (Z) ISO 178, GB/T 9341 1560 ± 180 MPa \nBending Strength (X-Y) ISO 178, GB/T 9341 70 ± 5 MPa \nBending Strength (Z) ISO 178, GB/T 9341 48 ± 4 MPa \nImpact Strength (X-Y) ISO 179, GB/T 1043 \n41.2 ± 2.6 kJ/m² ; \n15.7 ±1.6 kJ/m²  \n(notched) \nImpact Strength (Z) ISO 179, GB/T 1043 10.7 ± 1.6 kJ/m² \n \n "
+        },
+        {
+          "page": 3,
+          "text": " \nOther Physical and Chemical Properties \nSubjects Data \nOdor Odorless \nComposition PETG, carbon fiber \nSkin Hazards No hazard \nChemical Stability Stable under normal storage and handling conditions \nSolubility Insoluble in water \nResistance to Acid Not resistant \nResistance to Alkali Not resistant \nResistance to Organic Solvent Not resistant to some organic solvents \nResistance to Oil and Grease Resistant to most kinds of oil and grease \nFlammability Flammable \nCombustion Products Water, carbon oxides \nOdor of Combustion Products Odorless \n \n• Specimen Test \nSpecimen Printing Conditions \nSubjects Data \nNozzle Temperature 255 °C \nBed Temperature 70 °C \nPrinting Speed 150 mm/s \nInfill Density 100% \n* All the specimens were printed at the following settings: Nozzle Temperature = 255 ° C, \nPrinting Speed = 150 mm/s, Bed Temperature = 70 ° C, Infill Density = 100%. All the \nspecimens were annealed and dried at 65 ° C for 8 h before testing. And the suggested \nannealing temperature of models printed with Bambu PETG-CF is 55 to 60 ° C, and the \ntime is 65 to 70 hours. The annealing effect depends on the annealing temperature, \ntime and the model itself: size, structure, infill and other printing settings; some prints \nmay deform and warp after annealing. When drying the filament and annealing the \nprints, it‘s required to use an oven that has big enough inside volume and can provides \neven temperature distribution, such as a blast drying oven (forced-air drying oven), \nand the filament and prints need to be away from the heater, and a micro-wave oven \nor kitchen oven is not compatible, otherwise the filament and prints can get damaged. \n \n \n \n \n \n \n "
+        },
+        {
+          "page": 4,
+          "text": "1. Tensile Testing \n \n \n \n \n \n \n2. Bending Testing \n \n \n3. Impact Testing \n \n \n \n• Disclaimer \nThe performance values are test ed by standard samples at Bambu Lab, and the values are \nfor design reference and comparison only. Actual 3D printing model performance is related "
+        },
+        {
+          "page": 5,
+          "text": "to many other factors, including printers, printing conditions, printing models, printing \nparameters, etc.  \nIn the process of using Bambu Lab 3D printing filaments, users are  responsible for the \nlegality, safety, and performance indicators of printing. Bambu Lab is not responsible for the \nuse of materials and scenarios and is not responsible for any damage that occurs in the \nprocess of using our filaments. "
+        }
+      ],
+      "usage": "Reference metadata only; not automatically used to enable orthotropic, plastic, thermal, impact or failure models.",
+      "model_data": {
+        "orthotropic_elasticity": null,
+        "plasticity": null,
+        "damage_fracture": null,
+        "creep_relaxation": null,
+        "fatigue": null,
+        "thermal_expansion": null,
+        "thermal_conductivity": null,
+        "temperature_dependence": null
+      },
+      "evidence_sources": [
+        {
+          "url": "/material-sources/PETG_CF_Literature_Values.json",
+          "description": "Curated short-CF PETG literature measurements, conditions, provenance and limitations; background evidence only, not a calibrated constitutive law."
+        }
+      ]
+    }
+  },
+  {
+    "id": "bambu-pla-basic",
+    "name": "PLA Basic · Bambu Lab",
+    "family": "PLA",
+    "is_default": false,
+    "young_mpa": 2580,
+    "poisson": 0.35,
+    "density_kg_m3": 1240.0,
+    "density_provenance": {
+      "kind": "borrowed",
+      "source": "https://us.store.bambulab.com/products/pla-basic-filament",
+      "conditions": "Typical same-grade solid filament bulk density, ISO 1183.",
+      "rationale": "Use bulk density over the CAD volume. An effective density can represent measured mass for a sparse print."
+    },
+    "strength_mpa": null,
+    "strength_type": null,
+    "layer_model": {
+      "model": "transversely-isotropic-v1",
+      "properties": {
+        "e_in_plane_mpa": 2580.0,
+        "e_through_mpa": 1890.0,
+        "nu_in_plane": 0.35,
+        "nu_in_through": 0.35,
+        "g_in_through_mpa": 700.0,
+        "layer_tensile_mpa": 15.4,
+        "layer_shear_mpa": 14.0,
+        "yield_mpa": 32.0
+      },
+      "value_basis": {
+        "e_in_plane_mpa": "manufacturer printed-specimen value",
+        "e_through_mpa": "manufacturer Z tensile modulus minus reported spread",
+        "nu_in_plane": "assumption",
+        "nu_in_through": "estimate",
+        "g_in_through_mpa": "estimate reduced in proportion to Z tensile modulus",
+        "layer_tensile_mpa": "derived sensitivity case: 35 MPa × (9.548 / 21.699), using Bembenek Table 3 sets 18 and 17, rounded to 15.4 MPa",
+        "layer_shear_mpa": "estimate reduced in proportion to layer opening reference",
+        "yield_mpa": "derived sensitivity case: 35 MPa × mean of five printed 4043D yield-to-UTS ratios, rounded to 32 MPa"
+      },
+      "source": "https://doi.org/10.3390/polym14122446",
+      "assumptions": "Opening and yield references are cross-grade trial values. The elastic tensor and layer shear reference use the current PLA Basic card."
+    },
+    "plasticity_model": {
+      "type": "isotropic-hardening-v1",
+      "points": [
+        [
+          32.0,
+          0
+        ],
+        [
+          32.0,
+          0.01
+        ]
+      ],
+      "source": "https://doi.org/10.1016/j.addma.2015.09.006",
+      "assumptions": "Transfer only the yield-to-UTS ratio, round to 32 MPa, and preserve the current perfectly plastic form.",
+      "provenance": {
+        "kind": "derived",
+        "source": "https://doi.org/10.1016/j.addma.2015.09.006",
+        "conditions": "Wittbrodt and Pearce Table 1, five colors, flat 100% infill 4043D PLA at 190 °C. Bambu PLA Basic X-Y tensile strength anchor 35 MPa.",
+        "rationale": "Transfer the mean yield-to-UTS ratio of about 0.924 as a sensitivity case. Flat plateau is an assumption."
+      }
+    },
+    "source": "https://doi.org/10.3390/polym14122446",
+    "notes": "Study-only opening and yield references. Opening scales the Bambu PLA Basic in-plane tensile strength by an independent coupon orientation ratio. Yield scales the Bambu in-plane tensile strength by the mean yield-to-ultimate ratio for five 4043D PLA colors.",
+    "solver_basis": {
+      "constitutive_model": "isotropic linear elastic",
+      "young_mpa": "Manufacturer X-Y tensile modulus mean",
+      "density_kg_m3": "Manufacturer density converted from g/cm³",
+      "poisson": "Application assumption; not supplied by manufacturer",
+      "strength_mpa": "Unset: tensile yield not supplied",
+      "reference_data_active_in_solver": false
+    },
+    "reference_data": {
+      "schema_version": 2,
+      "manufacturer": "Bambu Lab",
+      "product": "PLA Basic",
+      "document": {
+        "filename": "Bambu_PLA_Basic_Technical_Data_Sheet.pdf",
+        "version": "3.0",
+        "sha256": "05b504148050e17c02d2f20f1a4b718b4e35d43af1c406da34127711762ff939",
+        "url": "https://us.store.bambulab.com/products/pla-basic-filament",
+        "version_note": null
+      },
+      "mechanical_properties": [
+        {
+          "property": "young_modulus",
+          "label": "Young’s modulus",
+          "orientation": "X-Y",
+          "value": 2580,
+          "reported_plus_minus": 220,
+          "unit": "MPa",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "young_modulus",
+          "label": "Young’s modulus",
+          "orientation": "Z",
+          "value": 2060,
+          "reported_plus_minus": 170,
+          "unit": "MPa",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "tensile_strength",
+          "label": "Tensile strength",
+          "orientation": "X-Y",
+          "value": 35,
+          "reported_plus_minus": 4,
+          "unit": "MPa",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "tensile_strength",
+          "label": "Tensile strength",
+          "orientation": "Z",
+          "value": 31,
+          "reported_plus_minus": 3,
+          "unit": "MPa",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "elongation_at_break",
+          "label": "Elongation at break",
+          "orientation": "X-Y",
+          "value": 12.2,
+          "reported_plus_minus": 1.8,
+          "unit": "%",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "elongation_at_break",
+          "label": "Elongation at break",
+          "orientation": "Z",
+          "value": 7.5,
+          "reported_plus_minus": 1.3,
+          "unit": "%",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "flexural_modulus",
+          "label": "Bending modulus",
+          "orientation": "X-Y",
+          "value": 2750,
+          "reported_plus_minus": 160,
+          "unit": "MPa",
+          "method": "ISO 178; GB/T 9341",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "flexural_modulus",
+          "label": "Bending modulus",
+          "orientation": "Z",
+          "value": 2370,
+          "reported_plus_minus": 150,
+          "unit": "MPa",
+          "method": "ISO 178; GB/T 9341",
+          "notched": null,
+          "source_page": 3
+        },
+        {
+          "property": "flexural_strength",
+          "label": "Bending strength",
+          "orientation": "X-Y",
+          "value": 76,
+          "reported_plus_minus": 5,
+          "unit": "MPa",
+          "method": "ISO 178; GB/T 9341",
+          "notched": null,
+          "source_page": 3
+        },
+        {
+          "property": "flexural_strength",
+          "label": "Bending strength",
+          "orientation": "Z",
+          "value": 59,
+          "reported_plus_minus": 6,
+          "unit": "MPa",
+          "method": "ISO 178; GB/T 9341",
+          "notched": null,
+          "source_page": 3
+        },
+        {
+          "property": "impact_strength",
+          "label": "Impact strength",
+          "orientation": "X-Y",
+          "value": 26.6,
+          "reported_plus_minus": 2.8,
+          "unit": "kJ/m²",
+          "method": "ISO 179; GB/T 1043",
+          "notched": false,
+          "source_page": 3
+        },
+        {
+          "property": "impact_strength",
+          "label": "Impact strength",
+          "orientation": "Z",
+          "value": 13.8,
+          "reported_plus_minus": 0.9,
+          "unit": "kJ/m²",
+          "method": "ISO 179; GB/T 1043",
+          "notched": false,
+          "source_page": 3
+        },
+        {
+          "property": "impact_strength",
+          "label": "Impact strength (notched)",
+          "orientation": "X-Y",
+          "value": 7.9,
+          "reported_plus_minus": 1.2,
+          "unit": "kJ/m²",
+          "method": "ISO 179; GB/T 1043",
+          "notched": true,
+          "source_page": 3
+        }
+      ],
+      "physical_properties": [
+        {
+          "property": "density",
+          "label": "Density",
+          "value": 1.24,
+          "unit": "g/cm³",
+          "method": "ISO 1183",
+          "source_page": 2
+        },
+        {
+          "property": "melt_flow_index",
+          "label": "Melt index",
+          "value": 23.2,
+          "reported_plus_minus": 3.5,
+          "unit": "g/10 min",
+          "conditions": {
+            "temperature_c": 210,
+            "load_kg": 2.16
+          },
+          "source_page": 2
+        },
+        {
+          "property": "melting_temperature",
+          "label": "Melting temperature",
+          "value": 160,
+          "unit": "°C",
+          "method": "DSC",
+          "conditions": {
+            "heating_rate_c_per_min": 10
+          },
+          "source_page": 2
+        },
+        {
+          "property": "glass_transition_temperature",
+          "label": "Glass transition temperature",
+          "value": 60,
+          "unit": "°C",
+          "method": "DSC",
+          "conditions": {
+            "heating_rate_c_per_min": 10
+          },
+          "source_page": 2
+        },
+        {
+          "property": "vicat_softening_temperature",
+          "label": "Vicat softening temperature",
+          "value": 57,
+          "unit": "°C",
+          "method": "ISO 306; GB/T 1633",
+          "conditions": {},
+          "source_page": 2
+        },
+        {
+          "property": "heat_deflection_temperature",
+          "label": "Heat deflection temperature",
+          "value": 54,
+          "unit": "°C",
+          "method": "ISO 75",
+          "conditions": {
+            "stress_mpa": 1.8
+          },
+          "source_page": 2
+        },
+        {
+          "property": "heat_deflection_temperature",
+          "label": "Heat deflection temperature",
+          "value": 57,
+          "unit": "°C",
+          "method": "ISO 75",
+          "conditions": {
+            "stress_mpa": 0.45
+          },
+          "source_page": 2
+        },
+        {
+          "property": "crystallization_temperature",
+          "label": "Crystallization temperature",
+          "value": null,
+          "reported_value": "N/A",
+          "unit": "°C",
+          "method": "DSC",
+          "conditions": {
+            "heating_rate_c_per_min": 10
+          },
+          "source_page": 2
+        },
+        {
+          "property": "saturated_water_absorption",
+          "label": "Saturated water absorption",
+          "value": 0.43,
+          "unit": "%",
+          "conditions": {
+            "temperature_c": 25,
+            "relative_humidity_percent": 55
+          },
+          "source_page": 2
+        }
+      ],
+      "reported_variation": "The meaning of the reported ± values is not specified; not treated as confidence limits or guaranteed bounds.",
+      "specimen_conditions": {
+        "nozzle_temperature_c": 220,
+        "bed_temperature_c": 35,
+        "printing_speed_mm_s": 200,
+        "infill_percent": 100,
+        "annealed_and_dried_before_test": true,
+        "conditioning_temperature_c": 55,
+        "conditioning_hours": 8,
+        "mechanical_test_temperature_c": null,
+        "source_pages": [
+          3,
+          4
+        ]
+      },
+      "orientation_basis": "Manufacturer X-Y and Z specimen orientations; see original diagrams on page 4. No build orientation has been assigned to the model.",
+      "missing_for_future_models": [
+        "Poisson ratios",
+        "Shear moduli",
+        "Full stress-strain curves and yield definition",
+        "Plastic hardening data",
+        "Creep and fatigue data",
+        "Thermal expansion and conductivity",
+        "Temperature-dependent mechanical properties"
+      ],
+      "source_text_pages": [
+        {
+          "page": 1,
+          "text": " \nBambu Filament \nTechnical Data Sheet V3.0 \n \nPLA Basic \n• Basic Info \nPLA is the most common material in 3D printing as it's easy to print and inexpensive. \nMeanwhile, its stiffness and strength can meet most printing needs. It is worth mentioning \nthat it can biodegrade in some artificial composting conditions. Bambu PLA Basic is designed \nfor high-speed printing. Compared to general PLA, it can easily achieve printing speeds up to \n250-300 mm/s and has excellent toughness and Z-layer strength. \n \n• Specifications \nSubjects Data \nDiameter 1.75 mm \nNet Filament Weight 1 kg \nSpool Material ABS (Temperature resistance 70 ° C) \nSpool Size Diameter: 200 mm; Height: 67 mm \n \n• Recommended Printing Settings \nSubjects Data \nDrying Settings before Printing Blast Drying Oven: 50 °C，8 h \nX1 Series Printer Heatbed: 60 - 70 ° C, 12 h \nPrinting and Storage Humidity < 20% RH (Sealed with desiccant) \nNozzle Size 0.2, 0.4, 0.6, 0.8 mm \nNozzle Temperature 190 - 230 °C \nBed Type Cool Plate, High Temperature Plate or \nTextured PEI Plate \nBed Surface Preparation Glue \nBed Temperature 35 - 45 °C \nCooling Fan Turn on \n"
+        },
+        {
+          "page": 2,
+          "text": "Printing Speed < 300 mm/s \nRetraction Length 0.6 - 1.0 mm \nRetraction Speed 20 - 40 mm/s \nChamber Temperature 25 - 45 °C \nMax Overhang Angle 55° \nMax Bridging Length 30 mm \nSupport Material Support for PLA \n \n• Properties \nBambu Lab has tested the differing aspects in the performance of PLA Basic material, including \nphysical, mechanical, and chemical properties. Typical values are listed as followed: \n \nPhysical Properties \nSubjects Testing Methods Data \nDensity ISO 1183 1.24 g/cm³ \nMelt Index 210 ° C, 2.16 kg 23.2 ± 3.5 g/10 min \nMelting Temperature DSC, 10 ° C/min 160 °C \nGlass Transition Temperature DSC, 10 ° C/min 60 °C \nCrystallization Temperature DSC, 10 ° C/min N / A \nVicar Softening Temperature ISO 306, GB/T 1633 57 °C \nHeat Deflection Temperature ISO 75 1.8 MPa 54 °C \nHeat Deflection Temperature ISO 75 0.45 MPa 57 °C \nSaturated Water Absorption Rate 25 ° C, 55% RH 0.43% \n \nMechanical Properties \nSubjects Testing Methods Data \nYoung's Modulus (X-Y) ISO 527, GB/T 1040 2580 ± 220 MPa \nYoung's Modulus (Z) ISO 527, GB/T 1040 2060 ± 170 MPa \nTensile Strength (X-Y) ISO 527, GB/T 1040 35 ± 4 MPa \nTensile Strength (Z) ISO 527, GB/T 1040 31 ± 3 MPa \nBreaking Elongation Rate (X-Y) ISO 527, GB/T 1040 12.2 ± 1.8 % \nBreaking Elongation Rate (Z) ISO 527, GB/T 1040 7.5 ± 1.3 % \nBending Modulus (X-Y) ISO 178, GB/T 9341 2750 ± 160 MPa "
+        },
+        {
+          "page": 3,
+          "text": "Bending Modulus (Z) ISO 178, GB/T 9341 2370 ± 150 MPa \nBending Strength (X-Y) ISO 178, GB/T 9341 76 ± 5 MPa \nBending Strength (Z) ISO 178, GB/T 9341 59 ± 6 MPa \n \nImpact Strength (X-Y) \n \nISO 179, GB/T 1043 \n26.6 ± 2.8 kJ/m² ; \n7.9 ± 1.2 kJ/m²  \n(notched) \nImpact Strength (Z) ISO 179, GB/T 1043 13.8 ± 0.9 kJ/m² \n \n \n \nOther Physical and Chemical Properties \nSubjects Data \nOdor Odorless \nComposition PLA \nSkin Hazards No hazard \nChemical Stability Stable under normal storage and handling conditions \nSolubility Insoluble in water \nResistance to Acid Not resistant \nResistance to Alkali Not resistant \nResistance to Organic Solvent Not resistant to some organic solvents \nResistance to Oil and Grease Resistant to most kinds of oil and grease \nFlammability Flammable \nCombustion Products Water, carbon oxides \nOdor of Combustion Products Odorless \n• Specimen Test \nSpecimen Printing Conditions \nSubjects Data \nNozzle Temperature 220 °C \nBed Temperature 35 °C \nPrinting Speed 200 mm/s \nInfill Density 100% "
+        },
+        {
+          "page": 4,
+          "text": " \n1. Tensile Testing \n \n \n \n \n \n \n2. Bending Testing \n \n \n3. Impact Testing \n*All the specimens were annealed and dried at 55 ° C for 8 h before testing. And the \nsuggested annealing temperature of models printed with Bambu PLA Basic is 50 to \n60 ° C, and the time is 6 to 12 hours. The annealing effect depends on the annealing \ntemperature, time and the model itself: size, structure, infill and other printing \nsettings; some prints may deform and warp after annealing. When drying the filament \nand annealing the prints, it‘s required to use an oven that has big enough inside \nvolume and can provides even temperature distribution, such as a blast drying oven \n(forced-air drying oven), and the filament and prints need to be away from the heater, \nand a micro-wave oven or kitchen oven is not compatible, otherwise the filament and \nprints can get damaged. "
+        },
+        {
+          "page": 5,
+          "text": " \n \n \n• Disclaimer \nThe performance values are tested by standard samples at Bambu Lab, and the values are for \ndesign reference and comparison only. Actual 3D printing model performance is related to \nmany other factors, including printers, printing conditions, printing models, printing \nparameters, etc. \n \nIn the process of using Bambu Lab 3D printing filaments, users are responsible for the legality, \nsafety, and performance indicators of printing. Bambu Lab is not responsible for the use of \nmaterials and scenarios and is not responsible for any damage that occurs in the process of \nusing our filaments. \n"
+        }
+      ],
+      "usage": "Reference metadata only; not automatically used to enable orthotropic, plastic, thermal, impact or failure models.",
+      "model_data": {
+        "orthotropic_elasticity": null,
+        "plasticity": null,
+        "damage_fracture": null,
+        "creep_relaxation": null,
+        "fatigue": null,
+        "thermal_expansion": null,
+        "thermal_conductivity": null,
+        "temperature_dependence": null
+      },
+      "evidence_sources": []
+    }
+  },
+  {
+    "id": "bambu-asa",
+    "name": "ASA · Bambu Lab",
+    "family": "ASA",
+    "is_default": false,
+    "young_mpa": 2450,
+    "poisson": 0.35,
+    "density_kg_m3": 1050.0,
+    "density_provenance": {
+      "kind": "borrowed",
+      "source": "https://bambulab.com/en/filament/asa",
+      "conditions": "Typical same-grade solid filament bulk density, ISO 1183 (Bambu ASA TDS v3.0).",
+      "rationale": "Use bulk density over the CAD volume. An effective density can represent measured mass for a sparse print."
+    },
+    "strength_mpa": null,
+    "strength_type": null,
+    "layer_model": {
+      "model": "transversely-isotropic-v1",
+      "properties": {
+        "e_in_plane_mpa": 2450.0,
+        "e_through_mpa": 1860.0,
+        "nu_in_plane": 0.35,
+        "nu_in_through": 0.35,
+        "g_in_through_mpa": 690.0,
+        "layer_tensile_mpa": 27.0,
+        "layer_shear_mpa": 14.0,
+        "yield_mpa": 30.0
+      },
+      "value_basis": {
+        "e_in_plane_mpa": "manufacturer printed-specimen value",
+        "e_through_mpa": "manufacturer Z tensile modulus minus reported spread",
+        "nu_in_plane": "assumption",
+        "nu_in_through": "estimate",
+        "g_in_through_mpa": "estimate reduced in proportion to Z tensile modulus",
+        "layer_tensile_mpa": "manufacturer Z tensile strength minus reported spread, used as opening proxy",
+        "layer_shear_mpa": "estimate reduced in proportion to layer opening reference",
+        "yield_mpa": "estimate"
+      },
+      "source": "Bambu ASA TDS v3.0, 100% infill, annealed 80 C for 12 h; tensile moduli XY and Z",
+      "assumptions": "Transversely isotropic, small-strain elastic response. Through-layer defaults are reduced for as-printed use. Poisson ratios, through-layer shear modulus, and layer shear and yield references are estimates."
+    },
+    "plasticity_model": {
+      "type": "isotropic-hardening-v1",
+      "points": [
+        [
+          30.0,
+          0
+        ],
+        [
+          30.0,
+          0.01
+        ]
+      ],
+      "source": "https://bambulab.com/en/filament/asa",
+      "assumptions": "No manufacturer yield or hardening curve is published for Bambu ASA. Uses the 30 MPa exploratory onset estimate (below the 37 MPa X-Y tensile strength) with an assumed perfectly plastic plateau; the 1% plastic strain point defines the flat slope.",
+      "provenance": {
+        "source": "https://bambulab.com/en/filament/asa",
+        "kind": "assumed",
+        "conditions": "Bambu ASA TDS v3.0, 100% infill, annealed 80 °C for 12 h; 37 MPa X-Y tensile strength.",
+        "rationale": "Assume perfectly plastic onset at 30 MPa (matching layer_model.yield_mpa) because no yield or hardening curve is published; 1% plastic strain defines the flat slope."
+      }
+    },
+    "source": "https://bambulab.com/en/filament/asa",
+    "notes": "Bambu ASA TDS V3.0: X-Y tensile modulus applied isotropically; density from ISO 1183. Poisson ratio 0.35 is assumed, not supplied. 100% infill specimens, annealed and dried at 80 °C for 12 h before testing. Tensile strength is retained as manufacturer reference data, not relabeled as yield. X-Y/Z, bending, impact and thermal data are preserved separately.",
+    "solver_basis": {
+      "constitutive_model": "isotropic linear elastic",
+      "young_mpa": "Manufacturer X-Y tensile modulus mean",
+      "density_kg_m3": "Manufacturer density converted from g/cm³",
+      "poisson": "Application assumption; not supplied by manufacturer",
+      "strength_mpa": "Unset: tensile yield not supplied",
+      "reference_data_active_in_solver": false
+    },
+    "reference_data": {
+      "schema_version": 2,
+      "manufacturer": "Bambu Lab",
+      "product": "ASA",
+      "document": {
+        "filename": "Bambu_ASA_Technical_Data_Sheet.pdf",
+        "version": "3.0",
+        "sha256": null,
+        "url": "https://bambulab.com/en/filament/asa",
+        "version_note": "Values transcribed from official Bambu Lab ASA Technical Data Sheet V3.0; PDF not bundled locally."
+      },
+      "mechanical_properties": [
+        {
+          "property": "young_modulus",
+          "label": "Young’s modulus",
+          "orientation": "X-Y",
+          "value": 2450,
+          "reported_plus_minus": 270,
+          "unit": "MPa",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "young_modulus",
+          "label": "Young’s modulus",
+          "orientation": "Z",
+          "value": 2120,
+          "reported_plus_minus": 260,
+          "unit": "MPa",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "tensile_strength",
+          "label": "Tensile strength",
+          "orientation": "X-Y",
+          "value": 37,
+          "reported_plus_minus": 3,
+          "unit": "MPa",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "tensile_strength",
+          "label": "Tensile strength",
+          "orientation": "Z",
+          "value": 31,
+          "reported_plus_minus": 4,
+          "unit": "MPa",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "elongation_at_break",
+          "label": "Elongation at break",
+          "orientation": "X-Y",
+          "value": 9.2,
+          "reported_plus_minus": 1.4,
+          "unit": "%",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "elongation_at_break",
+          "label": "Elongation at break",
+          "orientation": "Z",
+          "value": 4.6,
+          "reported_plus_minus": 0.8,
+          "unit": "%",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "flexural_modulus",
+          "label": "Bending modulus",
+          "orientation": "X-Y",
+          "value": 1920,
+          "reported_plus_minus": 130,
+          "unit": "MPa",
+          "method": "ISO 178; GB/T 9341",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "flexural_modulus",
+          "label": "Bending modulus",
+          "orientation": "Z",
+          "value": 1650,
+          "reported_plus_minus": 120,
+          "unit": "MPa",
+          "method": "ISO 178; GB/T 9341",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "flexural_strength",
+          "label": "Bending strength",
+          "orientation": "X-Y",
+          "value": 65,
+          "reported_plus_minus": 5,
+          "unit": "MPa",
+          "method": "ISO 178; GB/T 9341",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "flexural_strength",
+          "label": "Bending strength",
+          "orientation": "Z",
+          "value": 40,
+          "reported_plus_minus": 3,
+          "unit": "MPa",
+          "method": "ISO 178; GB/T 9341",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "impact_strength",
+          "label": "Impact strength",
+          "orientation": "X-Y",
+          "value": 41.0,
+          "reported_plus_minus": 2.3,
+          "unit": "kJ/m²",
+          "method": "ISO 179; GB/T 1043",
+          "notched": false,
+          "source_page": 2
+        }
+      ],
+      "physical_properties": [
+        {
+          "property": "density",
+          "label": "Density",
+          "value": 1.05,
+          "unit": "g/cm³",
+          "method": "ISO 1183",
+          "source_page": 2
+        },
+        {
+          "property": "melt_flow_index",
+          "label": "Melt index",
+          "value": 7.0,
+          "reported_plus_minus": 0.8,
+          "unit": "g/10 min",
+          "conditions": {
+            "temperature_c": 260,
+            "load_kg": 2.16
+          },
+          "source_page": 2
+        },
+        {
+          "property": "heat_deflection_temperature",
+          "label": "Heat deflection temperature",
+          "value": 100,
+          "unit": "°C",
+          "method": "ISO 75",
+          "conditions": {
+            "stress_mpa": 0.45
+          },
+          "source_page": 2
+        }
+      ],
+      "reported_variation": "The meaning of the reported ± values is not specified; not treated as confidence limits or guaranteed bounds.",
+      "specimen_conditions": {
+        "nozzle_temperature_c": 260,
+        "bed_temperature_c": 80,
+        "printing_speed_mm_s": 200,
+        "infill_percent": 100,
+        "annealed_and_dried_before_test": true,
+        "conditioning_temperature_c": 80,
+        "conditioning_hours": 12,
+        "mechanical_test_temperature_c": null,
+        "source_pages": [
+          3
+        ]
+      },
+      "orientation_basis": "Manufacturer X-Y and Z specimen orientations. No build orientation has been assigned to the model.",
+      "missing_for_future_models": [
+        "Poisson ratios",
+        "Shear moduli",
+        "Full stress-strain curves and yield definition",
+        "Plastic hardening data",
+        "Creep and fatigue data",
+        "Thermal expansion and conductivity",
+        "Temperature-dependent mechanical properties"
+      ],
+      "usage": "Reference metadata only; not automatically used to enable orthotropic, plastic, thermal, impact or failure models.",
+      "model_data": {
+        "orthotropic_elasticity": null,
+        "plasticity": null,
+        "damage_fracture": null,
+        "creep_relaxation": null,
+        "fatigue": null,
+        "thermal_expansion": null,
+        "thermal_conductivity": null,
+        "temperature_dependence": null
+      },
+      "evidence_sources": []
+    }
+  },
+  {
+    "id": "bambu-abs",
+    "name": "ABS · Bambu Lab",
+    "family": "ABS",
+    "is_default": false,
+    "young_mpa": 2200,
+    "poisson": 0.35,
+    "density_kg_m3": 1050.0,
+    "density_provenance": {
+      "kind": "borrowed",
+      "source": "https://store.bblcdn.com/s7/default/23b4cf2b83d5470bb96d19970b5f3ae8/Bambu_ABS_Technical_Data_Sheet_V3.pdf#page=2",
+      "conditions": "Typical same-grade solid filament bulk density, ISO 1183.",
+      "rationale": "Use bulk density over the CAD volume. An effective density can represent measured mass for a sparse print."
+    },
+    "strength_mpa": null,
+    "strength_type": null,
+    "layer_model": {
+      "model": "transversely-isotropic-v1",
+      "properties": {
+        "e_in_plane_mpa": 2200.0,
+        "e_through_mpa": 1850.0,
+        "nu_in_plane": 0.35,
+        "nu_in_through": 0.35,
+        "g_in_through_mpa": 690.0,
+        "layer_tensile_mpa": 26.0,
+        "layer_shear_mpa": 13.0,
+        "yield_mpa": 26.0
+      },
+      "value_basis": {
+        "e_in_plane_mpa": "manufacturer printed-specimen value",
+        "e_through_mpa": "manufacturer Z tensile modulus minus reported spread",
+        "nu_in_plane": "assumption",
+        "nu_in_through": "estimate",
+        "g_in_through_mpa": "estimate reduced in proportion to Z tensile modulus",
+        "layer_tensile_mpa": "manufacturer Z tensile strength minus reported spread, used as opening proxy",
+        "layer_shear_mpa": "estimate reduced in proportion to layer opening reference",
+        "yield_mpa": "estimate"
+      },
+      "source": "Bambu ABS TDS v3.0, 100% infill, annealed 80 C for 12 h; tensile moduli XY and Z",
+      "assumptions": "Transversely isotropic, small-strain elastic response. Through-layer defaults are reduced for as-printed use. Poisson ratios, through-layer shear modulus, and layer shear and yield references are estimates."
+    },
+    "plasticity_model": {
+      "type": "isotropic-hardening-v1",
+      "points": [
+        [
+          26.0,
+          0
+        ],
+        [
+          26.0,
+          0.01
+        ]
+      ],
+      "source": "https://store.bblcdn.com/s7/default/23b4cf2b83d5470bb96d19970b5f3ae8/Bambu_ABS_Technical_Data_Sheet_V3.pdf#page=2",
+      "assumptions": "No manufacturer yield or hardening curve is published for Bambu ABS. Uses the 26 MPa exploratory onset estimate (below the 33 MPa X-Y tensile strength) with an assumed perfectly plastic plateau; the 1% plastic strain point defines the flat slope.",
+      "provenance": {
+        "source": "https://store.bblcdn.com/s7/default/23b4cf2b83d5470bb96d19970b5f3ae8/Bambu_ABS_Technical_Data_Sheet_V3.pdf#page=2",
+        "kind": "assumed",
+        "conditions": "Bambu ABS TDS v3.0, 100% infill, annealed 80 °C for 12 h; 33 MPa X-Y tensile strength.",
+        "rationale": "Assume perfectly plastic onset at 26 MPa (matching layer_model.yield_mpa) because no yield or hardening curve is published; 1% plastic strain defines the flat slope."
+      }
+    },
+    "source": "https://store.bblcdn.com/s7/default/23b4cf2b83d5470bb96d19970b5f3ae8/Bambu_ABS_Technical_Data_Sheet_V3.pdf",
+    "notes": "Bambu ABS TDS V3.0: X-Y tensile modulus applied isotropically; density from ISO 1183. Poisson ratio 0.35 is assumed, not supplied. 100% infill specimens, annealed and dried at 80 °C for 12 h before testing. Tensile strength is retained as manufacturer reference data, not relabeled as yield. X-Y/Z, bending and thermal data are preserved separately.",
+    "solver_basis": {
+      "constitutive_model": "isotropic linear elastic",
+      "young_mpa": "Manufacturer X-Y tensile modulus mean",
+      "density_kg_m3": "Manufacturer density converted from g/cm³",
+      "poisson": "Application assumption; not supplied by manufacturer",
+      "strength_mpa": "Unset: tensile yield not supplied",
+      "reference_data_active_in_solver": false
+    },
+    "reference_data": {
+      "schema_version": 2,
+      "manufacturer": "Bambu Lab",
+      "product": "ABS",
+      "document": {
+        "filename": "Bambu_ABS_Technical_Data_Sheet_V3.pdf",
+        "version": "3.0",
+        "sha256": null,
+        "url": "https://store.bblcdn.com/s7/default/23b4cf2b83d5470bb96d19970b5f3ae8/Bambu_ABS_Technical_Data_Sheet_V3.pdf",
+        "version_note": "Values transcribed from official Bambu Lab ABS Technical Data Sheet V3.0; PDF not bundled locally."
+      },
+      "mechanical_properties": [
+        {
+          "property": "young_modulus",
+          "label": "Young’s modulus",
+          "orientation": "X-Y",
+          "value": 2200,
+          "reported_plus_minus": 190,
+          "unit": "MPa",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "young_modulus",
+          "label": "Young’s modulus",
+          "orientation": "Z",
+          "value": 1960,
+          "reported_plus_minus": 110,
+          "unit": "MPa",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "tensile_strength",
+          "label": "Tensile strength",
+          "orientation": "X-Y",
+          "value": 33,
+          "reported_plus_minus": 3,
+          "unit": "MPa",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "tensile_strength",
+          "label": "Tensile strength",
+          "orientation": "Z",
+          "value": 28,
+          "reported_plus_minus": 2,
+          "unit": "MPa",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "elongation_at_break",
+          "label": "Elongation at break",
+          "orientation": "X-Y",
+          "value": 10.5,
+          "reported_plus_minus": 1.0,
+          "unit": "%",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "elongation_at_break",
+          "label": "Elongation at break",
+          "orientation": "Z",
+          "value": 4.7,
+          "reported_plus_minus": 0.8,
+          "unit": "%",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "flexural_modulus",
+          "label": "Bending modulus",
+          "orientation": "X-Y",
+          "value": 1880,
+          "reported_plus_minus": 110,
+          "unit": "MPa",
+          "method": "ISO 178; GB/T 9341",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "flexural_modulus",
+          "label": "Bending modulus",
+          "orientation": "Z",
+          "value": 1590,
+          "reported_plus_minus": 100,
+          "unit": "MPa",
+          "method": "ISO 178; GB/T 9341",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "flexural_strength",
+          "label": "Bending strength",
+          "orientation": "X-Y",
+          "value": 62,
+          "reported_plus_minus": 4,
+          "unit": "MPa",
+          "method": "ISO 178; GB/T 9341",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "flexural_strength",
+          "label": "Bending strength",
+          "orientation": "Z",
+          "value": 39,
+          "reported_plus_minus": 4,
+          "unit": "MPa",
+          "method": "ISO 178; GB/T 9341",
+          "notched": null,
+          "source_page": 2
+        }
+      ],
+      "physical_properties": [
+        {
+          "property": "density",
+          "label": "Density",
+          "value": 1.05,
+          "unit": "g/cm³",
+          "method": "ISO 1183",
+          "source_page": 2
+        },
+        {
+          "property": "vicat_softening_temperature",
+          "label": "Vicat softening temperature",
+          "value": 94,
+          "unit": "°C",
+          "method": "ISO 306; GB/T 1633",
+          "conditions": {},
+          "source_page": 2
+        },
+        {
+          "property": "heat_deflection_temperature",
+          "label": "Heat deflection temperature",
+          "value": 84,
+          "unit": "°C",
+          "method": "ISO 75",
+          "conditions": {
+            "stress_mpa": 1.8
+          },
+          "source_page": 2
+        },
+        {
+          "property": "heat_deflection_temperature",
+          "label": "Heat deflection temperature",
+          "value": 87,
+          "unit": "°C",
+          "method": "ISO 75",
+          "conditions": {
+            "stress_mpa": 0.45
+          },
+          "source_page": 2
+        }
+      ],
+      "reported_variation": "The meaning of the reported ± values is not specified; not treated as confidence limits or guaranteed bounds.",
+      "specimen_conditions": {
+        "nozzle_temperature_c": 260,
+        "bed_temperature_c": 80,
+        "printing_speed_mm_s": 200,
+        "infill_percent": 100,
+        "annealed_and_dried_before_test": true,
+        "conditioning_temperature_c": 80,
+        "conditioning_hours": 12,
+        "mechanical_test_temperature_c": null,
+        "source_pages": [
+          3
+        ]
+      },
+      "orientation_basis": "Manufacturer X-Y and Z specimen orientations. No build orientation has been assigned to the model.",
+      "missing_for_future_models": [
+        "Poisson ratios",
+        "Shear moduli",
+        "Full stress-strain curves and yield definition",
+        "Plastic hardening data",
+        "Creep and fatigue data",
+        "Thermal expansion and conductivity",
+        "Temperature-dependent mechanical properties"
+      ],
+      "usage": "Reference metadata only; not automatically used to enable orthotropic, plastic, thermal, impact or failure models.",
+      "model_data": {
+        "orthotropic_elasticity": null,
+        "plasticity": null,
+        "damage_fracture": null,
+        "creep_relaxation": null,
+        "fatigue": null,
+        "thermal_expansion": null,
+        "thermal_conductivity": null,
+        "temperature_dependence": null
+      },
+      "evidence_sources": []
+    }
+  },
+  {
+    "id": "aluminum-6061-elastic",
+    "name": "Aluminum · 6061-T6 reference",
+    "family": "Aluminum",
+    "is_default": false,
+    "young_mpa": 69000,
+    "poisson": 0.33,
+    "density_kg_m3": 2700.0,
+    "density_provenance": {
+      "kind": "borrowed",
+      "source": "https://online.kaiseraluminum.com/depot/PublicProductInformation/Document/1025/Kaiser_Aluminum_6061_Rod_and_Bar.pdf",
+      "conditions": "Wrought 6061 rod and bar at 20 °C.",
+      "rationale": "Use the nominal 6061 density across ordinary hardware tempers."
+    },
+    "strength_mpa": null,
+    "strength_type": null,
+    "layer_model": null,
+    "plasticity_model": {
+      "type": "isotropic-hardening-v1",
+      "points": [
+        [
+          276.0,
+          0
+        ],
+        [
+          276.0,
+          0.01
+        ]
+      ],
+      "source": "https://online.kaiseraluminum.com/depot/PublicProductInformation/Document/1025/Kaiser_Aluminum_6061_Rod_and_Bar.pdf",
+      "assumptions": "Assumes 6061-T6/T651 temper using the typical 40 ksi (276 MPa) 0.2% offset yield strength with a perfectly plastic plateau; verify temper for unidentified stock.",
+      "provenance": {
+        "source": "https://online.kaiseraluminum.com/depot/PublicProductInformation/Document/1025/Kaiser_Aluminum_6061_Rod_and_Bar.pdf",
+        "kind": "borrowed",
+        "conditions": "Wrought 6061-T6/T651 rod and bar at room temperature; typical 0.2% offset yield 40 ksi (276 MPa).",
+        "rationale": "Use typical 6061-T6 yield with a flat perfectly plastic plateau; verify temper if using unidentified aluminum stock."
+      }
+    },
+    "source": "https://materialsdata.nist.gov/bitstream/handle/11115/179/Properties%20of%20Wrought%20Aluminum.pdf?sequence=3",
+    "notes": "Isotropic wrought 6061 aluminum reference. Linear-elastic mode uses nominal 6061 stiffness without assigning a yield threshold; elastoplastic mode uses a borrowed 6061-T6 typical yield (276 MPa) assuming T6/T651 temper.",
+    "solver_basis": {
+      "constitutive_model": "isotropic linear elastic",
+      "young_mpa": "Typical wrought 6061 elastic modulus (NIST / Kaiser reference)",
+      "density_kg_m3": "Nominal wrought 6061 density (Kaiser Aluminum rod and bar)",
+      "poisson": "Typical wrought aluminum Poisson ratio",
+      "strength_mpa": "Unset in elastic mode; 6061-T6 yield carried in plasticity_model",
+      "reference_data_active_in_solver": false
+    },
+    "reference_data": {
+      "schema_version": 2,
+      "display": "source_only",
+      "manufacturer": "Wrought alloy reference (NIST / Kaiser Aluminum)",
+      "product": "6061-T6 Aluminum",
+      "document": {
+        "title": "Properties of Wrought Aluminum (NIST) / Kaiser 6061 Rod and Bar",
+        "url": "https://materialsdata.nist.gov/bitstream/handle/11115/179/Properties%20of%20Wrought%20Aluminum.pdf?sequence=3"
+      },
+      "mechanical_properties": [
+        {
+          "property": "young_modulus",
+          "label": "Young’s modulus",
+          "orientation": null,
+          "value": 69000,
+          "unit": "MPa",
+          "basis": "data_reference",
+          "source": "https://materialsdata.nist.gov/bitstream/handle/11115/179/Properties%20of%20Wrought%20Aluminum.pdf?sequence=3"
+        },
+        {
+          "property": "tensile_yield_strength",
+          "label": "Tensile yield strength (6061-T6 typical, 0.2% offset)",
+          "orientation": null,
+          "value": 276,
+          "unit": "MPa",
+          "basis": "data_reference",
+          "source": "https://online.kaiseraluminum.com/depot/PublicProductInformation/Document/1025/Kaiser_Aluminum_6061_Rod_and_Bar.pdf"
+        },
+        {
+          "property": "tensile_strength",
+          "label": "Ultimate tensile strength (6061-T6 typical)",
+          "orientation": null,
+          "value": 310,
+          "unit": "MPa",
+          "basis": "data_reference",
+          "source": "https://online.kaiseraluminum.com/depot/PublicProductInformation/Document/1025/Kaiser_Aluminum_6061_Rod_and_Bar.pdf"
+        }
+      ],
+      "physical_properties": [
+        {
+          "property": "density",
+          "label": "Density",
+          "value": 2700,
+          "unit": "kg/m³"
+        }
+      ],
+      "specimen_conditions": null,
+      "orientation_basis": null,
+      "usage": "Reference metadata only; not automatically used to enable plastic, thermal, impact or failure models.",
+      "model_data": {
+        "orthotropic_elasticity": null,
+        "plasticity": null,
+        "damage_fracture": null,
+        "creep_relaxation": null,
+        "fatigue": null,
+        "thermal_expansion": null,
+        "thermal_conductivity": null,
+        "temperature_dependence": null
+      },
+      "evidence_sources": []
+    }
+  },
+  {
+    "id": "beech-plywood-18mm-reference",
+    "name": "Plywood · 18 mm beech reference",
+    "family": "Wood",
+    "is_default": false,
+    "young_mpa": 9701,
+    "poisson": 0.3,
+    "density_kg_m3": 800,
+    "density_provenance": {
+      "kind": "derived",
+      "source": "https://pagedplywood.com/wp-content/uploads/2026/04/20260401_TDS_BeechPly_EN.pdf",
+      "conditions": "18 mm beech plywood at 8–12% moisture; manufacturer reports average density range 720–880 kg/m³.",
+      "rationale": "Use the midpoint of the reported range as a reference estimate."
+    },
+    "strength_mpa": null,
+    "strength_type": null,
+    "layer_model": null,
+    "plasticity_model": null,
+    "source": "https://pagedplywood.com/wp-content/uploads/2026/04/20260401_TDS_BeechPly_EN.pdf",
+    "notes": "Isotropic approximation using the reported 18 mm panel bending modulus parallel to face grain as Young's modulus. The manufacturer reports 7135 MPa perpendicular to face grain. Poisson ratio is assumed; plywood is direction-dependent and its through-thickness behavior is not represented. Properties vary by species, construction, thickness and moisture. No strength or failure reference is assigned.",
+    "solver_basis": {
+      "constitutive_model": "isotropic linear elastic approximation",
+      "young_mpa": "Manufacturer 18 mm beech plywood bending modulus parallel to face grain used as an isotropic stiffness proxy",
+      "density_kg_m3": "Midpoint of manufacturer density range",
+      "poisson": "Assumed isotropic Poisson ratio 0.3",
+      "strength_mpa": "Unset; panel strength is direction and failure-mode dependent",
+      "reference_data_active_in_solver": false
+    },
+    "reference_data": {
+      "schema_version": 2,
+      "display": "source_only",
+      "manufacturer": "PAGED Plywood",
+      "product": "BeechPly, 18 mm",
+      "document": {
+        "title": "BeechPly technical data sheet",
+        "url": "https://pagedplywood.com/wp-content/uploads/2026/04/20260401_TDS_BeechPly_EN.pdf"
+      },
+      "mechanical_properties": [
+        {
+          "property": "flexural_modulus",
+          "label": "Bending modulus, parallel to face grain",
+          "orientation": "Parallel to face grain",
+          "value": 9701,
+          "unit": "MPa",
+          "basis": "data_reference"
+        },
+        {
+          "property": "flexural_modulus",
+          "label": "Bending modulus, perpendicular to face grain",
+          "orientation": "Perpendicular to face grain",
+          "value": 7135,
+          "unit": "MPa",
+          "basis": "data_reference"
+        }
+      ],
+      "physical_properties": [
+        {
+          "property": "density",
+          "label": "Density, reported range midpoint",
+          "value": 800,
+          "unit": "kg/m³"
+        }
+      ],
+      "specimen_conditions": "18 mm panel; density at 8–12% moisture. Modulus values reported under EN 789 and EN 1058.",
+      "orientation_basis": "Bending directions relative to face grain.",
+      "usage": "Reference metadata; the isotropic solver uses the selected stiffness proxy and does not model plywood grain or through-thickness anisotropy.",
+      "model_data": {
+        "orthotropic_elasticity": null,
+        "plasticity": null,
+        "damage_fracture": null,
+        "creep_relaxation": null,
+        "fatigue": null,
+        "thermal_expansion": null,
+        "thermal_conductivity": null,
+        "temperature_dependence": null
+      },
+      "evidence_sources": []
+    }
+  },
+  {
+    "id": "bambu-tpu-for-ams",
+    "name": "TPU for AMS · Bambu Lab",
+    "family": "TPU",
+    "is_default": false,
+    "young_mpa": 1190,
+    "poisson": 0.45,
+    "density_kg_m3": 1260,
+    "density_provenance": {
+      "kind": "borrowed",
+      "source": "https://us.store.bambulab.com/products/tpu-for-ams",
+      "conditions": "Bambu TPU for AMS, ISO 1183.",
+      "rationale": "1.26 g/cm³ converted to bulk density for solid volume."
+    },
+    "strength_mpa": 14,
+    "strength_type": "assumed yield",
+    "layer_model": {
+      "model": "transversely-isotropic-v1",
+      "properties": {
+        "e_in_plane_mpa": 1190,
+        "e_through_mpa": 600,
+        "nu_in_plane": 0.45,
+        "nu_in_through": 0.45,
+        "g_in_through_mpa": 207,
+        "layer_tensile_mpa": 5.02,
+        "layer_shear_mpa": 2.9,
+        "yield_mpa": 14
+      },
+      "value_basis": {
+        "e_in_plane_mpa": "Bambu TDS p. 2, X-Y tensile modulus",
+        "e_through_mpa": "Bambu TDS p. 2, Z tensile modulus",
+        "nu_in_plane": "Borrowed first-loading approximation from Xu and Juang Fig. 7, different TPU",
+        "nu_in_through": "Assumed equal to the in-plane ratio for in-plane loading",
+        "g_in_through_mpa": "Estimated as E_Z / (2 (1 + nu_XY)), rounded to 207 MPa",
+        "layer_tensile_mpa": "Gross Z tensile peak from Szczygieł and Radoń-Kobus Fig. 6c, 95% infill, opening proxy",
+        "layer_shear_mpa": "Assumed screening reference, Z tensile peak divided by sqrt(3). No interface shear test.",
+        "yield_mpa": "Assumed onset below the roughly 15 MPa X curve knee in Fig. 6a. No unloading measurement."
+      },
+      "source": "https://doi.org/10.3390/ma19235024",
+      "assumptions": "Bambu conditioned coupon stiffness with a lower 95% infill Z tensile reference. Shear and yield are estimates. Layer demand screens for hotspots only."
+    },
+    "plasticity_model": {
+      "type": "isotropic-hardening-v1",
+      "points": [
+        [
+          14,
+          0
+        ],
+        [
+          16,
+          0.1
+        ]
+      ],
+      "source": "https://doi.org/10.3390/ma19235024",
+      "assumptions": "Screening only. Assumed 14 MPa onset and 20 MPa hardening slope give 16 MPa at 0.10 equivalent plastic strain. Fig. 6 constrains the stress scale only. TPU recovery, hysteresis and rate effects are outside this model.",
+      "provenance": {
+        "kind": "assumed",
+        "source": "https://doi.org/10.3390/ma19235024",
+        "conditions": "Bambu TPU for AMS, 95% linear ±45° infill, 0.1 mm layers, ISO 527 1BA, 2 mm/min. Fig. 6 uses crosshead displacement.",
+        "rationale": "Screening only. Assumed 14 MPa onset and 20 MPa hardening slope give 16 MPa at 0.10 equivalent plastic strain. Fig. 6 constrains the stress scale only. TPU recovery, hysteresis and rate effects are outside this model."
+      }
+    },
+    "source": "https://us.store.bambulab.com/products/tpu-for-ams",
+    "notes": "68D TPU for AMS. Use for first-load comparisons. Stiffness comes from conditioned solid coupons. Yield and hardening are assumed. Permanent strain cannot predict springback or residual set in TPU.",
+    "solver_basis": {
+      "constitutive_model": "isotropic linear elastic",
+      "young_mpa": "Bambu X-Y tensile modulus",
+      "density_kg_m3": "Bambu ISO 1183 bulk density",
+      "poisson": "Borrowed first-load estimate from Xu and Juang (2021)",
+      "strength_mpa": "Assumed incipient nonlinearity, 14 MPa",
+      "reference_data_active_in_solver": false
+    },
+    "reference_data": {
+      "schema_version": 2,
+      "manufacturer": "Bambu Lab",
+      "product": "TPU for AMS",
+      "document": {
+        "filename": "Bambu_TPU_for_AMS_Technical_Data_Sheet.pdf",
+        "version": "1.0",
+        "sha256": "587ca053a17fdeb1b40d5e639b178c5d980f4c440789d8c2842d67057a0b9b8c",
+        "url": "https://us.store.bambulab.com/products/tpu-for-ams",
+        "version_note": "68 Shore D grade"
+      },
+      "mechanical_properties": [
+        {
+          "property": "young_modulus",
+          "label": "Young’s modulus",
+          "orientation": "X-Y",
+          "value": 1190,
+          "reported_plus_minus": 0.4,
+          "unit": "MPa",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "young_modulus",
+          "label": "Young’s modulus",
+          "orientation": "Z",
+          "value": 600,
+          "reported_plus_minus": 0.5,
+          "unit": "MPa",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "tensile_strength",
+          "label": "Tensile strength",
+          "orientation": "X-Y",
+          "value": 22.4,
+          "reported_plus_minus": 0.6,
+          "unit": "MPa",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "tensile_strength",
+          "label": "Tensile strength",
+          "orientation": "Z",
+          "value": 11.2,
+          "reported_plus_minus": 0.5,
+          "unit": "MPa",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "elongation_at_break",
+          "label": "Elongation at break",
+          "orientation": "X-Y",
+          "value": ">650",
+          "reported_plus_minus": null,
+          "unit": "%",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "elongation_at_break",
+          "label": "Elongation at break",
+          "orientation": "Z",
+          "value": 31,
+          "reported_plus_minus": null,
+          "unit": "%",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "impact_strength",
+          "label": "Impact strength",
+          "orientation": "X-Y",
+          "value": 124.3,
+          "reported_plus_minus": null,
+          "unit": "kJ/m²",
+          "method": "ISO 179; GB/T 1043",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "impact_strength",
+          "label": "Impact strength",
+          "orientation": "Z",
+          "value": 9.6,
+          "reported_plus_minus": 0.3,
+          "unit": "kJ/m²",
+          "method": "ISO 179; GB/T 1043",
+          "notched": null,
+          "source_page": 2
+        }
+      ],
+      "physical_properties": [
+        {
+          "property": "density",
+          "label": "Density",
+          "value": 1.26,
+          "unit": "g/cm³",
+          "method": "ISO 1183",
+          "source_page": 2
+        },
+        {
+          "property": "melt_flow_index",
+          "label": "Melt index",
+          "value": 21.8,
+          "reported_plus_minus": 0.3,
+          "unit": "g/10 min",
+          "conditions": {
+            "temperature_c": 210,
+            "load_kg": 2.16
+          },
+          "source_page": 2
+        },
+        {
+          "property": "melting_temperature",
+          "label": "Melting temperature",
+          "value": 183,
+          "unit": "°C",
+          "method": "DSC",
+          "conditions": {
+            "heating_rate_c_per_min": 10
+          },
+          "source_page": 2
+        },
+        {
+          "property": "water_absorption",
+          "label": "Saturated water absorption",
+          "value": 1.2,
+          "unit": "%",
+          "conditions": {
+            "temperature_c": 25,
+            "relative_humidity_percent": 55
+          },
+          "source_page": 2
+        }
+      ],
+      "reported_variation": "The meaning of the reported ± values is not specified; not treated as confidence limits or guaranteed bounds.",
+      "specimen_conditions": {
+        "nozzle_temperature_c": 230,
+        "bed_temperature_c": 35,
+        "printing_speed_mm_s": 130,
+        "infill_percent": 100,
+        "annealed_and_dried_before_test": true,
+        "conditioning_temperature_c": 70,
+        "conditioning_hours": 12,
+        "mechanical_test_temperature_c": null,
+        "source_pages": [
+          3,
+          4
+        ]
+      },
+      "orientation_basis": "Manufacturer X-Y and Z specimen orientations; see original diagrams on page 4. No build orientation has been assigned to the model.",
+      "missing_for_future_models": [
+        "Grade-specific Poisson ratios and shear moduli",
+        "Interlayer shear strength",
+        "Local strain and unloading data for yield and hardening",
+        "Rate, temperature, cyclic softening, creep and fatigue data"
+      ],
+      "source_text_pages": [
+        {
+          "page": 1,
+          "text": "Bambu Filament\nTechnical Data Sheet V1.0\nTPU for AMS\n• Basic Info\nBambu TPU for AMS redefines your TPU printing experience with enhanced performance\nand seamless AMS integration. Perfectly suited for vibrant multicolor projects, it opens up\nexciting possibilities in flexible material printing. With a Shore hardness of 68D, Bambu TPU\nfor AMS offers impressive toughness while minimizing stringing, delivering the ease of PLA\nprinting alongside TPU's signature flexibility and durability.\n• Specifications\nSubjects\nData\nDiameter\n1.75 mm\nNet Filament Weight\n1 kg\nSpool Material\nPC + ABS (Temperature resistance 90 °C)\nSpool Size\nDiameter: 200 mm; Height: 67 mm\n• Recommended Printing Settings\nSubjects\nData\nDrying Settings before Printing\nBlast Drying Oven: 70 °C, 8 h\nX1 Series Printer Heatbed: 80 - 90 °C, 12 h\nPrinting and Storage Humidity\n< 20% RH (Sealed, with desiccant)\nNozzle Size\n0.4, 0.6, 0.8 mm\nNozzle Temperature\n220 - 240 °C\nBuild Plate Type\nTextured PEI Plate / Smooth PEI Plate\nBed Surface Preparation\nGlue\nBed Temperature\n30 - 35 °C\nCooling Fan\nTurn on\nPrinting Speed\n＜250 mm/s\nRetraction Length\n0.8 - 1.4 mm\nRetraction Speed\n20 - 40 mm/s\nChamber Temperature\n25 - 45°C\nMax Overhang Angle\n~ 70 °\nMax Bridging Length\n20 mm\nSupport\nTurn on"
+        },
+        {
+          "page": 2,
+          "text": "• Properties\nBambu Lab has tested the differing aspects in the performance of TPU for AMS material,\nincluding physical, mechanical, and chemical properties. Typical values are listed as followed:\nPhysical Properties\nSubjects\nTesting Methods\nData\nDensity\nISO 1183\n1.26 g/cm³\nMelt Index\n210 °C, 2.16 kg\n21.8 ± 0.3 g/10 min\nMelting Temperature\nDSC, 10 °C/min\n183 °C\nGlass Transition Temperature\nDSC, 10 °C/min\nN / A\nCrystallization Temperature\nDSC, 10 °C/min\nN / A\nVicat Softening Temperature\nISO 306, GB/T 1633\nN / A\nHeat Deflection Temperature\nISO 75 1.8 MPa\nN / A\nHeat Deflection Temperature\nISO 75 0.45 MPa\nN / A\nSaturated Water Absorption Rate\n25 °C, 55% RH\n1.20%\nMechanical Properties\nSubjects\nTesting Methods\nData\nYoung's Modulus (X-Y)\nISO 527, GB/T 1040\n1190 ± 0.4 MPa\nYoung's Modulus (Z)\nISO 527, GB/T 1040\n600 ± 0.5 MPa\nTensile Strength (X-Y)\nISO 527, GB/T 1040\n22.4 ± 0.6 MPa\nTensile Strength (Z)\nISO 527, GB/T 1040\n11.2 ± 0.5 MPa\nBreaking Elongation Rate (X-Y)\nISO 527, GB/T 1040\n> 650%\nBreaking Elongation Rate (Z)\nISO 527, GB/T 1040\n31%\nBending Modulus (X-Y)\nISO 178, GB/T 9341\nN / A\nBending Modulus (Z)\nISO 178, GB/T 9341\nN / A\nBending Strength (X-Y)\nISO 178, GB/T 9341\nN / A\nBending Strength (Z)\nISO 178, GB/T 9341\nN / A\nImpact Strength (X-Y)\nISO 179, GB/T 1043\n124.3 kJ/m²\nImpact Strength (Z)\nISO 179, GB/T 1043\n9.6 ± 0.3 kJ/m²"
+        },
+        {
+          "page": 3,
+          "text": "Other Physical and Chemical Properties\nSubjects\nData\nOdor\nOdorless\nComposition\nThermoplastic polyurethane\nSkin Hazards\nNo hazard\nChemical Stability\nStable under normal storage and handling conditions\nSolubility\nInsoluble in water\nResistance to Acid\nNot resistant\nResistance to Alkali\nNot resistant\nResistance to Organic Solvent\nNot resistant to some organic solvents\nResistance to Oil and Grease\nResistant to most kinds of oil and grease\nFlammability\nFlammable\nCombustion Products\nWater, carbon oxides, nitrogen oxides\nOdor of Combustion Products\nPungent odor\n• Specimen Test\nSpecimen Printing Conditions\nSubjects\nData\nNozzle Temperature\n230 °C\nBed Temperature\n35 °C\nPrinting Speed\n130 mm/s\nInfill Density\n100%\nAll the specimens were printed at the following settings: Nozzle Temperature = 230 °C, Printing\nSpeed = 130 mm/s, Bed Temperature = 35 °C, Infill Density= 100%. All the specimens were\nannealed and dried at 70 °C for 12 h before testing. It's not recommended to anneal prints of\nTPU, or prints with not very simple shape and structure can deform obviously. When drying the\nfilament and annealing the prints, it‘s required to use an oven that has big enough inside\nvolume and can provides even temperature distribution, such as a blast drying oven (forced-air\ndrying oven), and the filament and prints need to be away from the heater, and a micro-wave\noven or kitchen oven is not compatible, otherwise the filament and prints can get damaged."
+        },
+        {
+          "page": 4,
+          "text": "1. Tensile Testing\n2. Bending Testing\n3. Impact Testing"
+        },
+        {
+          "page": 5,
+          "text": "• Disclaimer\nThe performance values are tested by standard samples at Bambu Lab, and the values are\nfor design reference and comparison only. Actual 3D printing model performance is related\nto many other factors, including printers, printing conditions, printing models, printing\nparameters, etc.\nIn the process of using Bambu Lab 3D printing filaments, users are responsible for the\nlegality, safety, and performance indicators of printing. Bambu Lab is not responsible for the\nuse of materials and scenarios and is not responsible for any damage that occurs in the\nprocess of using our filaments."
+        }
+      ],
+      "usage": "Manufacturer data for comparison. See the trial value bases for active solver inputs and assumptions.",
+      "model_data": {
+        "orthotropic_elasticity": null,
+        "plasticity": null,
+        "damage_fracture": null,
+        "creep_relaxation": null,
+        "fatigue": null,
+        "thermal_expansion": null,
+        "thermal_conductivity": null,
+        "temperature_dependence": null
+      },
+      "evidence_sources": [
+        {
+          "url": "https://doi.org/10.3390/ma19235024",
+          "description": "Szczygieł and Radoń-Kobus (2026), Table 4 and Fig. 6. Bambu TPU for AMS, 95% infill. Orientation-specific tensile peaks and crosshead strain."
+        },
+        {
+          "url": "https://doi.org/10.3390/polym13091498",
+          "description": "Xu and Juang (2021), Fig. 7. First-loading lateral contraction in another TPU."
+        },
+        {
+          "url": "https://www.mdpi.com/2076-0825/15/9/494",
+          "description": "Bambu 68D orthotropic modeling precedent. Adopted Poisson ratio and derived shear inputs."
+        }
+      ]
+    }
+  },
+  {
+    "id": "bambu-tpu-90a",
+    "name": "TPU 90A · Bambu Lab",
+    "family": "TPU",
+    "is_default": false,
+    "young_mpa": 5.3,
+    "poisson": 0.45,
+    "density_kg_m3": 1240,
+    "density_provenance": {
+      "kind": "borrowed",
+      "source": "https://us.store.bambulab.com/products/tpu-90a",
+      "conditions": "Bambu TPU 90A, ISO 1183.",
+      "rationale": "1.24 g/cm³ converted to bulk density for solid volume."
+    },
+    "strength_mpa": 0.53,
+    "strength_type": "assumed yield",
+    "layer_model": {
+      "model": "transversely-isotropic-v1",
+      "properties": {
+        "e_in_plane_mpa": 5.3,
+        "e_through_mpa": 4.4,
+        "nu_in_plane": 0.45,
+        "nu_in_through": 0.45,
+        "g_in_through_mpa": 1.52,
+        "layer_tensile_mpa": 10.1,
+        "layer_shear_mpa": 5.83,
+        "yield_mpa": 0.53
+      },
+      "value_basis": {
+        "e_in_plane_mpa": "Bambu TDS p. 2, X-Y tensile modulus",
+        "e_through_mpa": "Bambu TDS p. 2, Z tensile modulus",
+        "nu_in_plane": "Borrowed first-loading approximation from Xu and Juang Fig. 7, different TPU",
+        "nu_in_through": "Assumed equal to the in-plane ratio for in-plane loading",
+        "g_in_through_mpa": "Estimated as E_Z / (2 (1 + nu_XY)), rounded to 1.52 MPa",
+        "layer_tensile_mpa": "Bambu TDS p. 2, printed Z tensile strength as an opening proxy",
+        "layer_shear_mpa": "Assumed Z tensile strength divided by sqrt(3). No interface shear measurement.",
+        "yield_mpa": "Assumed onset at 0.10 times the in-plane tensile modulus for sensitivity only."
+      },
+      "source": "https://us.store.bambulab.com/products/tpu-90a",
+      "assumptions": "Bambu solid coupon moduli. Z tensile strength screens opening. Poisson ratios and shear inputs are estimates. Yield is an assumed comparison threshold."
+    },
+    "plasticity_model": {
+      "type": "isotropic-hardening-v1",
+      "points": [
+        [
+          0.53,
+          0
+        ],
+        [
+          0.795,
+          0.1
+        ]
+      ],
+      "source": "https://us.store.bambulab.com/products/tpu-90a",
+      "assumptions": "Synthetic first-load comparison. Set onset at 10% nominal elastic strain and hardening slope at half the in-plane modulus. Neither point is measured. Do not infer permanent set, failure or cyclic behavior.",
+      "provenance": {
+        "kind": "assumed",
+        "source": "https://us.store.bambulab.com/products/tpu-90a",
+        "conditions": "Based only on the 5.3 MPa X-Y modulus of dried, 100% infill Bambu TPU 90A coupons. No measured yield or hardening data.",
+        "rationale": "Synthetic first-load comparison. Set onset at 10% nominal elastic strain and hardening slope at half the in-plane modulus. Neither point is measured. Do not infer permanent set, failure or cyclic behavior."
+      }
+    },
+    "source": "https://us.store.bambulab.com/products/tpu-90a",
+    "notes": "Soft Shore 90A. Start with small loads and elasticity. The optional plastic curve is a synthetic sensitivity case. The onset and calculated permanent strain cannot establish damage or predict recovery. Large rubber-like stretches need a hyperelastic model.",
+    "solver_basis": {
+      "constitutive_model": "isotropic linear elastic",
+      "young_mpa": "Bambu X-Y tensile modulus",
+      "density_kg_m3": "Bambu ISO 1183 bulk density",
+      "poisson": "Borrowed first-load estimate from Xu and Juang (2021)",
+      "strength_mpa": "Assumed 10% elastic strain scale for sensitivity only",
+      "reference_data_active_in_solver": false
+    },
+    "reference_data": {
+      "schema_version": 2,
+      "manufacturer": "Bambu Lab",
+      "product": "TPU 90A",
+      "document": {
+        "filename": "Bambu_TPU_90A_Technical_Data_Sheet.pdf",
+        "version": "1.0",
+        "sha256": "1bd702da7bb1dd6c8b56816d2469f29f5c3d9943524b7d84b779b064203effb0",
+        "url": "https://us.store.bambulab.com/products/tpu-90a",
+        "version_note": "Shore 90A"
+      },
+      "mechanical_properties": [
+        {
+          "property": "young_modulus",
+          "label": "Young’s modulus",
+          "orientation": "X-Y",
+          "value": 5.3,
+          "reported_plus_minus": 0.7,
+          "unit": "MPa",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "young_modulus",
+          "label": "Young’s modulus",
+          "orientation": "Z",
+          "value": 4.4,
+          "reported_plus_minus": 0.6,
+          "unit": "MPa",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "tensile_strength",
+          "label": "Tensile strength",
+          "orientation": "X-Y",
+          "value": 12.5,
+          "reported_plus_minus": 0.8,
+          "unit": "MPa",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "tensile_strength",
+          "label": "Tensile strength",
+          "orientation": "Z",
+          "value": 10.1,
+          "reported_plus_minus": 0.6,
+          "unit": "MPa",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "elongation_at_break",
+          "label": "Elongation at break",
+          "orientation": "X-Y",
+          "value": ">650",
+          "reported_plus_minus": null,
+          "unit": "%",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "elongation_at_break",
+          "label": "Elongation at break",
+          "orientation": "Z",
+          "value": ">350",
+          "reported_plus_minus": null,
+          "unit": "%",
+          "method": "ISO 527; GB/T 1040",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "impact_strength",
+          "label": "Impact strength",
+          "orientation": "X-Y",
+          "value": 124.2,
+          "reported_plus_minus": null,
+          "unit": "kJ/m²",
+          "method": "ISO 179; GB/T 1043",
+          "notched": null,
+          "source_page": 2
+        },
+        {
+          "property": "impact_strength",
+          "label": "Impact strength",
+          "orientation": "Z",
+          "value": 87.3,
+          "reported_plus_minus": null,
+          "unit": "kJ/m²",
+          "method": "ISO 179; GB/T 1043",
+          "notched": null,
+          "source_page": 2
+        }
+      ],
+      "physical_properties": [
+        {
+          "property": "density",
+          "label": "Density",
+          "value": 1.24,
+          "unit": "g/cm³",
+          "method": "ISO 1183",
+          "source_page": 2
+        },
+        {
+          "property": "melt_flow_index",
+          "label": "Melt index",
+          "value": 9.36,
+          "reported_plus_minus": 2.6,
+          "unit": "g/10 min",
+          "conditions": {
+            "temperature_c": 210,
+            "load_kg": 2.16
+          },
+          "source_page": 2
+        },
+        {
+          "property": "melting_temperature",
+          "label": "Melting temperature",
+          "value": 180,
+          "unit": "°C",
+          "method": "DSC",
+          "conditions": {
+            "heating_rate_c_per_min": 10
+          },
+          "source_page": 2
+        },
+        {
+          "property": "water_absorption",
+          "label": "Saturated water absorption",
+          "value": 0.61,
+          "unit": "%",
+          "conditions": {
+            "temperature_c": 25,
+            "relative_humidity_percent": 55
+          },
+          "source_page": 2
+        }
+      ],
+      "reported_variation": "The meaning of the reported ± values is not specified; not treated as confidence limits or guaranteed bounds.",
+      "specimen_conditions": {
+        "nozzle_temperature_c": 225,
+        "bed_temperature_c": 35,
+        "printing_speed_mm_s": 34,
+        "infill_percent": 100,
+        "annealed_and_dried_before_test": false,
+        "conditioning_temperature_c": 70,
+        "conditioning_hours": 12,
+        "mechanical_test_temperature_c": null,
+        "source_pages": [
+          3,
+          4
+        ],
+        "dried_before_test": true
+      },
+      "orientation_basis": "Manufacturer X-Y and Z specimen orientations; see original diagrams on page 4. No build orientation has been assigned to the model.",
+      "missing_for_future_models": [
+        "Grade-specific Poisson ratios and shear moduli",
+        "Interlayer shear strength",
+        "Local strain and unloading data for yield and hardening",
+        "Rate, temperature, cyclic softening, creep and fatigue data"
+      ],
+      "source_text_pages": [],
+      "usage": "Manufacturer data for comparison. See the trial value bases for active solver inputs and assumptions.",
+      "model_data": {
+        "orthotropic_elasticity": null,
+        "plasticity": null,
+        "damage_fracture": null,
+        "creep_relaxation": null,
+        "fatigue": null,
+        "thermal_expansion": null,
+        "thermal_conductivity": null,
+        "temperature_dependence": null
+      },
+      "evidence_sources": [
+        {
+          "url": "https://store.bblcdn.com/s6/default/62f87cb83a1e47a58c73c73240f8410a/Bambu_TPU_90A_Technical_Data_Sheet_582bf8f6-1f0a-474c-aeda-9e72af3689dc.pdf",
+          "description": "Bambu Lab TPU 90A TDS v1.0, printed coupons and test conditions on pp. 2–4."
+        },
+        {
+          "url": "https://doi.org/10.3390/polym13091498",
+          "description": "Xu and Juang (2021), Fig. 7. First-loading lateral contraction in another TPU."
+        }
+      ]
+    }
+  }
+]

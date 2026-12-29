@@ -1,0 +1,38 @@
+{
+  "sign_convention": "positive_clearance_negative_interference",
+  "solver_unit": "mm",
+  "solver_basis": "normal_gap_per_side_or_radial",
+  "initial_penetration_tolerance_mm": 0.01,
+  "units": {
+    "mm": {
+      "mm_per_unit": 1,
+      "symbol": "mm"
+    },
+    "in": {
+      "mm_per_unit": 25.4,
+      "symbol": "in"
+    }
+  },
+  "conventions": {
+    "per_side": {
+      "geometry": "planar",
+      "divisor": 1,
+      "label": "Gap on this side"
+    },
+    "total": {
+      "geometry": "planar",
+      "divisor": 2,
+      "label": "Total gap across both sides"
+    },
+    "diametral": {
+      "geometry": "cylindrical",
+      "divisor": 2,
+      "label": "Diametral fit"
+    },
+    "radial": {
+      "geometry": "cylindrical",
+      "divisor": 1,
+      "label": "Radial fit"
+    }
+  }
+}

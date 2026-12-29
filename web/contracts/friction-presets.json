@@ -1,0 +1,136 @@
+{
+  "unit": "dimensionless",
+  "model": "isotropic_coulomb",
+  "presets": [
+    {
+      "id": "aluminum-aluminum",
+      "label": "Dry aluminum / aluminum (6061-T6)",
+      "material_pair": ["aluminum", "aluminum"],
+      "mode": "coulomb",
+      "mu": 0.41,
+      "provenance": {
+        "kind": "borrowed",
+        "source": "https://ntrs.nasa.gov/api/citations/19650027165/downloads/19650027165.pdf",
+        "conditions": "6061-T6 against 6061-T6 in room-temperature air at 17.3 N normal load, before vibration (Table VI).",
+        "rationale": "Published dry 6061-T6 sliding-onset proxy; finish and oxide can vary μ."
+      }
+    },
+    {
+      "id": "pla-aluminum",
+      "label": "Dry PLA / aluminum",
+      "material_pair": ["aluminum", "pla"],
+      "mode": "coulomb",
+      "mu": 0.3,
+      "provenance": {
+        "kind": "borrowed",
+        "source": "https://tribology.rs/journals/2024/2024-1/9-1546.pdf",
+        "conditions": "Dry printed PLA on steel, static onset at 30 N normal load, Figure 9.",
+        "rationale": "Steel-counterface PLA study proxy for dry aluminum; oxide and finish can vary μ."
+      }
+    },
+    {
+      "id": "petg-aluminum",
+      "label": "Dry PETG / aluminum",
+      "material_pair": ["aluminum", "petg"],
+      "mode": "coulomb",
+      "mu": 0.27,
+      "provenance": {
+        "kind": "borrowed",
+        "source": "https://tribology.rs/journals/2024/2024-1/9-1546.pdf",
+        "conditions": "Dry printed PETG on steel, static onset at 30 N normal load, Figure 9.",
+        "rationale": "Steel-counterface PETG study proxy for dry aluminum; oxide and finish can vary μ."
+      }
+    },
+    {
+      "id": "petg-cf-aluminum",
+      "label": "Dry PETG-CF / aluminum",
+      "material_pair": ["aluminum", "petg-cf"],
+      "mode": "coulomb",
+      "mu": 0.23,
+      "provenance": {
+        "kind": "borrowed",
+        "source": "https://tribology.rs/journals/2024/2024-1/9-1546.pdf",
+        "conditions": "Dry printed CarbonFil on steel, static onset at 30 N normal load, Figure 9.",
+        "rationale": "Steel-counterface CarbonFil proxy for dry PETG-CF/aluminum; finish can vary μ."
+      }
+    },
+    {
+      "id": "abs-aluminum",
+      "label": "Dry ABS / aluminum",
+      "material_pair": ["abs", "aluminum"],
+      "mode": "coulomb",
+      "mu": 0.4,
+      "provenance": {
+        "kind": "borrowed",
+        "source": "https://doi.org/10.24874/ti.1410.11.22.02",
+        "conditions": "Dry FDM ABS pin-on-disc test against metal counterface (Ramadan et al., 2023).",
+        "rationale": "Published FDM ABS/metal proxy for dry aluminum; oxide and finish can vary μ."
+      }
+    },
+    {
+      "id": "asa-aluminum",
+      "label": "Dry ASA / aluminum",
+      "material_pair": ["aluminum", "asa"],
+      "mode": "coulomb",
+      "mu": 0.4,
+      "provenance": {
+        "kind": "borrowed",
+        "source": "https://doi.org/10.24874/ti.1410.11.22.02",
+        "conditions": "Dry FDM ABS pin-on-disc test against metal counterface (Ramadan et al., 2023).",
+        "rationale": "Borrowed FDM ABS/metal proxy for dry ASA/aluminum; oxide and finish can vary μ."
+      }
+    },
+    {
+      "id": "pla-steel",
+      "label": "Dry PLA / steel",
+      "material_pair": ["pla", "steel"],
+      "mode": "coulomb",
+      "mu": 0.3,
+      "provenance": {
+        "kind": "derived",
+        "source": "https://tribology.rs/journals/2024/2024-1/9-1546.pdf",
+        "conditions": "Dry printed polymer on steel, static onset at 30 N normal load, Figure 9.",
+        "rationale": "Study-based printed PLA/steel proxy for starting Coulomb friction."
+      }
+    },
+    {
+      "id": "petg-steel",
+      "label": "Dry PETG / steel",
+      "material_pair": ["petg", "steel"],
+      "mode": "coulomb",
+      "mu": 0.27,
+      "provenance": {
+        "kind": "derived",
+        "source": "https://tribology.rs/journals/2024/2024-1/9-1546.pdf",
+        "conditions": "Dry printed polymer on steel, static onset at 30 N normal load, Figure 9.",
+        "rationale": "Study-based printed PETG/steel proxy for starting Coulomb friction."
+      }
+    },
+    {
+      "id": "petg-cf-steel",
+      "label": "Dry PETG-CF / steel",
+      "material_pair": ["petg-cf", "steel"],
+      "mode": "coulomb",
+      "mu": 0.23,
+      "provenance": {
+        "kind": "derived",
+        "source": "https://tribology.rs/journals/2024/2024-1/9-1546.pdf",
+        "conditions": "Dry printed polymer on steel, static onset at 30 N normal load, Figure 9.",
+        "rationale": "Study-based CarbonFil/steel (PETG-CF) proxy for starting Coulomb friction."
+      }
+    },
+    {
+      "id": "petg-petg",
+      "label": "Dry PETG / PETG",
+      "material_pair": ["petg", "petg"],
+      "mode": "coulomb",
+      "mu": 0.55,
+      "provenance": {
+        "kind": "derived",
+        "source": "https://jkspe.or.kr/journal/view.php?number=6953",
+        "conditions": "Dry reciprocating test at 9.81 N and 0.1 m/s with solid FFF coupons and crossed raster.",
+        "rationale": "Rounded kinetic study value as a dry printed PETG/PETG starting proxy."
+      }
+    }
+  ]
+}

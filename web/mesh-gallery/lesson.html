@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mesh lesson · ProbablyConverges</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./mesh-gallery.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/vendor/three/build/three.module.js",
+          "three/addons/": "/vendor/three/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="./lesson.js"></script>
+  </head>
+  <body>
+    <main class="lesson-page">
+      <header class="lesson-hero">
+        <p class="gallery-nav">
+          <a href="start.html">Introduction</a>
+          <span>·</span>
+          <a href="index.html">Comparison gallery</a>
+        </p>
+        <p class="start-eyebrow" data-lesson-group></p>
+        <h1 data-lesson-title></h1>
+        <p data-lesson-summary></p>
+      </header>
+
+      <p class="gallery-status" role="status"></p>
+
+      <div class="lesson-layout">
+        <section class="mesh-inspection lesson-mesh" aria-label="Lesson mesh">
+          <header>
+            <div>
+              <h2>Mesh view</h2>
+              <p data-mesh-name></p>
+            </div>
+            <button type="button" data-fit-mesh disabled>Fit mesh</button>
+          </header>
+          <dl class="mesh-inspection-metrics"></dl>
+          <div class="mesh-inspection-decision" data-decision-level hidden>
+            <strong data-decision-label></strong>
+            <p data-decision-reason></p>
+          </div>
+          <div class="mesh-inspection-viewport" role="group" aria-label="Mesh viewport">
+            <output class="mesh-inspection-selection" hidden></output>
+          </div>
+          <div class="mesh-inspection-feedback">
+            <p class="mesh-inspection-legend" hidden>
+              Click a marker to inspect its tetrahedron.
+              <span>Below 0.05</span><span>0.05 to below 0.20</span>
+            </p>
+            <p class="mesh-inspection-idealized-legend" hidden>
+              Click the cyan marker to show the idealized tet.
+            </p>
+            <p role="status"></p>
+          </div>
+        </section>
+
+        <article class="lesson-notes">
+          <p class="mesh-inspection-invalid" data-lesson-invalid hidden>Invalid mesh</p>
+          <section>
+            <h2>What it shows and how to read it</h2>
+            <p data-problem></p>
+          </section>
+          <section>
+            <h2>Impact on results</h2>
+            <ul data-result-impact></ul>
+          </section>
+          <section>
+            <h2>What to look for</h2>
+            <ul data-look-for></ul>
+          </section>
+          <section>
+            <h2>Practical check</h2>
+            <p data-practical-check></p>
+          </section>
+          <section class="lesson-takeaway">
+            <h2>Takeaway</h2>
+            <p data-takeaway></p>
+          </section>
+          <p class="gallery-nav">
+            <a data-companion-link hidden>Compare the paired case</a>
+            <span>·</span>
+            <a data-reference-link href="index.html?left=reference">Compare with the reference</a>
+          </p>
+          <nav class="lesson-pagination" aria-label="Lesson navigation">
+            <a data-previous-link hidden>Previous lesson</a>
+            <a data-next-link hidden>Next lesson</a>
+          </nav>
+        </article>
+      </div>
+    </main>
+  </body>
+</html>

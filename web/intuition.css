@@ -1,0 +1,316 @@
+/* ------------------------------------------------------------------ */
+/* Intuition cheatsheet cards                                          */
+/* Uses design tokens from tokens.css throughout.                      */
+/* ------------------------------------------------------------------ */
+
+/* Popover container */
+.intuition-popover {
+  position: fixed;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border-mid);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  color: var(--text-main);
+  width: min(96vw, 680px);
+  height: min(82vh, 420px);
+  max-width: min(96vw, 680px);
+  max-height: 82vh;
+  overflow: hidden;
+  box-shadow: var(--shadow-popover);
+  z-index: var(--z-popup);
+}
+
+.intuition-popover:popover-open {
+  display: flex;
+  flex-direction: column;
+}
+
+.intuition-popover-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px 0;
+  position: sticky;
+  top: 0;
+  background: inherit;
+  z-index: 1;
+}
+
+.intuition-unit-toggle {
+  font: inherit;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  background: var(--bg-drawer);
+  border: 1px solid var(--border-mid);
+  border-radius: var(--radius-sm);
+  padding: 3px 10px;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+.intuition-unit-toggle:hover {
+  color: var(--text-main);
+  border-color: var(--border-bright);
+}
+
+.intuition-popover-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 6px 16px 14px;
+}
+
+/* Card shell */
+.intuition-card {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  font-size: var(--fs-base);
+  line-height: 1.4;
+}
+
+.intuition-title {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 2px;
+}
+
+.intuition-subtitle {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  font-style: italic;
+}
+
+.intuition-scenario {
+  margin: 8px 0 4px;
+}
+.intuition-scenario-text {
+  margin: 0;
+  color: var(--text-main);
+  font-size: var(--fs-md);
+  font-weight: 400;
+  line-height: 1.45;
+  max-width: 58ch;
+}
+.intuition-table th.intuition-scenario-heading {
+  color: var(--text-main);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* Table */
+.intuition-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+}
+
+.intuition-table th {
+  text-align: left;
+  font-weight: 600;
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border-mid);
+  white-space: nowrap;
+}
+
+.intuition-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+
+.intuition-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.intuition-table tbody tr:hover {
+  background: var(--surface-hover);
+}
+
+.intuition-val {
+  white-space: nowrap;
+}
+.intuition-val strong {
+  color: var(--text-main);
+}
+
+.intuition-context {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Footer glossary links */
+.intuition-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.intuition-glossary-link {
+  font: inherit;
+  font-size: var(--fs-xs);
+  color: var(--cyan-accent);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.intuition-glossary-link:hover {
+  text-decoration: underline;
+}
+
+/* ------------------------------------------------------------------ */
+/* Von Mises interpretive callout                                      */
+/* ------------------------------------------------------------------ */
+
+.intuition-callout {
+  background: var(--bg-drawer);
+  border: 1px solid var(--border-mid);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  margin-top: 12px;
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+}
+
+.intuition-callout-title {
+  font-weight: 600;
+  font-size: var(--fs-base);
+  margin-bottom: 6px;
+  color: var(--text-main);
+}
+
+.intuition-callout p {
+  margin: 0 0 8px;
+  color: var(--text-secondary);
+}
+
+.intuition-vm-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 3px 0;
+}
+
+.intuition-vm-action {
+  color: var(--text-main);
+}
+
+.intuition-vm-risk {
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+}
+.intuition-vm-risk.low {
+  color: var(--green-ok);
+}
+.intuition-vm-risk.high {
+  color: var(--amber-warn);
+}
+
+.intuition-takeaway {
+  font-style: italic;
+  margin-top: 8px;
+  margin-bottom: 0;
+  color: var(--text-muted);
+}
+
+/* ------------------------------------------------------------------ */
+/* Cheatsheet trigger button (matches glossary ? style)                */
+/* ------------------------------------------------------------------ */
+
+.intuition-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--border-mid);
+  background: var(--bg-drawer);
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0;
+  margin-left: 4px;
+  vertical-align: middle;
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  line-height: 1;
+  transition: color 0.15s, border-color 0.15s;
+}
+.intuition-trigger:hover {
+  color: var(--text-main);
+  border-color: var(--border-bright);
+}
+
+/* ------------------------------------------------------------------ */
+/* Field-view drawer integration                                       */
+/* ------------------------------------------------------------------ */
+
+
+/* Field view: reference-card triggers for the active result field */
+.fv-reference-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.fv-reference-row:not(:has(> :not([hidden]))) {
+  display: none;
+}
+.fv-reference-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.fv-reference-btn[hidden] {
+  display: none;
+}
+
+/* Quick-switch tabs for the reference cards */
+.intuition-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.intuition-tab {
+  font: inherit;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 3px 10px;
+  cursor: pointer;
+}
+.intuition-tab:hover {
+  color: var(--text-main);
+}
+.intuition-tab.is-active {
+  color: var(--text-main);
+  background: var(--bg-drawer);
+  border-color: var(--border-mid);
+}
+
+.intuition-scale-note {
+  margin: 8px 0 0;
+  font-size: var(--fs-xs);
+  color: var(--text-secondary);
+}

@@ -1,0 +1,13 @@
+.venv/
+node_modules/
+data/
+tools/calculix/
+__pycache__/
+*.pyc
+*.log
+.ruff_cache/
+.DS_Store
+desktop.ini
+Thumbs.db
+.env
+.env.*

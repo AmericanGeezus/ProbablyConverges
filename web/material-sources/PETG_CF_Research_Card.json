@@ -1,0 +1,87 @@
+{
+  "id": "petg-cf-maker-approximation",
+  "name": "PETG-CF · approximate maker reference",
+  "family": "PETG-CF",
+  "is_default": false,
+  "young_mpa": 2250,
+  "poisson": 0.38,
+  "density_kg_m3": 1275,
+  "strength_mpa": 30,
+  "strength_type": "comparison threshold",
+  "layer_model": null,
+  "plasticity_model": null,
+  "source": "https://doi.org/10.3390/polym18050654",
+  "notes": "Approximate isotropic PETG-CF; Poisson ratio and comparison threshold are assumed.",
+  "solver_basis": {
+    "constitutive_model": "isotropic linear elastic",
+    "young_mpa": "2250 MPa: midpoint of the 2100-2400 MPa supplier range quoted in Table 2; a practical effective solid stiffness, applied isotropically.",
+    "density_kg_m3": "1275 kg/m3: midpoint of the 1.27-1.28 g/cm3 supplier density range in Table 1.",
+    "poisson": "0.38: assumed typical PETG approximation, not measured in the paper.",
+    "strength_mpa": "30 MPa: assumed comparison threshold based on the 38.90 MPa printed 100%-linear-infill ultimate tensile strength in Table 11."
+  },
+  "reference_data": {
+    "schema_version": 2,
+    "display": "source_only",
+    "document": {
+      "title": "Mechanical and Microstructural Response of FDM-Printed PETG and PETG+CF to Variable Infill Architecture and Lubricant Exposure",
+      "url": "https://doi.org/10.3390/polym18050654"
+    },
+    "mechanical_properties": [
+      {
+        "property": "young_modulus",
+        "label": "Young’s modulus",
+        "value": 2250,
+        "unit": "MPa",
+        "orientation": null,
+        "basis": "research_estimate",
+        "source": "https://doi.org/10.3390/polym18050654"
+      },
+      {
+        "property": "comparison_threshold",
+        "label": "Comparison threshold",
+        "value": 30,
+        "unit": "MPa",
+        "orientation": null,
+        "basis": "research_estimate",
+        "source": "https://doi.org/10.3390/polym18050654"
+      },
+      {
+        "property": "tensile_strength",
+        "label": "Printed tensile strength (100% linear infill)",
+        "value": 38.9,
+        "unit": "MPa",
+        "orientation": null,
+        "basis": "data_reference",
+        "source": "https://doi.org/10.3390/polym18050654",
+        "source_page": 19
+      }
+    ],
+    "physical_properties": [
+      {
+        "property": "density",
+        "label": "Density",
+        "value": 1275,
+        "unit": "kg/m³"
+      }
+    ],
+    "specimen_conditions": null,
+    "orientation_basis": null,
+    "model_data": {
+      "orthotropic_elasticity": null,
+      "plasticity": null,
+      "damage_fracture": null,
+      "creep_relaxation": null,
+      "fatigue": null,
+      "thermal_expansion": null,
+      "thermal_conductivity": null,
+      "temperature_dependence": null
+    },
+    "evidence_sources": [
+      {
+        "url": "/material-sources/PETG_CF_Literature_Values.json",
+        "description": "Research measurements, conditions, provenance and limitations; not a calibrated constitutive law."
+      }
+    ]
+  },
+  "parameter_choices": {}
+}

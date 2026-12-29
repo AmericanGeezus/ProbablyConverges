@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Glossary — ProbablyConverges</title>
+    <link rel="stylesheet" href="/definitions.css" />
+  </head>
+  <body class="definitions-page">
+    <header class="glossary-top-bar">
+      <a class="glossary-brand" href="/">
+        <img src="/favicon.svg" width="24" height="24" alt="" />
+        <span>ProbablyConverges</span>
+      </a>
+      <span class="glossary-bar-divider" aria-hidden="true"></span>
+      <span class="glossary-bar-title">Glossary</span>
+      <div class="glossary-bar-actions">
+        <a class="glossary-back-btn" href="/">
+          <span class="pc-icon" style="--icon: url('/icons/arrow-left.svg');" aria-hidden="true"></span>
+          <span>Back to workspace</span>
+        </a>
+      </div>
+    </header>
+    <main class="definitions-main">
+      <div class="definitions-heading">
+        <p class="definitions-eyebrow">Plain terms for structural studies</p>
+        <h1>Glossary</h1>
+        <p>
+          Look up any term ProbablyConverges uses, in plain language first. Search by keyword or
+          filter by topic.
+        </p>
+        <label class="glossary-search"
+          >Search<input
+            id="glossarySearch"
+            type="search"
+            placeholder="Keyword — try “stress”, “layers”, “wall-normal”…"
+        /></label>
+        <div class="glossary-filters" id="tagFilters" role="group" aria-label="Filter by topic"></div>
+      </div>
+      <section>
+        <div
+          class="definition-grid field-definitions"
+          id="glossaryGrid"
+          data-terms="*"
+        ></div>
+        <p class="glossary-empty" id="glossaryEmpty" hidden>No terms match that search.</p>
+      </section>
+    </main>
+    <script type="module" src="/definitions-page.js"></script>
+    <script type="module" src="/glossary.js"></script>
+  </body>
+</html>
