@@ -33,7 +33,7 @@ Open PowerShell in the project folder and run the [Windows launcher](Start-Proba
 .\Start-ProbablyConverges.ps1
 ```
 
-The workspace opens at <http://127.0.0.1:8766>. Closing the tab leaves calculations running. Run the launcher again to reconnect. To stop the server, choose **Shut down** in the app or run [`.\Stop-ProbablyConverges.ps1`](Stop-ProbablyConverges.ps1).
+The workspace opens in your browser. Closing the tab leaves calculations running. Run the launcher again to reconnect. To stop the server, choose **Shut down** in the app or run [`.\Stop-ProbablyConverges.ps1`](Stop-ProbablyConverges.ps1).
 
 Use `-Port 8767` to change the port, `-NoBrowser` to skip opening a tab or `-NoPause` to skip the prompt when the launcher exits.
 
@@ -179,7 +179,7 @@ We've included more models in [`test models`](test%20models/) to help get you st
 
 ### Meshing, runs, and results
 
-- **Mesh control:** Set mesh size globally, per part, or on selected faces, and refine around holes or fillets to check whether results change. The [mesh assessment guide](http://127.0.0.1:8766/mesh-gallery/start.html) shows what to look for.
+- **Mesh control:** Set mesh size globally, per part, or on selected faces, and refine around holes or fillets to check whether results change. The in-app mesh assessment guide shows what to look for.
 - **Queued runs and receipts:** Queue multiple runs while you keep working. Each run stores its full setup, **Notes & warnings**, and a run receipt recording what was assumed and how the solve went.
 - **Fields and inspection:** Switch between displacement, stress, strain, layer opening, and layer shear. Slice through the model with section planes, inspect peak points, and check reaction forces at supports and connections.
 - **Probes and comparison:** Drop point probes or take a line of readings across a face. In **Compare**, link views, share a color scale, pair probes across two runs, and review **Setup differences**.
@@ -196,8 +196,6 @@ We've included more models in [`test models`](test%20models/) to help get you st
 Your studies, imported models, setup drafts and results live in `data/` inside the project folder. If you're moving to another computer, shut down the app and copy that folder too. Git ignores it.
 
 ## References
-
-The [project page](http://127.0.0.1:8766/project.html), [glossary](http://127.0.0.1:8766/glossary.html) and mesh guide open in the running app. If you chose a different port, replace `8766` in those links.
 
 - [Material properties and their sources](docs/materials/MATERIAL-REFERENCE-V2.md)
 - [Print layers and material direction](docs/LAYER-AWARE-FEM.md)
